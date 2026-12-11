@@ -35,13 +35,14 @@ try {
     await get('./style.css');
     const js=await (await get('./app.js')).text();
     const d=await (await get('./data/dashboard.json')).json();
+    const memory=new Map();
     const ctx=vm.createContext({URL,document:{getElementById:k=>controls[k],createElement:()=>new Element(),
       querySelectorAll:()=>tabs,addEventListener(){}},window:{scrollTo(){}},Option:Element,
-      matchMedia:()=>({matches:mobile,addEventListener(){}}),fetch:get,localStorage:{getItem(){},setItem(){}},console});
+      matchMedia:()=>({matches:mobile,addEventListener(){}}),fetch:get,localStorage:{getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)},console});
     vm.runInContext('Date.now=()=>0',ctx);
     await vm.runInContext(js,ctx);
     const {list,search,detail,saved,reset,city,expired}=controls;
-    assert.equal(list.children.length,new Set(d.jobs.map(j=>(j.employerId||j.company)+'|'+j.family)).size || 1);
+    assert.equal(list.children.length,new Set(d.jobs.map(j=>(j.employerId||j.company))).size || 1);
     if (d.jobs.length) {
       if(d.schemaVersion===2){
         for(const k of ['family','industry','ownership','workMode','seniority']){
@@ -61,6 +62,27 @@ try {
       assert.equal(list.children.length,d.jobs.length || 1);
     }
     tabs[1].onclick();assert.equal(list.children.length,(d.employers?.length ?? (d.companies.length+d.watchlist.length)) || 1);
+    assert.equal(memory.get('zemu.view'),'companies');
+    if (d.schemaVersion===2 && d.employers.length && d.jobs.length) {
+      vm.runInContext('Date.now=()=>0; render()',ctx);
+      controls.hiring.value='no';controls.hiring.oninput();
+      const silent=d.employers.filter(e=>!d.jobs.some(j=>j.employerId===e.employerId));
+      assert.equal(list.children.length,silent.length || 1);
+      reset.onclick();
+      list.children[0].children[0].onclick();
+      controls.following.onclick();
+      assert.equal(list.children.length,1);
+      assert.equal(JSON.parse(memory.get('zemu.follows.v1')).length,1);
+      tabs[0].onclick();
+      assert(controls.changes.hidden);
+      vm.runInContext("data.jobs.push({...data.jobs[0],id:'test-new',employerId:[...follows.keys()][0]});render()",ctx);
+      assert(!controls.changes.hidden);
+      controls.changes.onclick();
+      assert.equal(list.children.length,1);
+      controls.markRead.onclick();
+      assert(controls.changes.hidden);
+      assert(JSON.parse(memory.get('zemu.follows.v1'))[0][1].includes('test-new'));
+    }
     tabs[2].onclick();assert.equal(list.children.length,4);
     console.log('OK',mobile?'subpath/mobile':'root/desktop');
   }

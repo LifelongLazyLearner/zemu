@@ -43,8 +43,13 @@ function destination(value,path) {
     !/\.(internal|local|localhost|lan|home|test|invalid|onion)$/.test(u.hostname),path);
   requireSafe(!/(?:^|[.-])(?:staging|test)\./i.test(u.hostname) || (u.hostname==='official-test.fatetell.com' && value==='https://official-test.fatetell.com/zh-CN' && path.startsWith('companies[')),path);
   requireSafe(!/(^|\.)(bit\.ly|t\.cn|tinyurl\.com|t\.co|goo\.gl|is\.gd|linkedin\.com|xiaohongshu\.com|zhipin\.com|liepin\.com)$/i.test(u.hostname),path);
+  const allowed = new Map(params);
+  if (u.hostname==='public.gowu.ai' && u.pathname==='/jobs/detail.html') {
+    allowed.set('slug',/^[a-z][a-z0-9-]{0,70}$/);
+  }
+  if (u.hostname==='careers.smartrecruiters.com') allowed.set('search',/^(shanghai|hangzhou|china)$/i);
   for (const [k,v] of u.searchParams) {
-    requireSafe(params.get(k)?.test(v) && u.searchParams.getAll(k).length===1,path);
+    requireSafe(allowed.get(k)?.test(v) && u.searchParams.getAll(k).length===1,path);
   }
   requireSafe(!u.hash || /^#[\w-]+(?::~:text=[\w %,.-]+)?$/.test(u.hash),path);
 }
@@ -64,7 +69,7 @@ function record(obj,keys,links,path) {
       fields(v,'hours flexibility autonomy international',at);
       for (const signal of Object.values(v)) requireSafe(['evidence','unknown','confirm','history'].includes(signal),at);
     } else if (k==='workplaceEvidence') {
-      record(v,'language collaboration reporting autonomy schedule travel benefits location','',at);
+      record(v,'language collaboration reporting autonomy schedule travel benefits location application','',at);
     } else if (k==='remoteEligibility') record(v,'text source','source',at);
     else requireSafe(!/(?:https?:\/\/|www\.)/i.test(text(v,at)),at);
   }

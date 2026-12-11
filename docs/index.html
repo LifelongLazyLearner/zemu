@@ -6,25 +6,34 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>择木 Zemu · 发现值得加入的公司</title>
+  <title>择木 Zemu · 回国找工作，保留你喜欢的工作方式</title>
+  <meta name="description" content="按公司或岗位发现杭州、中国大陆远程和上海的工作机会。查看雇主原文、协作方式与投递前需要核实的问题。">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./app.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <strong class="brand">择木</strong>
+    <strong class="brand">择木 <span>Zemu</span></strong>
     <nav aria-label="主导航">
-      <button data-page="jobs">岗位</button><button data-page="companies">公司观察</button><button data-page="rules">规则与来源</button>
+      <button data-page="jobs">找职位</button><button data-page="companies">找公司</button><button data-page="rules">规则与来源</button>
     </nav>
     <span class="verified" id="date"></span>
   </header>
   <main>
-    <header class="heading"><h1 id="title">正在加载机会…</h1><p id="sub" role="status"></p></header>
+    <header class="heading">
+      <h1 id="title">回国工作，也能保留你喜欢的工作方式。</h1>
+      <p id="intro">杭州 · 中国大陆远程 · 上海</p>
+    </header>
     <noscript>请启用 JavaScript 读取岗位。</noscript>
     <div id="tools" hidden>
       <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索公司、岗位或关键词" aria-label="搜索">
+      <button id="following" aria-pressed="false">我的关注</button>
+      <button id="changes" aria-pressed="false" hidden>关注动态</button>
       <select id="city" aria-label="地区"></select>
       <select id="family" aria-label="职能"></select>
+      <select id="hiring" aria-label="收录状态" hidden>
+        <option value="">全部公司</option><option value="yes">有在招职位</option><option value="no">暂无已核实职位</option>
+      </select>
       <select id="industry" aria-label="行业"></select>
       <select id="seniority" aria-label="资历"></select>
       <select id="workMode" aria-label="办公方式"></select>
@@ -33,6 +42,10 @@
       <button id="expired" aria-pressed="false">待复核</button>
       <button id="reset">重置</button>
     </div>
+    <div class="resultbar">
+      <p id="sub" role="status"></p><button id="markRead" hidden>把本次更新标为已读</button>
+    </div>
+    <p id="storage" role="status" hidden>当前浏览器无法保存，刷新后会丢失本次更改。</p>
     <div id="layout"><div id="list"></div><aside class="drawer" id="detail" tabindex="-1" hidden></aside></div>
   </main>
 </body>

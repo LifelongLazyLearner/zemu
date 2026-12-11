@@ -5,6 +5,36 @@ const key = 'zemu.saved.v1';
 const filters = {family:'职能', industry:'行业', seniority:'资历', workMode:'办公方式', ownership:'企业背景'};
 let employers, data, page = 'jobs', selected = null, saved = new Set();
 try { saved = new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch {}
+const follows = new Map();
+const memoryKey = 'zemu.follows.v1';
+const pageKey = 'zemu.view';
+try {
+  const view = localStorage.getItem(pageKey);
+  if (['companies','jobs'].includes(view)) page = view;
+  for (const [id, ids] of JSON.parse(localStorage.getItem(memoryKey) || '[]')) {
+    if (typeof id === 'string' && Array.isArray(ids)) follows.set(id, ids);
+  }
+} catch {}
+function remember(k, value) {
+  try { localStorage.setItem(k, value); }
+  catch { $('storage').hidden = false; }
+}
+const activeFor = id => data.jobs.filter(j=>j.employerId===id && !due(j));
+const currentIds = id => activeFor(id).map(j=>j.id);
+const isNew = j => follows.has(j.employerId) && !follows.get(j.employerId).includes(j.id) && !due(j);
+function followButton(e,compact=false) {
+  const id = e.employerId, has = follows.has(id);
+  const b = button(compact ? (has?'✓':'＋') : (has?'✓ 已关注':'＋ 关注公司'), () => {
+    if (has) follows.delete(id); else follows.set(id, currentIds(id));
+    remember(memoryKey,JSON.stringify([...follows]));
+    const keep = selected && !$('detail').hidden;
+    render();
+    if (keep && mobile.matches && selected) details(selected);
+  },compact?'save':'pill follow');
+  b.setAttribute('aria-label',(has?'取消关注 ':'关注 ')+e.name);
+  b.setAttribute('aria-pressed',String(has));
+  return b;
+}
 const pressed = id => $(id).getAttribute('aria-pressed') === 'true';
 const due = job => Date.parse(job.reviewUntil) <= Date.now();
 const places = job => job.cities.join(' / ') + (job.pool === 'remote' ? ' · 远程' : '');
@@ -40,6 +70,7 @@ function section(title, text) {
 }
 function profile(node, c) {
   if (!c) return;
+  node.append(followButton(c));
   if (c.industry) node.append(el('p',[c.industry,c.ownership==='未确认'?'':c.ownership].filter(Boolean).join(' · '),'company-name'));
   if(c.ownershipSource && ![c.source,c.extraSource].includes(c.ownershipSource)) node.append(link('企业背景依据',c.ownershipSource));
   if(c.careers) node.append(link('官方招聘',c.careers,'primary-link'));
@@ -50,8 +81,8 @@ function profile(node, c) {
   node.append(section('产品在做什么', c.product), section('服务谁', c.audience));
   if (c.remoteEligibility) node.append(section('远程资格', c.remoteEligibility.text), link('资格依据', c.remoteEligibility.source));
   const links = el('div', '', 'actions');
-  links.append(link('公司资料', c.source));
-  if (c.extraSource) links.append(link('补充来源', c.extraSource));
+  if (c.source !== c.careers) links.append(link('公司资料', c.source));
+  if (c.extraSource && c.extraSource !== c.source) links.append(link('补充来源', c.extraSource));
   node.append(links, el('small', [c.legalName, c.checkedOn ? '核查于 ' + c.checkedOn : ''].filter(Boolean).join(' · ')));
 }
 function details(item) {
@@ -63,9 +94,10 @@ function details(item) {
     d.append(el('h2', item.name));
     profile(d, item);
 
-    const jobs = data.jobs.filter(j => j.employerId === item.employerId && !due(j));
-    d.append(section('相关岗位', jobs.length ? '点击查看详情' : '暂无复核期内的岗位'));
-    for (const j of jobs) d.append(button(j.title, () => {
+    const jobs = activeFor(item.employerId);
+    d.append(section('相关岗位', jobs.length ? '选择职位查看详情' : '暂无已核实职位。关注后再次打开择木，可查看这家公司新收录的职位。'));
+    if (follows.has(item.employerId)) d.append(el('p','关注保存在此浏览器。下次打开「找职位」可查看关注动态。','highlight'));
+    for (const j of jobs) d.append(button((isNew(j)?'新收录 · ':'')+j.title, () => {
       page = 'jobs'; reset(); selected = j; render(); details(j); d.focus();
     }, 'pill'));
     return;
@@ -82,25 +114,54 @@ function details(item) {
   const facts = j.workplaceEvidence || {};
   const labels = {language:'语言要求', collaboration:'协作范围', reporting:'汇报关系', autonomy:'决策范围',
     schedule:'时间安排', travel:'出差', benefits:'福利', location:'工作地点'};
-  if(Object.keys(facts).length){
+  if(Object.keys(facts).some(k=>k!=='application')){
     const panel=el('section','','facts');
     panel.append(el('h3','招聘原文披露'));
     for(const [key,value] of Object.entries(facts)){
+      if(key==='application') continue;
       const line=el('p');
       line.append(el('strong',labels[key]),el('span',value));
       panel.append(line);
     }
     d.append(panel);
   }
+  const reminders=[];
+  if (j.pool==='remote') {
+    reminders.push(/外勤|经常出差/.test(j.mode+(facts.location||''))?'岗位涉及外勤，先确认出差范围和频率。':'先确认可常驻的城市、签约主体和跨时区工作要求。');
+  }
+  if (j.workMode==='通勤圈限制') reminders.push('有通勤距离要求，请先确认住址是否符合。');
+  if (facts.application) reminders.push(facts.application);
+  else if (facts.location?.includes('申请表')) reminders.push('请查看原文中的申请表问题，确认自己满足地点和工作许可要求。');
+  if (reminders.length) {
+    const notes=section('投递前须知',reminders.join(' '));
+    notes.className='notice';
+    d.append(notes);
+  }
   const questions=[];
+  if (j.pool==='remote') questions.push('劳动合同由哪家主体签署？工作日最晚需要在线到北京时间几点？');
+  if (j.workMode==='通勤圈限制') questions.push('哪些情况需要到办公室？通常提前多久通知？');
+  if (facts.travel || /外勤/.test(j.mode)) questions.push('过去一个季度，团队平均每月有几天需要出差或外勤？');
+  if (facts.reporting) questions.push('直属主管与合作团队的优先级不一致时，由谁决定？');
+  if (facts.autonomy) questions.push('能举一个最近由这个岗位直接拍板的项目决定吗？');
   if(!j.workMode || j.workMode==='未披露' || j.workMode==='混合') questions.push('每周需到办公室几天？');
-  if(!facts.schedule) questions.push(facts.collaboration?'跨时区会议通常安排在什么时候？':'团队如何安排核心工时和高峰期工作？');
+  if(j.pool!=='remote' && !facts.schedule) questions.push(facts.collaboration?'跨时区会议通常安排在什么时候？':'团队如何安排核心工时和高峰期工作？');
   if(!facts.autonomy) questions.push('哪些决定可以独立做，哪些需要审批？');
   if(!facts.reporting) questions.push('直属主管和主要合作团队分别在哪里？');
-  if(questions.length) d.append(section('面试时可以问', questions.slice(0,3).join(' ')));
+  if(questions.length) {
+    const panel=el('section'), list=el('ol');
+    panel.append(el('h3','面试时可以问'),list);
+    for (const question of questions.slice(0,3)) list.append(el('li',question));
+    d.append(panel);
+  }
   d.append(section('来源与时效', (j.source === 'official' ? '雇主招聘页' : j.source) +
     ' · 核查于 ' + j.verifiedAt + ' · 内部复核 ' + new Date(j.reviewUntil).toLocaleString('zh-CN')));
-  profile(d, employers.get(j.employerId));
+  const company = employers.get(j.employerId);
+  if (company) {
+    d.append(button('查看 '+company.name+' 的档案和职位',()=>{
+      page='companies'; reset(); selected=company; render(); details(company); d.focus();
+    },'pill'));
+    profile(d,company);
+  }
 }
 function closeDetail() {
   $('detail').hidden = true;
@@ -113,12 +174,12 @@ function row(item) {
     const has = saved.has(item.id);
     const star = button(has ? '★' : '☆', () => {
       if (has) saved.delete(item.id); else saved.add(item.id);
-      try { localStorage.setItem(key, JSON.stringify([...saved])); } catch {}
+      remember(key,JSON.stringify([...saved]));
       render();
     }, 'save');
     star.setAttribute('aria-label', (has ? '取消收藏 ' : '收藏 ') + item.title);
     r.append(star);
-  }
+  } else r.append(followButton(item,true));
   const open = button('', () => {
     selected = item;
     $('list').querySelector('.selected')?.classList.remove('selected');
@@ -127,30 +188,39 @@ function row(item) {
   }, 'job-main');
   open.append(el('h3', isJob ? item.title : item.name),
     el('p', isJob ? [item.company,item.family,item.workMode==='未披露'?'':item.workMode].filter(Boolean).join(' · ') : [item.industry,item.ownership==='未确认'?'':item.ownership,item.legalName].filter(Boolean).join(' · ') || '公司档案'));
+  if (isJob) {
+    const facts=item.workplaceEvidence||{};
+    const highlight = facts.application || facts.schedule || facts.travel || facts.reporting || facts.location || facts.language || facts.autonomy || facts.collaboration;
+    if (highlight) open.append(el('span',highlight,'highlight'));
+  } else if(item.product) open.append(el('span',item.product,'highlight'));
   const meta = el('div', '', 'job-meta');
-  if (isJob) meta.append(el('strong', places(item)), item.verifiedAt);
+  if (isJob) {
+    if(isNew(item)) meta.append(el('b','新收录'));
+    meta.append(el('strong', places(item)), item.verifiedAt);
+  }
   else {
-    const n=data.jobs.filter(j=>j.employerId===item.employerId && !due(j)).length;
-    meta.append(n?n+' 个岗位':item.careers?'招聘入口 ↗':'观察中');
+    const jobs=activeFor(item.employerId), updates=jobs.filter(isNew).length;
+    if(updates) meta.append(el('b',updates+' 条新收录'));
+    meta.append(jobs.length?jobs.length+' 个职位':'暂无已核实职位');
   }
   r.append(open, meta);
   return r;
 }
-// Interleave employers in the default feed only. Never truncate search results.
-function spread(rows) {
-  const counts=new Map(), rounds=[];
-  for(const row of rows){
-    const i=counts.get(row.employerId)||0;
-    (rounds[i]??=[]).push(row);
-    counts.set(row.employerId,i+1);
-  }
-  return rounds.flat();
-}
+let visibleUpdates=[];
 function render() {
   const jobs = page === 'jobs', rules = page === 'rules';
   document.querySelectorAll('[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === page));
-  $('title').textContent = {jobs:'探索工作机会', companies:'公司观察', rules:'规则与来源'}[page];
+  $('title').textContent = rules?'规则与来源':'回国工作，也能保留你喜欢的工作方式。';
+  $('intro').textContent = rules?'每条记录都可以回到原始来源。':jobs?'优先看杭州与中国大陆远程，也收录上海机会。':'先了解公司，关注感兴趣的团队，之后回来查看新职位。';
+  const changes=data.jobs.filter(isNew);
+  const hiring = new Set(data.jobs.filter(j=>!due(j)).map(j=>j.employerId));
   $('tools').hidden = rules;
+  $('search').placeholder = jobs ? '搜索公司、职位或关键词' : '搜索公司、业务或产品';
+  $('following').textContent = '我的关注 '+data.employers.filter(e=>follows.has(e.employerId)).length;
+  $('changes').hidden = !jobs || (!changes.length && !pressed('changes'));
+  $('changes').textContent = '关注动态 '+changes.length;
+  $('markRead').hidden = true;
+  $('hiring').hidden = jobs || rules;
   for (const id of ['city','family','seniority','workMode','saved','expired']) $(id).hidden = !jobs;
   for(const k of Object.keys(filters)){
     const select=$(k);
@@ -170,10 +240,10 @@ function render() {
   if (rules) {
     $('sub').textContent = '每条记录可回到原始来源。请在投递前确认最新状态。';
     for (const [title, body] of [
-      ['范围','优先杭州，兼顾上海和明确允许在中国大陆工作的远程岗位。优先关注外企及有外资背景的团队，开放所有行业与职能。'],
+      ['范围','面向准备回国和已经回国的求职者，优先杭州和中国大陆可远程职位，也看上海。按团队职责筛选，收录研发、专业职能和独立创业团队。暂不收录实习、独立合同工、人力外包或产线倒班岗位。'],
       ['证据','工作方式以具体岗位的原文为准。企业背景不能说明工时、管理风格或福利。公司入档不代表正在招聘。'],
       ['时效','页面读取已提交的数据快照。超过内部复核期限的岗位移入待复核，雇主未必已停止招聘。'],
-      ['收藏与隐私','搜索和筛选在浏览器内完成。收藏仅保存在本机浏览器，可取消收藏或清除本站数据。网站托管服务可能记录访问请求。点击外链后适用对方的隐私政策。']
+      ['收藏与隐私','搜索和筛选在浏览器内完成。收藏、关注、已读状态和上次入口仅保存在当前浏览器。关注后再次打开网站，点击找职位中的关注动态，查看上次标记已读后新收录的岗位。没有后台推送。网站托管服务可能记录访问请求。点击外链后适用对方的隐私政策。']
     ]) list.append(section(title,body));
     return;
   }
@@ -181,31 +251,42 @@ function render() {
   const all = jobs ? data.jobs : data.employers;
   const items = all.filter(x => {
     if (jobs && (due(x) !== pressed('expired') || (pressed('saved') && !saved.has(x.id)))) return false;
+    if (pressed('following') && !follows.has(x.employerId)) return false;
+    if (jobs && pressed('changes') && !isNew(x)) return false;
+    if (!jobs && $('hiring').value && (hiring.has(x.employerId))!==($('hiring').value==='yes')) return false;
     const city = $('city').value;
     if (jobs && city && !(city === 'remote' ? x.pool === 'remote' : x.cities.includes(city))) return false;
     for(const k of Object.keys(filters)) if($(k).value && x[k]!==$(k).value) return false;
     return [x.company,x.name,x.title,x.family,x.mode,x.roleSummary,x.product,x.audience,x.legalName,x.industry,x.seniority,x.ownership,x.workMode,...Object.values(x.workplaceEvidence||{})]
       .join(' ').toLowerCase().includes(q);
   });
+  visibleUpdates=jobs?items.filter(isNew):[];
+  $('markRead').hidden = !pressed('changes') || !visibleUpdates.length;
+  const priority = x => x.pool==='remote'||x.cities.includes('杭州') ? 0 : 1;
+  if (jobs) items.sort((a,b)=>priority(a)-priority(b) || b.verifiedAt.localeCompare(a.verifiedAt));
+  else items.sort((a,b)=>
+    Number(follows.has(b.employerId))-Number(follows.has(a.employerId)) ||
+    Number(hiring.has(b.employerId))-Number(hiring.has(a.employerId)));
   $('expired').textContent = '待复核 ' + data.jobs.filter(due).length;
-  $('sub').textContent = jobs ? items.length + (pressed('expired') ? ' 个待复核岗位 · 在招状态待确认' : ' 个复核期内岗位 · 按需筛选并收藏')
-    : items.length + ' 条记录 · 公司档案与官方招聘入口';
+  $('sub').textContent = jobs ? items.length + (pressed('expired') ? ' 个待复核岗位 · 在招状态待确认' : ' 个复核期内职位')
+    : items.length + ' 家公司 · 仅显示择木已核实的职位';
   if (!items.length) {
-    list.append(el('p', jobs && !pressed('expired') && data.jobs.every(due) ?
+    selected=null;
+    list.append(el('p', pressed('following') && !follows.size ? '还没有关注公司。到「找公司」点击 ＋，下次回来就能看更新。' : jobs && !pressed('expired') && data.jobs.every(due) ?
       '这份快照已到复核期。点击「待复核」查看历史岗位。' : '没有符合条件的记录，请调整筛选。','notice'));
     return;
   }
   if (!items.includes(selected)) selected = mobile.matches ? null : items[0];
-  const grouped=jobs && !q && !pressed('saved') && !pressed('expired') && !['city',...Object.keys(filters)].some(k=>$(k).value);
-  const ordered=grouped?spread(items):items;
+  const grouped=jobs && !q && !pressed('saved') && !pressed('expired') && !pressed('changes') && !pressed('following') && !['city',...Object.keys(filters)].some(k=>$(k).value);
+  const ordered=items;
   const groups = new Map();
   if(grouped) for(const job of ordered){
-    const key=job.employerId+'|'+job.family;
+    const key=job.employerId;
     if(!groups.has(key)) groups.set(key,[]);
     groups.get(key).push(job);
   }
   for(const item of ordered){
-    const key=item.employerId+'|'+item.family;
+    const key=item.employerId;
     const group=grouped?groups.get(key):[item];
     if(!group) continue;
     groups.delete(key);
@@ -213,7 +294,7 @@ function render() {
     const entry=row(first);
     if(group.length>1){
       const more=el('details','','similar');
-      more.append(el('summary','同公司 · 同职能另有 '+(group.length-1)+' 个岗位'));
+      more.append(el('summary','这家公司还有 '+(group.length-1)+' 个岗位'));
       for(const j of group) if(j!==first) more.append(row(j));
       entry.append(more);
     }
@@ -223,8 +304,8 @@ function render() {
 }
 function reset() {
   selected = null;
-  for (const id of ['search','city',...Object.keys(filters)]) $(id).value = '';
-  for (const id of ['saved','expired']) $(id).setAttribute('aria-pressed','false');
+  for (const id of ['search','city','hiring',...Object.keys(filters)]) $(id).value = '';
+  for (const id of ['saved','expired','changes','following']) $(id).setAttribute('aria-pressed','false');
 }
 async function start() {
   const res = await fetch('./data/dashboard.json', {cache:'no-store', credentials:'omit', redirect:'error', mode:'same-origin'});
@@ -240,18 +321,45 @@ async function start() {
     const e=employers.get(j.employerId);
     if(e) Object.assign(j,{company:e.name,industry:e.industry,ownership:e.ownership});
   }
+  if(data.schemaVersion===2) {
+    for (const [id,keys] of follows) {
+      const entry=data.employers.find(e=>e.name===id);
+      if(entry && !follows.has(entry.employerId)) {
+        follows.delete(id); follows.set(entry.employerId,keys);
+      }
+    }
+    remember(memoryKey,JSON.stringify([...follows]));
+  }
   $('date').textContent = '数据快照 ' + data.checkedAt.slice(0,10);
   $('city').add(new Option('全部地区',''));
-  for (const city of new Set(data.jobs.flatMap(j => j.cities).filter(c => c !== "中国"))) $('city').add(new Option(city,city));
-  $('city').add(new Option('中国可远程','remote'));
+  for(const [val,name] of [['杭州','杭州'],['remote','中国大陆远程'],['上海','上海']]) $('city').add(new Option(name,val));
+  $('markRead').onclick = () => {
+    for(const id of follows.keys()) {
+      const read=new Set(follows.get(id));
+      for (const j of visibleUpdates) if(j.employerId===id) read.add(j.id);
+      follows.set(id,[...read]);
+    }
+    remember(memoryKey,JSON.stringify([...follows]));
+    if (!data.jobs.some(isNew)) $('changes').setAttribute('aria-pressed','false');
+    render();
+  };
   document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => {
-    page = b.dataset.page; reset(); render(); window.scrollTo(0,0);
+    page = b.dataset.page; if(page!=='rules') remember(pageKey,page); reset(); render(); window.scrollTo(0,0);
   });
-  for (const id of ['search','city',...Object.keys(filters)]) $(id).oninput = render;
-  for (const id of ['saved','expired']) $(id).onclick = () => {
-    $(id).setAttribute('aria-pressed', String(!pressed(id))); render();
+  for (const id of ['search','city','hiring',...Object.keys(filters)]) $(id).oninput = render;
+  for (const id of ['saved','expired','changes','following']) $(id).onclick = () => {
+    $(id).setAttribute('aria-pressed', String(!pressed(id)));
+    if(id==='changes' && pressed(id)) $('expired').setAttribute('aria-pressed','false');
+    if(id==='expired' && pressed(id)) $('changes').setAttribute('aria-pressed','false');
+    render();
   };
   $('reset').onclick = () => { reset(); render(); };
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && data.jobs.some(j=>due(j) && !j.pastDue)) {
+      for (const j of data.jobs) j.pastDue=due(j);
+      render();
+    }
+  });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobile.matches) closeDetail(); });
   mobile.addEventListener('change', render);
   render();
