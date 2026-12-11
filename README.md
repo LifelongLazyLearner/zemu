@@ -68,3 +68,11 @@ GitHub Free 使用公开仓库，仓库文件和历史也将公开。Settings �
 - 静态版本不提供原站登录、在线编辑、定时抓取或 /api/*。原站任务不会写入 GitHub。首次上线验收后再将旧任务写入目标切换为分支和 PR，关闭旧写入，避免双写。上线前对比导出时间之后的变化。
 - 收藏使用浏览器 localStorage，原域名的收藏不会自动搬迁。私有目录备份仅用于本地对照，不能直接作为 dashboard.json。
 - 参考 [Vercel Git](https://vercel.com/docs/git/vercel-for-github)、[Hobby](https://vercel.com/docs/plans/hobby)、[GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)。
+
+## 公开站点安全
+
+匿名访客可以下载全部发布数据。搜索、筛选和收藏由浏览器处理，不向应用服务器提交。共用设备可通过清除站点数据删除收藏。托管平台可能处理请求日志。
+
+scripts/privacy.mjs 限制数据字段和链接参数，检查常见联系方式及凭据。scripts/check.mjs 同时限制发布文件、检查静态资源。JSON 使用两个空格的标准 JSON.stringify 格式。运行 node scripts/privacy.test.mjs 验证拒绝样例。自动检测不能识别所有人名、上下文或伪装信息，合并前仍须查看原始差异。不要在公开日志中复制可疑值。
+
+Vercel 通过 vercel.json 设置安全响应头。迁移到其他平台时应重新配置并核验这些头。若发现泄露，先移除内容并重新部署，检查旧部署、提交历史和缓存，撤销暴露凭据并核验访问范围。

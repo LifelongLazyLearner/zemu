@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>择木 Zemu · 发现值得加入的公司</title>
   <link rel="stylesheet" href="./style.css">
   <script defer src="./app.js"></script>
@@ -22,7 +22,7 @@
     <header class="heading"><h1 id="title">正在加载机会…</h1><p id="sub" role="status"></p></header>
     <noscript>请启用 JavaScript 读取岗位。</noscript>
     <div id="tools" hidden>
-      <input id="search" type="search" placeholder="搜索公司、岗位或关键词" aria-label="搜索">
+      <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索公司、岗位或关键词" aria-label="搜索">
       <select id="city" aria-label="地区"></select>
       <select id="family" aria-label="职能"></select>
       <button id="saved" aria-pressed="false">☆ 已收藏</button>
