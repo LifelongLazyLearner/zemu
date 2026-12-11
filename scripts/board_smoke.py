@@ -3,7 +3,7 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
-from monitor import channels, pages, questions
+from monitor import BoardError, channels, pages, questions
 
 
 if __name__ == '__main__':
@@ -19,6 +19,9 @@ if __name__ == '__main__':
             rows = pages(provider,slug)
             passed[provider] += 1
             print(provider, slug, 'board parsed', len(rows), 'records', flush=True)
+        except BoardError as exc:
+            print(f'::warning::{provider}/{slug} check required ({exc})')
+            continue
         except Exception as exc:
             print(f'::warning::{provider}/{slug} unavailable ({type(exc).__name__})')
             continue

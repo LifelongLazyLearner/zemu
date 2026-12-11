@@ -73,7 +73,10 @@ class Monitor(unittest.TestCase):
         self.assertEqual(result[1][0]['flags']['form-residency'],1)
         self.assertNotIn('Unique content',json.dumps(result))
         self.assertNotIn('Shanghai',json.dumps(result))
-        self.assertEqual(m.questions('lever','ab','cd',lambda url,html:'<script>USD</script>US hours?'),['hours'])
+        self.assertEqual(list(m.questions('lever','ab','cd',lambda url,html:'<script>USD</script>US hours?')),['hours'])
+        def moved(url):
+            return {'questions':[{'label':'Based in Beijing?'}]} if 'questions=true' in url else read(url)
+        self.assertEqual(m.monitor(d,result[0],NOW+604801,moved)[1][0]['flags']['form-changed'],1)
         def broken(*args):
             raise TimeoutError()
         prev=result[0]

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['fix/**']
-    paths: ['scripts/monitor.py', '.github/workflows/boards.yml']
+    paths: ['scripts/monitor.py', 'scripts/board_smoke.py', '.github/workflows/boards.yml']
 permissions:
   contents: read
   actions: read

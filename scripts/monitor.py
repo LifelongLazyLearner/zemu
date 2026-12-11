@@ -33,7 +33,7 @@ API = {
 }
 HOSTS = {urlsplit(u).hostname for u in API.values()} | {'jobs.lever.co'}
 SLUG = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,89}')
-REGION = re.compile(r'杭州|上海|中国|Hang[ -]?zhou|Shang[ -]?hai|Mainland China|\b(?:CHN?|China|PRC)\b', re.I)
+REGION = re.compile(r'杭州|上海|中国|Hang[ -]?zhou|Shang[ -]?hai|Mainland China|\b(?:CN|CHN|China|PRC)\b', re.I)
 EXCLUDED = re.compile(r'实习|劳务派遣|独立承包|兼职|\b(intern(ship)?s?|co-op|freelanc(er|e)|contractor|part[ -]time|temporary)\b', re.I)
 TOPICS = {
     'residency': r'based in|reside|residing|relocat|commut|常驻|搬迁',
@@ -76,17 +76,21 @@ def channels(data):
     return found
 
 
+class BoardError(ValueError):
+    """Only fixed diagnostics, never copy a response into logs."""
+
+
 def read(url, html=False):
     time.sleep(0.45)
     status, body = public_get(url, HOSTS, 20_000_000, as_html=html)
     if status:
-        raise ValueError('source unavailable')
+        raise BoardError(status)
     return body if html else json.loads(body)
 
 
 def pages(kind, board, fetch=read):
     if kind not in API or not SLUG.fullmatch(board) or '..' in board:
-        raise ValueError('bad board')
+        raise BoardError('bad board')
     root = API[kind].format(board)
     rows, seen, total = [], set(), None
     for _ in range(MAX_PAGES):
@@ -100,7 +104,7 @@ def pages(kind, board, fetch=read):
             if total is None:
                 total = int(doc['totalFound'])
             if total != int(doc['totalFound']) or int(doc.get('offset', len(rows))) != len(rows):
-                raise ValueError('changing board')
+                raise BoardError('changing board')
             block = doc['content']
         elif kind == 'lever':
             block = doc
@@ -109,16 +113,20 @@ def pages(kind, board, fetch=read):
             if kind == 'greenhouse':
                 total = doc.get('meta', {}).get('total')
         if not isinstance(block, list):
-            raise ValueError('incomplete response')
+            raise BoardError('incomplete response')
         for job in block:
             uid = str(job.get('id') or job.get('uuid') or '')
             if kind == 'ashby' and not uid:
                 uid = urlsplit(job['jobUrl']).path.rstrip('/').split('/')[-1]
             title = job.get('name') if kind == 'smartrecruiters' else job.get('text' if kind == 'lever' else 'title')
-            if not SLUG.fullmatch(uid) or uid in seen or not isinstance(title, str) or not title.strip():
-                raise ValueError('invalid row or repeated page')
+            if not SLUG.fullmatch(uid):
+                raise BoardError('unusable posting identifier')
+            if uid in seen:
+                raise BoardError('repeated posting identifier or page')
+            if not isinstance(title, str) or not title.strip():
+                raise BoardError('missing title')
             if kind == 'greenhouse' and not uid.isdigit():
-                raise ValueError('invalid requisition')
+                raise BoardError('invalid requisition')
             seen.add(uid)
             if kind == 'lever':
                 loc = job['categories']
@@ -138,10 +146,10 @@ def pages(kind, board, fetch=read):
             if len(rows) == int(total):
                 return rows
             if not block or kind != 'smartrecruiters' or len(rows) > int(total):
-                raise ValueError('missing page')
+                raise BoardError('missing page')
         elif kind != 'lever' or len(block) < PAGE:
             return rows
-    raise ValueError('page limit reached')
+    raise BoardError('page limit reached')
 
 
 class Labels(HTMLParser):
@@ -175,8 +183,13 @@ def questions(kind, board, uid, fetch=read):
     else:
         return []
     if not labels:
-        raise ValueError('unreadable form')
-    return sorted(name for name, pattern in TOPICS.items() if any(re.search(pattern, q, re.I) for q in labels))
+        raise BoardError('unreadable form')
+    matches = {}
+    for name, pattern in TOPICS.items():
+        lines = [q.strip() for q in labels if re.search(pattern, q, re.I)]
+        if lines:
+            matches[name] = digest(lines)
+    return matches
 
 
 def update(previous, rows, now, key, fetch=read, budget=None):
@@ -219,6 +232,8 @@ def update(previous, rows, now, key, fetch=read, budget=None):
                         events['form-changed'] += 1
                 record.update(form=signature, checked=now)
             except Exception:
+                record.pop('checked', None)
+                record.pop('form', None)
                 events['form-unavailable'] += 1
         current[token] = record
     present = {digest(uid) for uid, *_ in rows}
@@ -236,7 +251,7 @@ def update(previous, rows, now, key, fetch=read, budget=None):
 def monitor(data, prior, now, fetch=read):
     boards = channels(data)
     if not boards:
-        raise ValueError('No employer boards. Check data version.')
+        raise BoardError('No employer boards. Check data version.')
     state, queue, bad, budget = {}, [], 0, [MAX_FORMS]
     ordered = sorted(boards)
     # Rotate the first board to share the bounded form budget across runs.
