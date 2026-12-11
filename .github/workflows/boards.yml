@@ -1,0 +1,84 @@
+name: Employer boards
+on:
+  schedule:
+    - cron: '8 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: ['fix/**']
+    paths: ['scripts/monitor.py', 'scripts/board_smoke.py', '.github/workflows/boards.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: employer-boards-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  boards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B scripts/monitor_test.py && python3 -B scripts/triage_test.py
+      - name: Test registered boards without publishing data or retaining state
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # During v1 rollout only, exercise a single same-repository owner data proposal.
+          # Read JSON as data. Never check out code from a proposal.
+          input=docs/data/dashboard.json
+          if [[ $(jq -r .schemaVersion "$input") == 1 ]]; then
+            ref=$(gh pr list --base main --state open --json headRefName,headRefOid,isCrossRepository,author --jq '[.[] | select(.isCrossRepository == false and (.headRefName|startswith("data/")) and .author.login=="LifelongLazyLearner")] | if length == 1 then .[0].headRefOid else "" end')
+            if [[ "$ref" =~ ^[a-f0-9]{40}$ ]]; then
+              gh api "repos/$GITHUB_REPOSITORY/contents/docs/data/dashboard.json?ref=$ref" --jq .content | base64 -d > "$RUNNER_TEMP/sample.json"
+              input="$RUNNER_TEMP/sample.json"
+            fi
+          fi
+          unset GH_TOKEN
+          python3 -B scripts/board_smoke.py "$input"
+      - name: Read previous main snapshot and compare the boards
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/check.mjs
+          args=()
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=board-state&per_page=30" --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch=="main" and .workflow_run.head_repository_id==.workflow_run.repository_id)] | max_by(.id) | .workflow_run.id // empty')
+          if [[ -n "$previous" ]]; then
+            gh run download "$previous" -n board-state -D "$RUNNER_TEMP/previous"
+            args=(--previous "$RUNNER_TEMP/previous/state.json")
+          else
+            echo "::warning::Starting a board baseline without a previous artifact"
+          fi
+          unset GH_TOKEN
+          python3 -B scripts/monitor.py --out "$RUNNER_TEMP/boards" "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always() && github.ref == 'refs/heads/main' && github.event_name != 'push'
+        with:
+          name: board-state
+          path: ${{ runner.temp }}/boards/
+          retention-days: 14
+          if-no-files-found: warn
+  live:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify deployed files independently of board changes
+        run: |
+          set -euo pipefail
+          if [[ -f scripts/indexing.mjs ]]; then VERCEL_ENV=production node scripts/indexing.mjs; fi
+          for asset in index.html app.js style.css data/dashboard.json; do
+            url="https://zemu-brown.vercel.app/$asset"
+            if [[ "$asset" == index.html ]]; then url="https://zemu-brown.vercel.app/"; fi
+            curl --fail --silent --show-error --max-time 20 --retry 1 "$url" -o "$RUNNER_TEMP/live"
+            cmp "docs/$asset" "$RUNNER_TEMP/live"
+          done
+          node -e "if(Date.now()-Date.parse(require('./docs/data/dashboard.json').checkedAt)>7*86400000)throw Error('Public data review overdue')"
