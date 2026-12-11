@@ -1,3 +1,1 @@
-# Zemu
-
-@./AGENTS.md
+# Zemu\n\n@./AGENTS.md\n\nUse MAINTENANCE.md for the data contract and validation commands.\n
