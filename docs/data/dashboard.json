@@ -1,141 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-11T01:05:33.141Z",
+  "checkedAt": "2026-12-11T08:17:01Z",
   "jobs": [
-    {
-      "id": "jobicy-156997",
-      "company": "Canonical",
-      "title": "Linux Software Engineer - Ubuntu for Next-Gen Silicon (multiple roles and seniority levels)",
-      "family": "工程",
-      "pool": "remote",
-      "mode": "中国可远程",
-      "sector": "Linux 与 Ubuntu",
-      "verifiedAt": "2026-12-11",
-      "url": "https://jobicy.com/jobs/156997-linux-software-engineer-ubuntu-for-next-gen-silicon-multiple-roles-and-seniority-levels",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "evidence",
-        "autonomy": "unknown",
-        "international": "evidence"
-      },
-      "salary": "未披露",
-      "category": "国际科技公司",
-      "experience": "多个资历级别",
-      "source": "Jobicy",
-      "cities": [
-        "中国"
-      ],
-      "roleSummary": "面向新一代芯片优化 Ubuntu；岗位涵盖多个资历级别，需参加线下团队活动。",
-      "reviewUntil": "2026-12-13T01:05:33.141Z"
-    },
-    {
-      "id": "jobicy-156946",
-      "company": "Supabase",
-      "title": "Platform Engineer - Compute Capacity",
-      "family": "工程",
-      "pool": "remote",
-      "mode": "中国可远程",
-      "sector": "云基础设施",
-      "verifiedAt": "2026-12-11",
-      "url": "https://jobicy.com/jobs/156946-platform-engineer-compute-capacity",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "evidence",
-        "autonomy": "unknown",
-        "international": "evidence"
-      },
-      "salary": "未披露",
-      "category": "国际科技公司",
-      "experience": "详见招聘页",
-      "source": "Jobicy",
-      "cities": [
-        "中国"
-      ],
-      "roleSummary": "负责计算资源容量规划、资源调度与自动化。",
-      "reviewUntil": "2026-12-13T01:05:33.141Z"
-    },
-    {
-      "category": "国际科技公司",
-      "sector": "开发者工具",
-      "experience": "5 年以上或同等经验",
-      "salary": "未披露",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "evidence",
-        "autonomy": "unknown",
-        "international": "evidence"
-      },
-      "id": "jobicy-156943",
-      "company": "Supabase",
-      "title": "Product Manager - Realtime",
-      "family": "产品",
-      "pool": "remote",
-      "mode": "中国可远程 · 全球远程",
-      "verifiedAt": "2026-12-09",
-      "url": "https://jobs.ashbyhq.com/supabase/bd5ce178-84c9-469e-89f4-493c21b50622",
-      "cities": [
-        "中国"
-      ],
-      "applyUrl": "https://jobs.ashbyhq.com/supabase/bd5ce178-84c9-469e-89f4-493c21b50622/application",
-      "evidence": "https://supabase.com/careers",
-      "roleSummary": "负责 Realtime 的路线图、功能取舍和定价，围绕广播、在线状态和数据库变更改进开发体验。",
-      "reviewUntil": "2026-12-16T01:00:00Z",
-      "source": "official"
-    },
-    {
-      "category": "国际科技公司",
-      "sector": "云存储",
-      "experience": "详见招聘页",
-      "salary": "未披露",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "evidence",
-        "autonomy": "unknown",
-        "international": "evidence"
-      },
-      "id": "jobicy-156940",
-      "company": "Supabase",
-      "title": "Software Engineer - Storage",
-      "family": "工程",
-      "pool": "remote",
-      "mode": "中国可远程 · 全球远程",
-      "verifiedAt": "2026-12-11",
-      "url": "https://jobs.ashbyhq.com/supabase/9f2ba0b2-6d3b-43ea-990f-5b4bf3930520",
-      "cities": [
-        "中国"
-      ],
-      "applyUrl": "https://jobs.ashbyhq.com/supabase/9f2ba0b2-6d3b-43ea-990f-5b4bf3930520/application",
-      "evidence": "https://supabase.com/careers",
-      "roleSummary": "加入 Supabase Storage 团队，跨客户端库、CLI、CDN、存储服务与部署基础设施改进对象存储体验；负责开放文件格式、边缘上传、性能、可观测性和可靠性，并处理系统性支持问题。该岗位属于规模化开源开发者平台的存储产品团队，要求端到端拥有并交付改进。",
-      "reviewUntil": "2026-12-18T01:00:00Z",
-      "source": "official"
-    },
-    {
-      "id": "jobicy-156939",
-      "company": "Supabase",
-      "title": "Data API Engineer",
-      "family": "数据",
-      "pool": "remote",
-      "mode": "中国可远程",
-      "sector": "数据库 API",
-      "verifiedAt": "2026-12-11",
-      "url": "https://jobicy.com/jobs/156939-data-api-engineer",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "evidence",
-        "autonomy": "unknown",
-        "international": "evidence"
-      },
-      "salary": "未披露",
-      "category": "国际科技公司",
-      "experience": "至少 3 年 Haskell 经验",
-      "source": "Jobicy",
-      "cities": [
-        "中国"
-      ],
-      "roleSummary": "开发数据库 API；要求至少 3 年 Haskell 经验。",
-      "reviewUntil": "2026-12-13T01:05:33.141Z"
-    },
     {
       "category": "国际业务",
       "sector": "官方招聘链接",
@@ -681,62 +547,6 @@
         "autonomy": "unknown",
         "international": "unknown"
       },
-      "id": "supabase-spark-pm",
-      "company": "Supabase",
-      "title": "Product Manager - Spark",
-      "family": "产品",
-      "cities": [
-        "中国"
-      ],
-      "pool": "remote",
-      "mode": "中国可远程 · 全球远程",
-      "url": "https://jobs.ashbyhq.com/supabase/85f4d148-4602-4139-802a-962705133892",
-      "applyUrl": "https://jobs.ashbyhq.com/supabase/85f4d148-4602-4139-802a-962705133892/application",
-      "evidence": "https://supabase.com/careers",
-      "roleSummary": "主导新产品 Spark 从 MVP 到正式发布，设计项目从试验升级至生产的路径，协同工程、增长和财务确定定价与衡量指标。",
-      "reviewUntil": "2026-12-16T01:00:00Z",
-      "source": "official",
-      "verifiedAt": "2026-12-09"
-    },
-    {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
-      "id": "supabase-admin-governance-pm",
-      "company": "Supabase",
-      "title": "Product Manager - Administration & Governance",
-      "family": "产品",
-      "cities": [
-        "中国"
-      ],
-      "pool": "remote",
-      "mode": "中国可远程 · 全球远程",
-      "url": "https://jobs.ashbyhq.com/supabase/c20228c2-45ff-4b77-ab77-906f39a06ca3",
-      "applyUrl": "https://jobs.ashbyhq.com/supabase/c20228c2-45ff-4b77-ab77-906f39a06ca3/application",
-      "evidence": "https://supabase.com/careers",
-      "roleSummary": "负责企业内部开发平台的路线图，设计自助开通、项目归属、权限、审计与成本控制，衡量从首次采用到生产使用的转化。",
-      "reviewUntil": "2026-12-16T01:00:00Z",
-      "source": "official",
-      "verifiedAt": "2026-12-09"
-    },
-    {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "coupang-8225027",
       "company": "Coupang",
       "title": "[Ads Quality Global Ranking] Senior Staff Machine Learning Engineer I",
@@ -837,6 +647,56 @@
       "reviewUntil": "2026-12-18T01:00:00Z",
       "source": "official",
       "verifiedAt": "2026-12-11"
+    },
+    {
+      "id": "optiver-shanghai-neo-architect",
+      "company": "Optiver",
+      "title": "Solution Architect, Network Enablement & Optimisation",
+      "family": "工程",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "上海 · 办公方式待确认",
+      "url": "https://www.optiver.com/join-us/jobs/technology/shanghai/solution-architect-network-enablement-and-optimisation/",
+      "source": "official",
+      "applyUrl": "https://www.optiver.com/join-us/jobs/technology/shanghai/solution-architect-network-enablement-and-optimisation/apply",
+      "evidence": "https://www.optiver.com/join-us/jobs/technology/shanghai/solution-architect-network-enablement-and-optimisation/",
+      "roleSummary": "在全球 NEO 团队与亚太负责人、交易及工程团队协作，设计中国境内及跨境低延迟网络。评估自建和采购方案，权衡延迟、成本与交付周期，推动合作和落地。需普通话及工作英语，定期在国内外出差。",
+      "experience": "有经验社招",
+      "signals": {
+        "hours": "unknown",
+        "flexibility": "unknown",
+        "autonomy": "evidence",
+        "international": "evidence"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z"
+    },
+    {
+      "id": "optiver-shanghai-technology-procurement",
+      "company": "Optiver",
+      "title": "Technology Procurement Sourcing Specialist",
+      "family": "采购",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "上海 · 办公方式待确认",
+      "url": "https://www.optiver.com/join-us/jobs/technology/shanghai/technology-procurement-sourcing-specialist/",
+      "source": "official",
+      "applyUrl": "https://www.optiver.com/join-us/jobs/technology/shanghai/technology-procurement-sourcing-specialist/apply",
+      "evidence": "https://www.optiver.com/join-us/jobs/technology/shanghai/technology-procurement-sourcing-specialist/",
+      "roleSummary": "在采购团队独立推进技术硬件及服务采购，比较供应商、参与或主导商务和合同谈判，处理履约问题。分析支出并交付成本优化建议，用自动化改善采购流程。最终签约权限待授权说明确认。",
+      "experience": "4–8 年相关经验",
+      "signals": {
+        "hours": "unknown",
+        "flexibility": "unknown",
+        "autonomy": "evidence",
+        "international": "unknown"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z"
     }
   ],
   "companies": [
@@ -1058,6 +918,38 @@
       "extraSource": "https://www.deeprobotics.cn/recruit/society.html",
       "checkedOn": "2026-12-11",
       "legalName": "云深处科技股份有限公司"
+    },
+    {
+      "name": "博世电动工具（中国）有限公司",
+      "product": "博世集团在杭州的电动工具企业。集团 2025 年报列示持股 100%。产品包括充电式工具、电钻和专业测量工具。",
+      "audience": "面向需要钻孔、紧固和现场测量的施工、安装及维修人员。",
+      "source": "https://www.bosch-pt.com.cn/cn/zh/",
+      "extraSource": "https://assets.bosch.com/media/global/bosch_group/our_figures/pdf/bosch-annual-report-2025.pdf",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "name": "State Street 道富",
+      "product": "集团提供资产托管、基金会计和投资管理服务。官网列有杭州的 State Street Technology (Zhejiang) Co., Ltd.，当地团队负责的具体产品待岗位说明确认。",
+      "audience": "面向资产管理机构及其他机构投资者，支持投资组合的日常运营和管理。",
+      "source": "https://www.statestreet.com/us/en",
+      "extraSource": "https://www.statestreet.com/us/en/about/our-story/office-locations",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "name": "Amazon 亚马逊",
+      "product": "经营线上零售平台，并通过 AWS 提供云计算服务。官方招聘网站设有杭州站点，当地具体业务归属待职位说明确认。",
+      "audience": "零售平台面向消费者，云服务面向需要计算、存储等基础设施的企业和开发团队。",
+      "source": "https://www.aboutamazon.com/what-we-do",
+      "extraSource": "https://amazon.jobs/content/en/locations/china/hangzhou",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "name": "Optiver",
+      "product": "在金融市场持续报出买卖价格，使用自有资金和交易系统提供流动性。上海技术岗位涉及连接中国和海外市场的低延迟网络。",
+      "audience": "面向需要买卖报价及交易流动性的市场参与者，具体交易对手未披露。",
+      "source": "https://www.optiver.com/join-us/jobs/",
+      "extraSource": "https://www.optiver.com/join-us/jobs/technology/shanghai/solution-architect-network-enablement-and-optimisation/",
+      "checkedOn": "2026-12-11"
     }
   ],
   "watchlist": [
