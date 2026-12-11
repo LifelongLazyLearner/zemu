@@ -36,10 +36,10 @@ Version 2 uses one employer registry. The reader and checks also accept the prio
 | Job | Preserve id for favorites. Link employerId to one full profile. Use employmentType full_time when explicit or regular for a confirmed regular position without stated hours. Include requisitionId when a public ID can be safely represented. For long numeric SmartRecruiters IDs use the canonical URL only. Preserve title. Choose family by the primary deliverable, independent of employer industry and seniority. A manager title alone does not establish direct reports. |
 | Location | cities, pool (local or remote), mode and workMode. Use local for commuting restrictions. Require explicit mainland permission in workplaceEvidence.location for remote. Check both header and body. |
 | Source | source is official. Use public HTTPS url, applyUrl and evidence. A posting with a working embedded application or an explicit route can be its own applyUrl. Review the employer, actual application path, employment type and location. Exclude internships. |
-| Details | roleSummary, optional salary and experience. Include only explicit job facts under workplaceEvidence. Each fact must be traceable to url or evidence. Omit unreported facts. Do not convert language requirements to office language or benefits to hours. |
+| Details | roleSummary, optional salary and experience. Include only explicit job facts under workplaceEvidence. Each fact must be traceable to url or evidence. Omit unreported facts. An optional workplaceEvidence.application string may summarize a material, verified screening question traceable to the public form at applyUrl. Do not store raw forms or applicant data. Do not convert language requirements to office language or benefits to hours. |
 | Time | verifiedAt (YYYY-MM-DD), reviewUntil (UTC timestamp ending in Z). Due roles move out of the default feed. Internal review is independent of employer closing dates. |
 
-See scripts/model.mjs for enums and scripts/privacy.mjs for accepted keys. Run the validation commands above on each change. Review high concentration without suppressing valid openings. The default view interleaves employers and folds related roles. Search, filters and saved jobs show all matches.
+See scripts/model.mjs for enums and scripts/privacy.mjs for accepted keys. Run the validation commands above on each change. Review high concentration without suppressing valid openings. The default view prioritizes Hangzhou and mainland remote work and shows one expandable group per employer. Search, filters and saved jobs show all matches.
 
 ## Read-only triage and pilot
 
@@ -47,15 +47,19 @@ The Posting triage workflow runs on main on Tuesdays and Fridays at 00:30 UTC. R
 
 For the first 30 days, compare weekly counts of unique new employers, new roles at known employers, active functions, engineering plus product share, employer concentration, one and two distinct workplace facts, missing profiles, link failures and review effort. Count new employers by identity across all historical tables. Measure the full dataset separately from the current feed. The check script reports snapshot metrics. Treat targets as diagnostics and never as admission rules. At day 90, revisit the first cohort without openings. Test mainland availability from real local networks before making availability claims. Evaluate a weekly digest before adding a subscription service. No tracking is required.
 
+When the Employer boards workflow is installed, it checks registered public feeds daily at 00:08 UTC. Review the summary and the review.json file in board-state. Never promote automated findings directly. A board needs a successful fetch before you report it as monitored. Missing, partial or repeated pages and 48-hour absence hints require inspection. Website-only employers remain in manual rotation. Test the monitoring scripts with python3 -B scripts/monitor_test.py when available. Track owner review time against a two-hour weekly pilot budget. The founder reviews each weekly data PR and all eligibility changes. No auto-merge.
+
 ## Release and rollback
 
 Follow AGENTS.md. Inspect the raw diff, then review the Dashboard workflow in .github/workflows/check.yml. The owner merges the PR. Vercel deploys main from the repository root with the Other preset. vercel.json validates the build and publishes only docs/. No application secrets or package installation are required.
+
+The production build runs scripts/indexing.mjs after validation. HTML remains excluded from indexing in local builds, previews and v1. Only the validated production v2 landing page opts in. The data endpoint retains the exclusion header. Inspect deployed HTML and response headers before claiming indexing eligibility. Running the build step modifies the build copy only. Use a disposable copy for release simulations.
 
 Check the Vercel status for the merged SHA and compare https://zemu-brown.vercel.app/ and its assets, including /data/dashboard.json, with that commit. Record deployment and live verification separately. For rollback, open a revert PR and repeat verification after owner merge. If using GitHub Pages, publish main /docs and retest under the project subpath. Recheck security headers on any new host.
 
 ## Privacy and history
 
-The public site does not require a login. Search and filters run locally. Favorites use browser localStorage and do not transfer between domains. Hosting providers may log requests. Never use a private backup as public JSON.
+The public site does not require a login. Search and filters run locally. Favorites, last view, followed employer IDs and seen job IDs use browser localStorage and do not transfer between domains or browsers. Following an employer snapshots current IDs. Newly listed IDs remain unread until explicitly acknowledged. A verification date change alone never fires an alert. Hosting providers may log requests. Never use a private backup as public JSON.
 
 scripts/privacy.mjs checks accepted fields, URL parameters, common identifiers and secrets. Review free text manually for names and contextual disclosures. If something leaks, remove it through an urgent PR, verify the redeployment, inspect caches, prior deployments and Git history, and have the owner revoke exposed credentials.
 

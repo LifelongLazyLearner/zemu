@@ -11,6 +11,7 @@ export function checkModel(d){
   const ids=new Set(), names=new Set(), postings=new Set(), requisitions=new Set();
   for(const e of d.employers){
     assert(id(e.employerId) && !ids.has(e.employerId),'Duplicate or invalid employer ID');
+    assert(!/^(阿里巴巴|腾讯|字节跳动|美团|拼多多|京东|百度|网易|快手|小红书|蚂蚁集团|Alibaba|Tencent|ByteDance|Meituan|PDD|JD[.]com|Baidu|NetEase|Kuaishou|Xiaohongshu|TikTok|Douyin|Ant International)(?:集团|控股|国际|中国|科技|公司|$|[ (（.-])/i.test(e.name.trim()),'Excluded parent or subsidiary');
     assert(filled(e.name) && !names.has(e.name.trim().toLowerCase()),'Duplicate or invalid employer');
     ids.add(e.employerId);
     names.add(e.name.trim().toLowerCase());
@@ -30,8 +31,10 @@ export function checkModel(d){
     for(const v of [j.salary,j.experience].filter(x=>x!==undefined)) assert(filled(v));
     assert(j.workplaceEvidence && Object.values(j.workplaceEvidence).every(filled),'Invalid workplace facts');
     for(const url of [j.url,j.evidence,j.applyUrl]) assert(!/(?:^|[.-])(?:test|staging)[.]/i.test(new URL(url).hostname),'Non-production URL');
-    if(j.pool==='remote') assert(j.workMode==='远程' && j.cities.includes('中国') && filled(j.workplaceEvidence.location),'Missing mainland evidence');
-    else assert(!j.cities.includes('中国'),'Invalid local city');
+    if(j.pool==='remote') assert(j.workMode==='远程' && j.cities.length===1 && j.cities[0]==='中国' &&
+      filled(j.workplaceEvidence.location) && /中国|大陆/.test(j.workplaceEvidence.location) &&
+      !/不含中国|不支持中国|仅限境外|不含大陆/.test(j.workplaceEvidence.location),'Missing mainland evidence');
+    else assert(!j.cities.includes('中国') && j.workMode!=='远程','Invalid local city');
     if(j.employmentType!==undefined) assert(['full_time','regular'].includes(j.employmentType),'Invalid employment type');
     if(j.requisitionId!==undefined){
       assert(/^[A-Za-z0-9_-]{2,80}$/.test(j.requisitionId),'Invalid requisition ID');
@@ -51,12 +54,17 @@ export function checkModel(d){
 export function metrics(d) {
   const counts = new Map();
   for (const j of d.jobs) counts.set(j.employerId,(counts.get(j.employerId)||0)+1);
+  const dimensions = j => {
+    const keys = new Set(Object.keys(j.workplaceEvidence).filter(k=>k!=='application'));
+    if (j.workMode!=='未披露') keys.add('location');
+    return keys.size;
+  };
   return {
     employers:d.employers.length, hiring:counts.size, jobs:d.jobs.length,
     functions:new Set(d.jobs.map(j=>j.family)).size,
     engineeringAndProduct:d.jobs.filter(j=>['工程','产品'].includes(j.family)).length,
-    withWorkplaceFacts:d.jobs.filter(j=>Object.keys(j.workplaceEvidence).length || ['现场','远程','混合','通勤圈限制'].includes(j.workMode)).length,
-    withTwoFacts:d.jobs.filter(j=>Object.keys(j.workplaceEvidence).length + Number(['现场','混合'].includes(j.workMode))>=2).length,
+    withWorkplaceFacts:d.jobs.filter(j=>dimensions(j)>0).length,
+    withTwoFacts:d.jobs.filter(j=>dimensions(j)>=2).length,
     concentrated:[...counts].filter(([,n])=>n>3 || n/d.jobs.length>0.15).length
   };
 }

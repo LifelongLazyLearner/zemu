@@ -41,7 +41,8 @@ unique(d.companies.map(c=>c.name.toLowerCase().trim()));
 unique(d.watchlist.map(w=>w.employer));
 for (const j of d.jobs) {
   required(j,'id company title family pool mode url source roleSummary');
-  assert(!/实习|\binterns?(ships?)?\b|实训生|co-op\b|在校生专属/i.test(j.title+" "+j.roleSummary),'Invalid job record');
+  assert(!/独立合同工|独立承包|劳务派遣|人力外包|实习|\binterns?(ships?)?\b|实训生|co-op\b|在校生专属/i.test(j.title+" "+j.roleSummary),'Invalid job record');
+  assert(!/\b(independent contractor|contractor|freelanc(e|er)|gig work|traineeship|temporary|part[ -]time)\b|兼职|钟点工|外包派遣|产线操作|倒班生产/i.test(j.title),'Ineligible employment path');
   assert(['local','remote'].includes(j.pool));
   assert(['official','Jobicy'].includes(j.source));
   assert(Array.isArray(j.cities) && j.cities.length && j.cities.every(s=>typeof s==='string' && s.trim()));
