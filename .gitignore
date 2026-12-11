@@ -1,0 +1,16 @@
+.env*
+.vercel/
+node_modules/
+dist/
+.DS_Store
+*.log
+*.pem
+*.key
+*.zip
+*.tar.gz
+private*/
+backup*/
+catalog.json
+visible.json
+*.local.*
+__pycache__/

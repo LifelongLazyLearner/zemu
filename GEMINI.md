@@ -1,0 +1,3 @@
+# Zemu
+
+@./AGENTS.md
