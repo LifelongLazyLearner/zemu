@@ -20,34 +20,45 @@ careers.appliedmaterials.com www.databricks.com careers.fedex.com jobs.standardc
 CLOSED = re.compile(r'no longer (?:available|accepting applications)|position (?:is closed|has been filled)|job has expired|已下线|停止招聘|已结束', re.I)
 
 
-def probe(url):
+def public_get(url, allowed, limit, as_html=False):
     u = urlsplit(url)
-    if u.scheme != 'https' or u.netloc not in HOSTS:
-        return 'unreviewed-host'
-    # Pin the checked address and retain the original hostname for TLS validation.
+    if u.scheme != 'https' or u.netloc not in allowed or u.username or u.port:
+        return 'unreviewed-host', None
+    # Pin a public address while keeping the original TLS hostname.
     address = socket.getaddrinfo(u.hostname, 443, type=socket.SOCK_STREAM)[0][4][0]
-    if not ipaddress.ip_address(address).is_global:
-        return 'blocked-address'
-    conn = HTTPSConnection(u.hostname, timeout=7)
-    conn._create_connection = lambda *args, **kwargs: socket.create_connection((address, 443), 7)
+    ip = ipaddress.ip_address(address)
+    if not ip.is_global or ip.is_multicast:
+        return 'blocked-address', None
+    conn = HTTPSConnection(u.hostname, timeout=9)
+    conn._create_connection = lambda *args, **kwargs: socket.create_connection((address, 443), 9)
     try:
+        mime = 'text/html' if as_html else 'application/json'
         conn.request('GET', u.path + ('?' + u.query if u.query else ''),
-                     headers={'User-Agent': 'ZemuLinkCheck/1.0', 'Accept': 'text/html'})
+                     headers={'User-Agent': 'ZemuLinkCheck/1.1', 'Accept': mime})
         res = conn.getresponse()
         if res.status != 200:
-            return 'http-' + str(res.status)
-        if res.headers.get_content_type() != 'text/html':
-            return 'check-content'
-        body = res.read(524288).decode('utf-8', 'ignore')
-        body = re.sub(r'<(script|style)\b.*?</\1>', ' ', body, flags=re.I | re.S)
-        plain = ' '.join(re.sub(r'<[^>]*>', ' ', body).split())
-        if CLOSED.search(plain):
-            return 'closure-text'
-        if len(plain) < 200:
-            return 'thin-page'
-        return None
+            return 'http-' + str(res.status), None
+        if res.headers.get_content_type() != mime:
+            return 'check-content', None
+        raw = res.read(limit+1)
+        if len(raw)>limit:
+            return 'oversized', None
+        return None, raw.decode('utf8')
     finally:
         conn.close()
+
+
+def probe(url):
+    status, body = public_get(url, HOSTS, 2000000, as_html=True)
+    if status:
+        return status
+    body = re.sub(r'<(script|style)\b.*?</\1>', ' ', body, flags=re.I | re.S)
+    plain = ' '.join(re.sub(r'<[^>]*>', ' ', body).split())
+    if CLOSED.search(plain):
+        return 'closure-text'
+    if len(plain) < 200:
+        return 'thin-page'
+    return None
 
 
 def triage(jobs, now, fetch=probe):
