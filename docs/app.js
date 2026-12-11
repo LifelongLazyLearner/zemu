@@ -152,7 +152,17 @@ function render() {
   $('title').textContent = {jobs:'探索工作机会', companies:'公司观察', rules:'规则与来源'}[page];
   $('tools').hidden = rules;
   for (const id of ['city','family','seniority','workMode','saved','expired']) $(id).hidden = !jobs;
-  for(const k of Object.keys(filters)) $(k).hidden ||= $(k).children.length<2;
+  for(const k of Object.keys(filters)){
+    const select=$(k);
+    const rows=jobs ? data.jobs : data.employers;
+    if(!rules && select.datasetPage!==page){
+      select.replaceChildren();
+      select.add(new Option('全部'+filters[k],''));
+      for(const value of new Set(rows.map(r=>r[k]).filter(Boolean))) select.add(new Option(value,value));
+      select.datasetPage=page;
+    }
+    select.hidden=rules || (!jobs && !['industry','ownership'].includes(k)) || select.children.length<2;
+  }
   $('detail').hidden = true;
   const list = $('list');
   list.className = rules ? 'wide' : '';
@@ -234,11 +244,6 @@ async function start() {
   $('city').add(new Option('全部地区',''));
   for (const city of new Set(data.jobs.flatMap(j => j.cities).filter(c => c !== "中国"))) $('city').add(new Option(city,city));
   $('city').add(new Option('中国可远程','remote'));
-  for (const [k,label] of Object.entries(filters)){
-    $(k).add(new Option('全部'+label,''));
-    const rows=['industry','ownership'].includes(k)?data.employers:data.jobs;
-    for(const v of new Set(rows.map(j=>j[k]).filter(Boolean))) $(k).add(new Option(v,v));
-  }
   document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => {
     page = b.dataset.page; reset(); render(); window.scrollTo(0,0);
   });
