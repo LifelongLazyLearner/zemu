@@ -21,9 +21,24 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -B scripts/monitor_test.py && python3 -B scripts/triage_test.py
-      - name: Check four public feeds without changing data
+      - name: Test registered boards without publishing data or retaining state
         if: github.event_name == 'push'
-        run: python3 -B scripts/board_smoke.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # During v1 rollout only, exercise a single same-repository owner data proposal.
+          # Read JSON as data. Never check out code from a proposal.
+          input=docs/data/dashboard.json
+          if [[ $(jq -r .schemaVersion "$input") == 1 ]]; then
+            ref=$(gh pr list --base main --state open --json headRefName,headRefOid,isCrossRepository,author --jq '[.[] | select(.isCrossRepository == false and (.headRefName|startswith("data/")) and .author.login=="LifelongLazyLearner")] | if length == 1 then .[0].headRefOid else "" end')
+            if [[ "$ref" =~ ^[a-f0-9]{40}$ ]]; then
+              gh api "repos/$GITHUB_REPOSITORY/contents/docs/data/dashboard.json?ref=$ref" --jq .content | base64 -d > "$RUNNER_TEMP/sample.json"
+              input="$RUNNER_TEMP/sample.json"
+            fi
+          fi
+          unset GH_TOKEN
+          python3 -B scripts/board_smoke.py "$input"
       - name: Read previous main snapshot and compare the boards
         if: github.ref == 'refs/heads/main'
         env:
