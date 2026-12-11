@@ -1,3 +1,4 @@
+import {checkModel,metrics} from './model.mjs';
 import {checkPublic} from './privacy.mjs';
 import {readFileSync, readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -23,7 +24,15 @@ function required(o,fields) {
   for (const k of fields.split(' ')) assert(typeof o[k]==='string' && o[k].trim(), '缺少 '+k);
 }
 function unique(items) { assert.equal(new Set(items).size,items.length,'发现重复记录'); }
-assert.equal(d.schemaVersion,1);
+assert([1,2].includes(d.schemaVersion));
+if (d.schemaVersion===2) {
+  checkModel(d);
+  console.log('Snapshot metrics',metrics(d));
+  const byId=new Map(d.employers.map(e=>[e.employerId,e.name]));
+  d.companies=d.employers.filter(e=>e.product);
+  d.watchlist=d.employers.filter(e=>!e.product).map(e=>({employer:e.name,category:e.industry,careers:e.careers}));
+  for(const j of d.jobs) j.company=byId.get(j.employerId);
+}
 assert(utc(d.checkedAt));
 for (const key of ['jobs','companies','watchlist']) assert(Array.isArray(d[key]));
 unique(d.jobs.map(j=>j.id));
@@ -32,7 +41,7 @@ unique(d.companies.map(c=>c.name.toLowerCase().trim()));
 unique(d.watchlist.map(w=>w.employer));
 for (const j of d.jobs) {
   required(j,'id company title family pool mode url source roleSummary');
-  assert(!/实习|\bintern(ship)?\b/i.test(j.title),'Invalid job record');
+  assert(!/实习|\binterns?(ships?)?\b|实训生|co-op\b|在校生专属/i.test(j.title+" "+j.roleSummary),'Invalid job record');
   assert(['local','remote'].includes(j.pool));
   assert(['official','Jobicy'].includes(j.source));
   assert(Array.isArray(j.cities) && j.cities.length && j.cities.every(s=>typeof s==='string' && s.trim()));

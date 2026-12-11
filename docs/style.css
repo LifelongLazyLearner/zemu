@@ -229,3 +229,18 @@ a { color:#006f70; text-underline-offset:3px }
   .job-meta { font-size:12px }
   .job-main h3 { font-size:15px }
 }
+#tools select { max-width:100%; cursor:pointer; color:var(--navy) }
+#tools select:focus-visible { outline:3px solid #6bc8c8 }
+#tools input { flex-basis:100%; background:var(--soft) }
+.job-row { flex-wrap:wrap; row-gap:0 }
+.similar { width:100%; border-top:1px solid var(--line); padding:10px 0 }
+.similar summary { margin-left:10px; color:#00696b; font-size:13px; cursor:pointer }
+.similar .job-row { background:white; margin-top:8px }
+.similar .job-row.selected { background:#e5f7f6 }
+.facts p { display:grid; grid-template-columns:5em 1fr; gap:10px; padding:4px 0 }
+.facts strong { color:#00696b; font-weight:600 }
+.drawer-meta { font-size:14px; line-height:1.7 }
+@media(max-width:850px){
+  #tools select { flex:1 1 28%; max-width:100%; text-overflow:ellipsis }
+  .similar .job-row { padding:0 4px }
+}
