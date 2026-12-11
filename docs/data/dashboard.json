@@ -1,20 +1,1464 @@
 {
-  "schemaVersion": 1,
-  "checkedAt": "2026-12-11T08:17:01Z",
+  "schemaVersion": 2,
+  "checkedAt": "2026-12-11T09:34:40Z",
+  "employers": [
+    {
+      "employerId": "pettichat",
+      "name": "PettiChat 萌小译",
+      "legalName": "杭州皮皮窝科技有限公司",
+      "product": "开发可夹在猫狗项圈上的 AI 设备。团队将叫声识别为情绪或意图，再用人能理解的语言呈现，也提供人声到宠物声音的互动功能。产品已完成 Kickstarter 众筹并开始商业化，实际识别效果和长期使用表现仍待验证。",
+      "audience": "面向想了解猫狗状态、尝试人宠互动的宠物主人，也面向分销及 OEM/ODM 合作方。Kickstarter 支持者证明有人愿意支持产品，长期付费使用情况尚不明确。",
+      "source": "https://pettichat.com/",
+      "extraSource": "https://www.kickstarter.com/projects/pettichat/pettichat-real-time-pet-translator",
+      "checkedOn": "2026-11-29",
+      "industry": "消费零售",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "remio",
+      "name": "remio",
+      "legalName": "杭州久痕科技有限公司",
+      "product": "开发本地优先的 AI 办公助手。它汇集文件、会议、邮件和网页，支持检索、研究和写作，并能生成可编辑的文档、表格与演示稿。产品已开放下载，处于早期增长阶段。",
+      "audience": "面向需要整理资料和产出工作成果的知识工作者，包括产品经理、工程师、销售、营销和人力资源人员，也提供学生场景。官网展示了个别用户评价，付费客户规模尚未确认。",
+      "source": "https://www.remio.ai/zh",
+      "extraSource": "https://www.everdent.cn/",
+      "checkedOn": "2026-11-29",
+      "industry": "软件与人工智能",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "alltime",
+      "name": "ALLTIME 万物时",
+      "product": "以球藻君 MOLI 等原创角色为核心，开发把 3D 角色和桌面装置结合起来的全息陪伴设备。团队正做交互原型和外观打样。",
+      "audience": "喜欢原创角色、潮玩和桌面陪伴设备的消费者。团队在准备面向海外消费者的众筹。",
+      "source": "https://bonjour.bio/jobs-mapping/team/AllTime",
+      "industry": "消费零售",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "plantalk",
+      "name": "Plantalk",
+      "product": "Plantalk AI 应用帮助用户判断什么时候浇水、怎么调整养护环境。配套的 Plantiemoji 传感器测量土壤湿度、光照和温度，并用屏幕显示植物状态。",
+      "audience": "希望减少养护试错的室内植物爱好者，从新手到家里有多盆植物的用户。",
+      "source": "https://plantalk.ai/",
+      "industry": "软件与人工智能",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "hiddenpeak",
+      "name": "HiddenPeak 泛灵人工智能",
+      "product": "开发可以在本地运行 AI 智能体的个人电脑，把推理、记忆和数据保存在用户自己的设备上。官网公布了首发众筹计划。",
+      "audience": "希望在自己掌控的硬件上运行 AI 助手的个人用户，尤其是看重数据隐私的用户。",
+      "source": "https://www.hiddenpeak.ai/",
+      "industry": "工业制造",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "kiraify",
+      "name": "Kiraify Tech",
+      "product": "绮迹是数字名片 App，可用模板或 AI 设计卡面，再把兴趣、作品、音乐和社交链接放到一张可分享的名片里。",
+      "audience": "希望展示兴趣和创作的个人用户，岗位特别面向二次元及同好社群的视觉需求。",
+      "source": "https://apps.apple.com/br/app/%E7%BB%AE%E8%BF%B9/id6823504887",
+      "industry": "软件与人工智能",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "exworld",
+      "name": "Exworld Technology",
+      "product": "以《山海经》为灵感开发《山海》，一款由玩家共同塑造秩序和历史的生存沙盒游戏。当前处于概念设计和原型验证阶段。",
+      "audience": "喜欢东方神话、开放世界和生存沙盒的玩家。",
+      "source": "https://exworld.net/",
+      "industry": "传媒娱乐",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "zeno",
+      "name": "Zeno AI",
+      "product": "开发能在家中感知环境、执行任务并相互协作的机器人，正在通过原型和试点验证使用场景。",
+      "audience": "目标是希望机器人协助处理日常家务的家庭用户。",
+      "source": "https://www.zenobot.ai/",
+      "industry": "工业制造",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "younavi",
+      "name": "YouNavi",
+      "product": "桌面 AI 会议助手，支持会前梳理、实时转写与问答，以及会后整理分歧、承诺和后续行动。",
+      "audience": "需要频繁开会并跟进决策的销售团队、创业者、产品经理、投资和咨询从业者。",
+      "source": "https://younavi.me/",
+      "industry": "软件与人工智能",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "turing-market",
+      "name": "Turing Market",
+      "product": "图灵集市用 AI 帮品牌筛选海外创作者、起草邀约并跟踪营销合作。网站提供邀请制内测和包含演示数据的产品页面。",
+      "audience": "需要在海外做达人营销的出海品牌和营销团队。",
+      "source": "https://www.turingmarket.ai/",
+      "industry": "软件与人工智能",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "emergi",
+      "name": "Emergi",
+      "product": "Akasi 阿卡西把个人笔记、知识整理、AI 对话和任务计划放进一个桌面应用。桌宠用团队研发的心智系统记住过去的交流。",
+      "audience": "希望整理知识和推进日常任务的个人用户。团队也为游戏、玩具和机器人开发人格与记忆能力。",
+      "source": "https://www.emergi.cn/products/akasi/",
+      "industry": "软件与人工智能",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "humanify",
+      "name": "Humanify",
+      "product": "开发 lucidOS，为个人 AI 应用提供长期记忆、持续的人格表现和语音交互能力。招聘资料主要介绍底层系统建设。",
+      "audience": "目标是需要长期互动和语音陪伴的个人用户，公开材料对具体消费产品披露较少。",
+      "source": "https://bonjour.bio/jobs-mapping/team/humanify",
+      "industry": "软件与人工智能",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "sigmaz",
+      "name": "SigmaZ",
+      "product": "Tap8 是可实时回应观众的交互视频系统。团队已公开演示，产品页仍标为演示阶段。",
+      "audience": "希望通过视频向 AI 提问和互动的用户，以及想把可交互视频接入产品的开发团队。",
+      "source": "https://tap8.ai/zh",
+      "industry": "传媒娱乐",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "efflora",
+      "name": "Efflora",
+      "product": "提供用于训练及测试 AI 智能体的数据、任务和强化学习环境，让模型在接近真实工作的场景中练习。",
+      "audience": "训练、评估和迭代模型能力的 AI 实验室及智能体开发团队。",
+      "source": "https://efflora.ai/",
+      "industry": "软件与人工智能",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "copula-lab",
+      "name": "Copula Lab",
+      "product": "把金融、法律和科研等领域的专家工作拆解成模型可练习和评估的真实任务，并提供数据生产与交付平台。",
+      "audience": "希望让模型真正完成专业工作的模型实验室及企业 AI 团队。平台同时服务参与任务设计的行业专家。",
+      "source": "https://www.copulalab.com/",
+      "industry": "软件与人工智能",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "scinetics",
+      "name": "Scinetics",
+      "product": "开发面向科学研究的基础模型和 AI 助手，例如 STELLA。首批应用集中在生命科学。",
+      "audience": "希望借助 AI 分析科研问题、检索知识或组织研究流程的科学家及实验室。",
+      "source": "https://scinetics.ai/zh/blog/funding-announcement/",
+      "industry": "软件与人工智能",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "gowu",
+      "name": "GoWu.AI",
+      "product": "建设开放商务协议、商品知识图谱和商家连接器，帮助购物智能体查找商品并与商家系统交互。",
+      "audience": "希望被智能体发现和接入的商家，以及开发购物或电商智能体的团队。",
+      "source": "https://public.gowu.ai/jobs/",
+      "industry": "软件与人工智能",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "matcha",
+      "name": "Matcha",
+      "product": "公开产品为用户筛选远程创业公司岗位并通过邮件发送。创始人也提到正在开发新产品，这批岗位对应的具体产品尚未明确。",
+      "audience": "现有产品服务想找到合适远程岗位的求职者，新产品用户尚未披露。",
+      "source": "https://matcha.fm/",
+      "remoteEligibility": {
+        "text": "缺少允许在中国大陆远程工作的明确条款，仅供了解产品。",
+        "source": "https://news.ycombinator.com/item?id=48757845"
+      },
+      "industry": "软件与人工智能",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "cheiron",
+      "name": "Cheiron",
+      "product": "开发供药物研发团队使用的 AI 工具，整理散落在文档里的研发证据和决策记录，并帮助评估生产变更对各市场报批的影响。",
+      "audience": "负责药品研发、生产质量与监管提交的生物制药团队。",
+      "source": "https://jobs.ashbyhq.com/cheiron/658f2f86-cdf1-430a-8444-b45481132ffb",
+      "industry": "医疗健康",
+      "ownership": "未确认",
+      "remoteEligibility": {
+        "text": "缺少允许在中国大陆远程工作的明确条款，仅供了解产品。",
+        "source": "https://jobs.ashbyhq.com/cheiron/658f2f86-cdf1-430a-8444-b45481132ffb"
+      }
+    },
+    {
+      "employerId": "koncierge",
+      "name": "KOncierge",
+      "product": "做多语言 AI 旅行助手，连接行程咨询、体验查找、预订与本地向导。",
+      "audience": "来韩国旅行的国际游客，以及处理咨询和预订的运营人员。",
+      "source": "https://koncierge.kr/en/careers",
+      "industry": "旅行酒店",
+      "ownership": "未确认",
+      "remoteEligibility": {
+        "text": "缺少允许在中国大陆远程工作的明确条款，仅供了解产品。",
+        "source": "https://koncierge.kr/en/careers"
+      }
+    },
+    {
+      "employerId": "marinachain",
+      "name": "MarinaChain",
+      "product": "开发把船舶报告等非结构化资料变成可用数据的工具，支持航运合规和运营决策。",
+      "audience": "航运公司、船厂及处理船舶文档和碳排合规的人员。",
+      "source": "https://www.marinachain.io/en/careers/ai-engineer",
+      "industry": "物流运输",
+      "ownership": "未确认",
+      "remoteEligibility": {
+        "text": "缺少允许在中国大陆远程工作的明确条款，仅供了解产品。",
+        "source": "https://www.marinachain.io/en/careers/ai-engineer"
+      }
+    },
+    {
+      "employerId": "trillion-labs",
+      "name": "Trillion Labs",
+      "product": "研究多语种基础模型以及训练和运行这些模型所需的工具。",
+      "audience": "使用或研究多语种模型的工程团队和研究人员。",
+      "source": "https://trillionlabs.co/careers/member-of-technical-staff",
+      "industry": "软件与人工智能",
+      "ownership": "未确认",
+      "remoteEligibility": {
+        "text": "缺少允许在中国大陆远程工作的明确条款，仅供了解产品。",
+        "source": "https://trillionlabs.co/careers/member-of-technical-staff"
+      }
+    },
+    {
+      "employerId": "rlwrld",
+      "name": "RLWRLD",
+      "product": "开发机器人基础模型，让机器人学习精细手部操作。",
+      "audience": "正在试验机器人自动化的制造、物流和服务业合作伙伴。",
+      "source": "https://www.rlwrld.ai/en/news/63",
+      "industry": "工业制造",
+      "ownership": "未确认",
+      "remoteEligibility": {
+        "text": "缺少允许在中国大陆远程工作的明确条款，仅供了解产品。",
+        "source": "https://www.rlwrld.ai/en/news/63"
+      }
+    },
+    {
+      "employerId": "fatetell",
+      "name": "FateTell",
+      "legalName": "杭州御剑飞行科技有限公司",
+      "source": "https://www.fatetell.com/",
+      "extraSource": "https://fatetell.com/zh-CN/terms",
+      "checkedOn": "2026-12-11",
+      "product": "已上线网站与 iOS 应用，用 AI 解读八字命盘，提供每日运势和个性化解读。",
+      "audience": "面向对东方命理和个人解读感兴趣的消费者。",
+      "industry": "软件与人工智能",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "bibo",
+      "name": "bibo / 镭萌科技",
+      "legalName": "杭州镭萌科技有限责任公司",
+      "product": "开发 AI 潮玩生命体 bibo，通过视觉、声音、动作和触觉等多模态感知用户及环境，用非语言动作和叫声回应，并通过长期记忆形成个性化互动。官网称产品已于 2026 年正式发布；公开销量和长期使用表现未披露。",
+      "audience": "面向希望获得低压力情感陪伴、喜爱潮玩和 AI 硬件的消费者。官方展示社媒反响和行业奖项，但尚无公开资料足以确认稳定客户规模。",
+      "source": "https://leimoe.com/",
+      "extraSource": "https://www.moe-lab.com/",
+      "checkedOn": "2026-12-10",
+      "industry": "消费零售",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "curiny",
+      "name": "CURINY AI / 千悟智能",
+      "legalName": "杭州千悟智能科技有限公司",
+      "product": "开发儿童 AI 智能硬件。Qurik Qenie（千知精灵）是面向 3–12 岁儿童的可穿戴 AI 学习伙伴，提供拍照识物、百科问答、故事、英语对话、情绪陪伴、定位和通话。官网提供购买、售后及已验证用户评价，产品已量产销售；客户规模未披露。",
+      "audience": "面向 3–12 岁儿童及其家长：儿童用于探索、学习和陪伴，家长使用定位、通话及屏幕管理等功能。官网展示已验证购买者评价，可确认已有消费者，但无法据此判断规模。",
+      "source": "https://www.curiny.com/product.html",
+      "extraSource": "https://www.curiny.com/about.html",
+      "checkedOn": "2026-12-10",
+      "industry": "消费零售",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "memtensor",
+      "name": "MemTensor 记忆张量",
+      "legalName": "记忆张量（上海）科技有限公司",
+      "product": "开发记忆原生基础模型 MemT、记忆操作系统 MemOS、企业智能体平台 MemMate 和个人记忆中枢 Memmy，让模型及智能体保存历史信息、任务经验和反馈，并在后续推理与工作中持续复用。产品已发布或开源，公司已进入商业化扩张阶段，不属于仍在验证核心产品的团队。",
+      "audience": "MemT 与 MemOS 面向模型开发者、研究团队和 AI 应用团队；MemMate 面向需要把业务系统和专家经验接入智能体的企业；Memmy 面向希望不同 AI 共享个人偏好和项目上下文的个人用户。官网明确列出企业正在使用其服务，并披露已有商业订单，但各产品客户规模未分别公开。",
+      "source": "https://memtensor.com/",
+      "extraSource": "https://memtensor.com/about/",
+      "checkedOn": "2026-12-11",
+      "industry": "软件与人工智能",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "fengkan",
+      "name": "峰瞰智能",
+      "product": "2024 年成立于杭州，开发本地算力设备、操作系统和企业 AI 平台，让企业在内网运行模型和智能体。公司披露已在多个行业交付。",
+      "audience": "面向需要在自有设备上处理业务数据、部署 AI 应用的企业和技术团队。",
+      "source": "https://www.fengkanai.com/about.html",
+      "extraSource": "https://www.fengkanai.com/careers.html",
+      "checkedOn": "2026-12-11",
+      "industry": "软件与人工智能",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "shouke",
+      "name": "授客AI",
+      "product": "将企业培训平台和 AI 教练结合，用于员工学习、模拟练习和反馈。官网已提供教练体验和平台演示。",
+      "audience": "面向企业培训负责人、业务主管和参加训练的员工。",
+      "source": "https://www.soke.cn/",
+      "extraSource": "https://www.soke.cn/careers",
+      "checkedOn": "2026-12-11",
+      "legalName": "钉学（杭州）科技有限公司",
+      "industry": "教育",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "zhongjia",
+      "name": "中嘉数科",
+      "product": "提供智慧病房、护理一体化平台、AI 健康科普和区域慢病及肿瘤防治系统，总部及研发中心在杭州。",
+      "audience": "面向医院护理和运营团队、区域公共卫生管理机构。",
+      "source": "https://www.zhongjiadata.com/",
+      "extraSource": "https://www.zhongjiadata.com/careers/",
+      "checkedOn": "2026-12-11",
+      "legalName": "中嘉数字科技（浙江）有限公司",
+      "industry": "医疗健康",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "deep-robotics",
+      "name": "云深处科技",
+      "product": "开发四足、轮足和人形机器人，已有面向电力巡检、工业运维等场景的系列机型与解决方案。",
+      "audience": "面向需要在复杂地形进行巡检的能源企业、工业运维和应急救援团队。",
+      "source": "https://www.deeprobotics.cn/",
+      "extraSource": "https://www.deeprobotics.cn/recruit/society.html",
+      "checkedOn": "2026-12-11",
+      "legalName": "云深处科技股份有限公司",
+      "industry": "工业制造",
+      "ownership": "未确认"
+    },
+    {
+      "employerId": "bosch-power-tools",
+      "name": "博世电动工具（中国）有限公司",
+      "product": "博世集团在杭州的电动工具企业。集团 2025 年报列示持股 100%。产品包括充电式工具、电钻和专业测量工具。",
+      "audience": "面向需要钻孔、紧固和现场测量的施工、安装及维修人员。",
+      "source": "https://www.bosch-pt.com.cn/cn/zh/",
+      "extraSource": "https://assets.bosch.com/media/global/bosch_group/our_figures/pdf/bosch-annual-report-2025.pdf",
+      "checkedOn": "2026-12-11",
+      "industry": "工业制造",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://assets.bosch.com/media/global/bosch_group/our_figures/pdf/bosch-annual-report-2025.pdf"
+    },
+    {
+      "employerId": "state-street",
+      "name": "State Street 道富",
+      "product": "集团提供资产托管、基金会计和投资管理服务。官网列有杭州的 State Street Technology (Zhejiang) Co., Ltd.，当地团队负责的具体产品待岗位说明确认。",
+      "audience": "面向资产管理机构及其他机构投资者，支持投资组合的日常运营和管理。",
+      "source": "https://www.statestreet.com/us/en",
+      "extraSource": "https://www.statestreet.com/us/en/about/our-story/office-locations",
+      "checkedOn": "2026-12-11",
+      "industry": "金融服务",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.statestreet.com/us/en/about/our-story/office-locations"
+    },
+    {
+      "employerId": "amazon",
+      "name": "Amazon 亚马逊",
+      "product": "经营线上零售平台，并通过 AWS 提供云计算服务。官方招聘网站设有杭州站点，当地具体业务归属待职位说明确认。",
+      "audience": "零售平台面向消费者，云服务面向需要计算、存储等基础设施的企业和开发团队。",
+      "source": "https://www.aboutamazon.com/what-we-do",
+      "extraSource": "https://amazon.jobs/content/en/locations/china/hangzhou",
+      "checkedOn": "2026-12-11",
+      "industry": "消费零售",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://amazon.jobs/content/en/locations/china/hangzhou"
+    },
+    {
+      "employerId": "optiver",
+      "name": "Optiver",
+      "product": "在金融市场持续报出买卖价格，使用自有资金和交易系统提供流动性。上海技术岗位涉及连接中国和海外市场的低延迟网络。",
+      "audience": "面向需要买卖报价及交易流动性的市场参与者，具体交易对手未披露。",
+      "source": "https://www.optiver.com/join-us/jobs/",
+      "extraSource": "https://www.optiver.com/join-us/jobs/technology/shanghai/solution-architect-network-enablement-and-optimisation/",
+      "checkedOn": "2026-12-11",
+      "industry": "金融服务",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.optiver.com/join-us/jobs/technology/shanghai/solution-architect-network-enablement-and-optimisation/"
+    },
+    {
+      "employerId": "duolingo",
+      "name": "Duolingo",
+      "industry": "教育",
+      "ownership": "未确认",
+      "careers": "https://careers.duolingo.com/",
+      "presenceUrl": "https://careers.duolingo.com/?location=Beijing%2C+China"
+    },
+    {
+      "employerId": "scopely",
+      "name": "Scopely",
+      "industry": "传媒娱乐",
+      "ownership": "未确认",
+      "careers": "https://careers.scopely.com/us/en",
+      "presenceUrl": "https://job-boards.greenhouse.io/scopely/jobs/5196206008"
+    },
+    {
+      "employerId": "agoda",
+      "name": "Agoda",
+      "industry": "旅行酒店",
+      "ownership": "未确认",
+      "careers": "https://www.agoda.com/careers/",
+      "presenceUrl": "https://job-boards.greenhouse.io/agoda/jobs/8404854"
+    },
+    {
+      "employerId": "kickstarter",
+      "name": "Kickstarter",
+      "industry": "传媒娱乐",
+      "ownership": "未确认",
+      "careers": "https://jobs.kickstarter.com/",
+      "presenceUrl": "https://job-boards.greenhouse.io/kickstarter/jobs/5279194007"
+    },
+    {
+      "employerId": "whatnot",
+      "name": "Whatnot",
+      "industry": "消费零售",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.whatnot.com/careers/roles/3f1aad83-3751-4338-bde7-13d5cfe277bf",
+      "product": "运营直播购物平台，买家可在直播间竞拍商品。中国团队参与欧美买家端的互动体验开发。",
+      "audience": "在直播间购物的消费者和经营直播销售的商家。",
+      "source": "https://www.whatnot.com/",
+      "extraSource": "https://www.whatnot.com/careers/roles/3f1aad83-3751-4338-bde7-13d5cfe277bf",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "alluxio",
+      "name": "Alluxio",
+      "industry": "软件与人工智能",
+      "ownership": "未确认",
+      "product": "开发分布式数据访问与缓存软件，帮助计算集群从不同存储系统读取训练及分析数据。",
+      "audience": "建设 AI 训练平台和大规模数据基础设施的工程团队。",
+      "source": "https://www.alluxio.io/",
+      "extraSource": "https://www.alluxio.io/careers",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "wing",
+      "name": "Wing Assistant",
+      "industry": "专业服务",
+      "ownership": "未确认",
+      "product": "为企业匹配远程助理，提供任务委派和协作工具。",
+      "audience": "需要分担日程、客户支持和日常运营工作的创业者及企业团队。",
+      "source": "https://wingassistant.com/",
+      "extraSource": "https://jobs.lever.co/getwingapp/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "veeva",
+      "name": "Veeva",
+      "industry": "软件与人工智能",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.veeva.com/cn/",
+      "product": "为生命科学企业提供覆盖研发、法规、质量和商业运营的云软件，上海团队招聘软件产品人员。",
+      "audience": "制药、生物技术及其他生命科学企业的业务与技术团队。",
+      "source": "https://www.veeva.com/cn/",
+      "extraSource": "https://careers.veeva.com/job/de53e456-9ab0-4aff-af62-78eea23877da/product-manager-shanghai-china/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "ncs",
+      "name": "NCS 恩士迅",
+      "industry": "专业服务",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.ncs.com.cn/zh-cn/",
+      "product": "提供数字化咨询、应用开发及技术服务，杭州有支付产品相关工作。",
+      "audience": "需要建设、运营数字产品和企业信息系统的机构。",
+      "source": "https://www.ncs.com.cn/zh-cn/",
+      "extraSource": "https://www.ncs.com.cn/zh-cn/careers/position/product-manager/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "coupang",
+      "name": "Coupang",
+      "industry": "消费零售",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.coupang.jobs/en/jobs/8154969/pricingretail-staff-data-analyst/",
+      "product": "经营电商、配送和外卖平台，上海团队涉及广告排序、零售定价及即时配送技术。",
+      "audience": "平台消费者、商家、广告主和配送伙伴。",
+      "source": "https://www.coupang.jobs/en/",
+      "extraSource": "https://www.coupang.jobs/en/jobs/8154969/pricingretail-staff-data-analyst/",
+      "checkedOn": "2026-12-11",
+      "careers": "https://www.coupang.jobs/en/",
+      "presenceUrl": "https://www.coupang.jobs/en/locations/shanghai/"
+    },
+    {
+      "employerId": "sanofi",
+      "name": "Sanofi 赛诺菲",
+      "industry": "医疗健康",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.sanofi.cn/assets/dot-cn/pressreleases/2020/20201120-PR.pdf",
+      "product": "研发和生产药品及疫苗。公司披露了杭州生产基地的制剂业务。",
+      "audience": "医疗机构、接种服务机构和需要治疗的患者。",
+      "source": "https://www.sanofi.cn/",
+      "extraSource": "https://www.sanofi.cn/assets/dot-cn/pressreleases/2020/20201120-PR.pdf",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "air-liquide",
+      "name": "Air Liquide 液化空气",
+      "industry": "能源材料",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.airliquide.com/sites/airliquide.com/files/2018/03/02/ye_hua_kong_qi_ji_tuan_zai_zhong_guo_.pdf",
+      "product": "提供工业及医用气体和配套技术。集团披露了在杭州的工程与制造业务。",
+      "audience": "使用工业气体的生产企业和医疗机构。",
+      "source": "https://www.airliquide.com/sites/airliquide.com/files/2018/03/02/ye_hua_kong_qi_ji_tuan_zai_zhong_guo_.pdf",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "surtec",
+      "name": "SurTec 赛德克",
+      "legalName": "赛德克金属表面处理技术（杭州）有限公司",
+      "industry": "能源材料",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.surtec.com/en/company/news/inauguration-of-new-technical-center-in-china/",
+      "product": "为金属零部件开发清洗和表面处理工艺，在杭州设有技术中心。",
+      "audience": "需要改善清洁、防腐和表面性能的零部件制造商。",
+      "source": "https://www.surtec.com/en/company/news/inauguration-of-new-technical-center-in-china/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "roche",
+      "name": "Roche 罗氏",
+      "industry": "医疗健康",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://live.roche.com.cn/contact/",
+      "product": "开展药品研发和诊断业务，上海设有制药公司。",
+      "audience": "临床医疗机构、实验室和患者。",
+      "source": "https://live.roche.com.cn/contact/",
+      "extraSource": "https://www.roche.com.cn/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "manulife-sinochem",
+      "name": "中宏保险",
+      "legalName": "中宏人寿保险有限公司",
+      "industry": "金融服务",
+      "ownership": "合资",
+      "ownershipSource": "https://www.manulife-sinochem.com/about-us/introduction",
+      "product": "由加拿大宏利旗下公司和中化集团财务公司合资组建，经营人寿保险业务，在杭州设有分支机构。",
+      "audience": "寻求人身风险保障的个人和家庭。",
+      "source": "https://www.manulife-sinochem.com/about-us/introduction",
+      "extraSource": "https://www.manulife-sinochem.com/regulatory/branch-information",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "qima",
+      "name": "QIMA 启迈",
+      "industry": "专业服务",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.qima.com/consumer-products/accreditations",
+      "product": "提供消费品测试、验货和供应链审核服务。官方认可资质名录列有杭州和上海实验室。",
+      "audience": "需要对产品安全和供应商质量进行检验的品牌商与零售商。",
+      "source": "https://www.qima.com/consumer-products/accreditations",
+      "extraSource": "https://www.qima.com/newsroom/news/qima-nyce-mra",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "astrazeneca",
+      "name": "AstraZeneca 阿斯利康",
+      "industry": "医疗健康",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://careers.astrazeneca.com/china",
+      "product": "从事药品研发和商业化，在上海设中国总部和研发中心，在杭州设区域总部。",
+      "audience": "肿瘤、心血管及呼吸等领域的医疗机构和患者。",
+      "source": "https://careers.astrazeneca.com/china",
+      "extraSource": "https://www.astrazeneca.com.cn/content/dam/az-cn/pdfs/2023%E9%98%BF%E6%96%AF%E5%88%A9%E5%BA%B7%E4%B8%AD%E5%9B%BD%E4%BC%81%E4%B8%9A%E7%A4%BE%E4%BC%9A%E8%B4%A3%E4%BB%BB%E5%B9%B4%E6%8A%A5.pdf",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "standard-chartered",
+      "name": "Standard Chartered 渣打银行",
+      "industry": "金融服务",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.sc.com/cn/atms-and-branches-details/",
+      "product": "提供存款、财富管理和企业银行服务，官方分行目录列有杭州网点。",
+      "audience": "有银行、理财或跨境金融业务需求的个人和企业。",
+      "source": "https://www.sc.com/cn/atms-and-branches-details/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "msd",
+      "name": "MSD 默沙东",
+      "industry": "医疗健康",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.msdchina.com.cn/history/",
+      "product": "从事药品及疫苗业务。公司历史记录显示，杭州下沙工厂于 2013 年投入运营。",
+      "audience": "医疗卫生机构及需要预防和治疗疾病的人群。",
+      "source": "https://www.msdchina.com.cn/history/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "staubli",
+      "name": "Stäubli 史陶比尔",
+      "industry": "工业制造",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.staubli.com/global/zh/about-us/our-business-units/staubli-china.html",
+      "product": "在杭州设有制造基地，业务覆盖工业机器人、连接器和纺织机械。",
+      "audience": "需要自动化生产、设备连接或纺织加工的制造企业。",
+      "source": "https://www.staubli.com/global/zh/about-us/our-business-units/staubli-china.html",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "syntegon",
+      "name": "Syntegon 星德科",
+      "industry": "工业制造",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.syntegon.com/en/locations/hangzhou/",
+      "product": "杭州团队提供制药灌装技术及相关工艺服务。",
+      "audience": "需要建设、改造制药生产线的药企和生产团队。",
+      "source": "https://www.syntegon.com/en/locations/hangzhou/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "terumo",
+      "name": "Terumo 泰尔茂",
+      "industry": "医疗健康",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.terumo.com/contact/locations/greater-china",
+      "product": "开发和生产医疗器械，集团在中国的机构目录包括杭州医疗产品公司和上海公司。",
+      "audience": "医院、临床医护人员及接受诊疗的患者。",
+      "source": "https://www.terumo.com/contact/locations/greater-china",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "panasonic-hz",
+      "name": "杭州松下家用电器有限公司",
+      "industry": "消费零售",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://panasonic.cn/about/panasonic-china/papwmhz/",
+      "product": "松下在杭州的洗衣机业务公司，1992 年设立。",
+      "audience": "需要家庭洗衣设备的消费者。",
+      "source": "https://panasonic.cn/about/panasonic-china/papwmhz/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "kpmg-cn",
+      "name": "毕马威中国",
+      "industry": "专业服务",
+      "ownership": "未确认",
+      "product": "提供审计、税务与咨询服务，官方招聘页将杭州、上海列入华东及华西区。",
+      "audience": "需要财务报告鉴证、税务和管理咨询的企业与机构。",
+      "source": "https://kpmg.com/cn/zh/careers/contact-us.html",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "pwc-cn",
+      "name": "普华永道中国",
+      "industry": "专业服务",
+      "ownership": "未确认",
+      "product": "提供审计、税务和咨询服务，官方网站列有杭州和上海办公室。",
+      "audience": "需要审计、交易和经营咨询服务的企业及机构。",
+      "source": "https://www.pwccn.com/zh/about-us/office-locations.html",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "impact",
+      "name": "impact.com",
+      "industry": "软件与人工智能",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://job-boards.greenhouse.io/impact/jobs/8970833002",
+      "product": "提供合作伙伴营销管理平台，帮助品牌管理与内容创作者、联盟渠道等伙伴的合作。公司设有上海办公室。",
+      "audience": "需要管理、追踪和结算合作营销项目的品牌和合作伙伴。",
+      "source": "https://impact.com/careers/shanghai-jobs/",
+      "extraSource": "https://job-boards.greenhouse.io/impact/jobs/8970833002",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "omp",
+      "name": "OMP",
+      "industry": "软件与人工智能",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://careers.omp.com/jobs/china-shanghai/supply-chain-implementation-consultant-4669760101",
+      "product": "以 Unison Planning 软件和实施咨询帮助企业规划供应链，上海交付团队参与客户项目。",
+      "audience": "需要协调需求、产能和库存的企业计划团队。",
+      "source": "https://careers.omp.com/jobs/china-shanghai/supply-chain-implementation-consultant-4669760101",
+      "checkedOn": "2026-12-11",
+      "extraSource": "https://www.omp.com/"
+    },
+    {
+      "employerId": "overview",
+      "name": "Overview.ai",
+      "industry": "工业制造",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.overview.ai/contact/",
+      "product": "开发用于生产线视觉检测的 AI 系统，官网列有上海办公地点。",
+      "audience": "需要检测外观缺陷和改进质量控制的工厂。",
+      "source": "https://www.overview.ai/contact/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "rexel",
+      "name": "Rexel 蓝格赛",
+      "industry": "工业制造",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://jobs.smartrecruiters.com/rexel1/744000152621910",
+      "product": "分销配电、工业控制和自动化产品。中豪（上海）科技有限公司于 2015 年加入蓝格赛中国。",
+      "audience": "工业设备制造商、系统集成商和经销商。",
+      "source": "https://www.rexel.com.cn/contact-us/",
+      "extraSource": "https://jobs.smartrecruiters.com/rexel1/744000152621910",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "sika",
+      "name": "Sika 西卡",
+      "industry": "能源材料",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.sika.cn/",
+      "product": "为建筑和工业生产提供防水、密封、黏接等材料及配套技术，上海有亚太供应链岗位。",
+      "audience": "工程承包商、建筑施工团队及工业制造商。",
+      "source": "https://www.sika.cn/",
+      "extraSource": "https://jobs.smartrecruiters.com/SikaAG/744000150001769-regional-supply-chain-manager-customer-service",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "dsv",
+      "name": "DSV",
+      "industry": "物流运输",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.dsv.com/en-cn/",
+      "product": "提供国际货运与物流服务，上海项目货运岗位涉及与海外办公室协调运输。",
+      "audience": "需要管理跨境运输和项目货物交付的企业。",
+      "source": "https://www.dsv.com/en-cn/",
+      "extraSource": "https://jobs.dsv.com/job/Shanghai-Senior-Operations-%E9%AB%98%E7%BA%A7%E6%93%8D%E4%BD%9C-SH-200051/1464457933",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "wildbrain",
+      "name": "WildBrain",
+      "industry": "传媒娱乐",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.wildbrain.com/contact-us",
+      "product": "经营儿童和家庭娱乐内容及品牌授权，设有上海办公室。",
+      "audience": "寻求内容发行、品牌授权或联名商品合作的企业。",
+      "source": "https://www.wildbrain.com/contact-us",
+      "extraSource": "https://jobs.smartrecruiters.com/WildBrain/3743990016837201-partnerships-manager-",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "coface",
+      "name": "Coface 科法斯",
+      "industry": "金融服务",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.coface.com.cn/",
+      "product": "提供贸易信用保险和企业商业信息服务，帮助企业判断交易对手的信用风险。",
+      "audience": "开展赊销、出口贸易或需要评估合作伙伴风险的企业。",
+      "source": "https://www.coface.com.cn/",
+      "extraSource": "https://jobs.smartrecruiters.com/Coface/744000162215659-partnership-manager-business-information",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "guidepoint",
+      "name": "Guidepoint",
+      "industry": "专业服务",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.guidepoint.com/pressreleases/guidepoint-relocates-shanghai-office-to-strengthen-regional-presence/",
+      "product": "运营专家网络和研究服务平台，支持行业调研与专家访谈。公司已披露上海办公室迁址。",
+      "audience": "需要一手行业信息的投资、咨询和企业研究团队。",
+      "source": "https://www.guidepoint.com/",
+      "extraSource": "https://www.guidepoint.com/pressreleases/guidepoint-relocates-shanghai-office-to-strengthen-regional-presence/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "abbvie",
+      "name": "AbbVie 艾伯维",
+      "industry": "医疗健康",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://careers.abbvie.com/en/job/legal-counsel-clinical-r-and-d-china-in-shanghai-shanghai-jid-34786",
+      "product": "研发和商业化创新药物。上海团队的工作涉及临床研究和神经科学品牌管理。",
+      "audience": "医疗专业人员及需要相关治疗的患者。",
+      "source": "https://www.abbvie.com/",
+      "extraSource": "https://careers.abbvie.com/en/job/legal-counsel-clinical-r-and-d-china-in-shanghai-shanghai-jid-34786",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "goodyear",
+      "name": "Goodyear 固特异",
+      "industry": "工业制造",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://corporate.goodyear.com/us/en/company/locations.html",
+      "product": "生产轮胎并提供相关服务，亚太区总部设在上海。",
+      "audience": "车主、汽车制造商和车队运营方。",
+      "source": "https://corporate.goodyear.com/us/en/company/locations.html",
+      "checkedOn": "2026-12-11",
+      "extraSource": "https://corporate.goodyear.com/us/en/products-and-innovations/tires.html"
+    },
+    {
+      "employerId": "applied-materials",
+      "name": "Applied Materials 应用材料",
+      "industry": "工业制造",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://jobs.appliedmaterials.com/en/job/shanghai/senior-procurement-manager-ar-vr-product-shanghai/95/102150828912",
+      "product": "开发半导体及显示制造设备和材料工程技术，在上海设有业务机构。",
+      "audience": "芯片、显示面板及相关电子器件制造商。",
+      "source": "https://www.appliedmaterials.com/cn/zh_cn/contact/locations.html",
+      "extraSource": "https://jobs.appliedmaterials.com/en/job/shanghai/senior-procurement-manager-ar-vr-product-shanghai/95/102150828912",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "gp",
+      "name": "G-P",
+      "industry": "软件与人工智能",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://job-boards.greenhouse.io/globalizationpartners/jobs/8208333003",
+      "product": "提供跨国雇佣及人力资源管理平台，帮助企业在多个国家和地区办理人员入职和用工管理。",
+      "audience": "在多个司法辖区组建和管理团队的企业。",
+      "source": "https://www.g-p.com/",
+      "extraSource": "https://job-boards.greenhouse.io/globalizationpartners/jobs/8208333003",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "databricks",
+      "name": "Databricks",
+      "industry": "软件与人工智能",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.databricks.com/company/careers/enterprise-sales/enterprise-account-executive---china-8844022002",
+      "product": "开发集数据工程、分析与 AI 应用开发于一体的平台。",
+      "audience": "管理大规模数据和开发 AI 应用的企业技术及业务团队。",
+      "source": "https://www.databricks.com/",
+      "extraSource": "https://www.databricks.com/company/careers/enterprise-sales/enterprise-account-executive---china-8844022002",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "bosch-aftermarket",
+      "name": "博世汽车售后上海分公司",
+      "legalName": "Bosch Automotive Aftermarket (China) Co., Ltd. Shanghai Branch",
+      "industry": "工业制造",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.bosch.com.cn/our-company/bosch-in-china/",
+      "product": "博世汽车售后业务提供汽车零配件和售后市场产品，上海分公司在集团招聘页列为独立用人单位。",
+      "audience": "车辆维修服务商和零配件渠道。",
+      "source": "https://www.bosch.com.cn/our-company/bosch-in-china/",
+      "extraSource": "https://jobs.smartrecruiters.com/boschgroup/744000151001070",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "roland-berger",
+      "name": "Roland Berger 罗兰贝格",
+      "industry": "专业服务",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://jobs.smartrecruiters.com/RolandBerger/744000157424654",
+      "product": "提供战略和组织转型咨询，上海团队参与组织设计及变革项目。",
+      "audience": "需要制定战略、调整组织和落地转型计划的管理团队。",
+      "source": "https://www.rolandberger.com/en/join/all-jobs/consultant-shanghai-beijing-ref4375e",
+      "extraSource": "https://jobs.smartrecruiters.com/RolandBerger/744000157424654",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "ge-vernova",
+      "name": "GE Vernova",
+      "industry": "能源材料",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.gevernova.com/news/print/pdf/node/143211",
+      "product": "为电力系统提供发电设备和技术服务，官网列有杭州厂区岗位。",
+      "audience": "电力生产企业和大型能源项目运营方。",
+      "source": "https://www.gevernova.com/news/print/pdf/node/143211",
+      "extraSource": "https://careers.gevernova.com/maintenance-operator-hrly/job/R5061259",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "sea-to-summit",
+      "name": "Sea to Summit",
+      "industry": "消费零售",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://seatosummit.com/pages/key-announcement",
+      "product": "开发露营装备和户外旅行用品，在中国设有办公室，公开供应链岗位说明涉及上海。",
+      "audience": "徒步、露营及户外旅行者。",
+      "source": "https://seatosummit.com/pages/key-announcement",
+      "extraSource": "https://jobs.smartrecruiters.com/seatosummitptyltd/744000161988939",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "sia",
+      "name": "Sia",
+      "industry": "专业服务",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://jobs.smartrecruiters.com/Sia/744000129946589-senior-consultant-data-science-analytics",
+      "product": "提供管理咨询及数据分析服务，在上海开展客户项目，涵盖实验设计、建模和分析应用交付。",
+      "audience": "需要用数据支持经营决策和组织转型的企业团队。",
+      "source": "https://jobs.smartrecruiters.com/Sia/744000129946589-senior-consultant-data-science-analytics",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "lesaffre",
+      "name": "Lesaffre 乐斯福",
+      "industry": "医疗健康",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://jobs.smartrecruiters.com/lesaffre/744000156744877",
+      "product": "研发生产酵母及发酵产品。旗下 Gnosis 团队在中国推进健康与营养原料的市场准入。",
+      "audience": "使用发酵原料开发食品及营养产品的制造商。",
+      "source": "https://jobs.smartrecruiters.com/lesaffre/744000156744877",
+      "checkedOn": "2026-12-11",
+      "extraSource": "https://www.lesaffre.com/wp-content/uploads/2025/08/CORPORATE-BROCHURE-2025_EN_web.pdf"
+    },
+    {
+      "employerId": "etas-shanghai",
+      "name": "ETAS 上海",
+      "legalName": "ETAS Automotive Technology (Shanghai) Co., Ltd.",
+      "industry": "软件与人工智能",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://jobs.smartrecruiters.com/BoschGroup/744000132551235-customer-project-manager-etas",
+      "product": "提供汽车控制器的测量、标定、诊断和软件开发工具，在上海设有办公室。",
+      "audience": "需要汽车软件及工程项目交付的企业客户。",
+      "source": "https://www.etas.com/en/contact/etas-in-china/",
+      "extraSource": "https://jobs.smartrecruiters.com/BoschGroup/744000132551235-customer-project-manager-etas",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "bosch-investment",
+      "name": "博世（中国）投资有限公司",
+      "legalName": "Bosch (China) Investment Ltd.",
+      "industry": "工业制造",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://www.bosch.com.cn/our-company/bosch-in-china/",
+      "product": "负责博世在华业务的投资与支持，在杭州有面向电动工具业务的战略分析项目。",
+      "audience": "集团工业和消费品业务团队及其企业客户。",
+      "source": "https://www.bosch.com.cn/our-company/bosch-in-china/",
+      "extraSource": "https://jobs.smartrecruiters.com/boschgroup/744000106647455",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "adyen",
+      "name": "Adyen",
+      "industry": "金融服务",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://careers.adyen.com/locations/shanghai",
+      "product": "在一个平台上提供支付、数据和金融产品，上海团队支持中国企业开展跨境业务。",
+      "audience": "需要管理线上、线下及跨境收款的企业商户。",
+      "source": "https://www.adyen.com/",
+      "extraSource": "https://careers.adyen.com/locations/shanghai",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "monster",
+      "name": "Monster Energy",
+      "industry": "消费零售",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://job-boards.greenhouse.io/monsterenergyapac/jobs/4485674009",
+      "product": "经营能量饮料、咖啡及茶饮等产品。上海岗位负责亚太区域库存管理。",
+      "audience": "面向饮料消费者，并通过销售渠道供货。",
+      "source": "https://www.monsterenergy.com/en-us/",
+      "extraSource": "https://job-boards.greenhouse.io/monsterenergyapac/jobs/4485674009",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "casetify",
+      "name": "CASETiFY",
+      "industry": "消费零售",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://job-boards.greenhouse.io/casetify/jobs/6233110004",
+      "product": "设计和销售可定制的手机壳和电子设备配件，上海市场团队负责中国品牌与新品推广。",
+      "audience": "希望保护和个性化电子设备的消费者。",
+      "source": "https://www.casetify.com/",
+      "extraSource": "https://job-boards.greenhouse.io/casetify/jobs/6233110004",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "fgs",
+      "name": "FGS Global",
+      "industry": "专业服务",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://fgsglobal.com/",
+      "product": "提供战略传播和管理层咨询，上海是其亚洲毕业生项目的可选工作地之一。",
+      "audience": "需要处理企业声誉、资本市场沟通或重大业务变化的组织。",
+      "source": "https://fgsglobal.com/",
+      "extraSource": "https://job-boards.greenhouse.io/fgsglobal/jobs/5294142007",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "databento",
+      "name": "Databento",
+      "industry": "金融服务",
+      "ownership": "未确认",
+      "product": "通过接口提供实时与历史金融市场数据，亚太销售职位列出上海作为可选地点。",
+      "audience": "需要行情数据的量化交易团队、机构研究人员和开发者。",
+      "source": "https://databento.com/",
+      "extraSource": "https://job-boards.greenhouse.io/databento/jobs/7507651-11",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "tal-think",
+      "name": "Think Academy / 学而思",
+      "industry": "教育",
+      "ownership": "未确认",
+      "product": "提供面向儿童的课程和教学服务，学而思在北京、上海招聘幼儿英语阅读教师。",
+      "audience": "有数学学习或英语阅读需求的儿童及其家庭。",
+      "source": "https://www.thethinkacademy.com/",
+      "extraSource": "https://job-boards.greenhouse.io/thinkacademyus/jobs/8041186003",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "fedex",
+      "name": "FedEx 联邦快递",
+      "industry": "物流运输",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://careers.fedex.com/account-executive/job/29A6900E54081DA83E5F229431425D53",
+      "product": "提供快递运输与供应链服务，杭州岗位涉及区域客户开发与维护。",
+      "audience": "需要寄递、运输和供应链服务的企业及个人。",
+      "source": "https://careers.fedex.com/account-executive/job/29A6900E54081DA83E5F229431425D53",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "employerId": "tuv-rheinland",
+      "name": "TÜV Rheinland 莱茵",
+      "industry": "专业服务",
+      "ownership": "跨国集团",
+      "ownershipSource": "https://jobs.tuv.com/en/job/%E5%B7%A5%E4%B8%9A%E9%98%80%E9%97%A8%E8%AE%A4%E8%AF%81%E9%94%80%E5%94%AEField-Sales-Executive-Hangzhou/c2324",
+      "product": "提供检验、检测和认证服务。杭州业务涉及工业阀门和铸锻件厂商。",
+      "audience": "需要验证产品质量及符合性、进入目标市场的制造企业。",
+      "source": "https://jobs.tuv.com/en/job/%E5%B7%A5%E4%B8%9A%E9%98%80%E9%97%A8%E8%AE%A4%E8%AF%81%E9%94%80%E5%94%AEField-Sales-Executive-Hangzhou/c2324",
+      "checkedOn": "2026-12-11"
+    }
+  ],
   "jobs": [
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
+      "id": "fedex-rc788997",
+      "employerId": "fedex",
+      "requisitionId": "RC788997",
+      "title": "Account Executive",
+      "employmentType": "full_time",
+      "family": "销售合作",
+      "cities": [
+        "杭州"
+      ],
+      "pool": "local",
+      "mode": "杭州外勤",
+      "workMode": "现场",
+      "seniority": "有经验",
+      "experience": "2 年商业或工业销售经验",
+      "url": "https://careers.fedex.com/account-executive/job/29A6900E54081DA83E5F229431425D53",
+      "source": "official",
+      "roleSummary": "在杭州区域负责快递与供应链服务的外勤销售，通过客户拜访开发新客户、维护存量客户。具体定价和签约权限可在面试时确认。",
+      "applyUrl": "https://careers.fedex.com/account-executive/job/29A6900E54081DA83E5F229431425D53",
+      "evidence": "https://careers.fedex.com/account-executive/job/29A6900E54081DA83E5F229431425D53",
+      "workplaceEvidence": {
+        "schedule": "每周计划工时 40 小时。",
+        "location": "杭州，包含外勤销售，不支持远程。"
       },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-15T01:00:00Z"
+    },
+    {
+      "id": "standard-chartered-60045",
+      "employerId": "standard-chartered",
+      "requisitionId": "60045",
+      "title": "Senior Relationship Manager, Priority",
+      "employmentType": "regular",
+      "family": "销售合作",
+      "cities": [
+        "杭州"
+      ],
+      "pool": "local",
+      "mode": "办公室办公",
+      "workMode": "现场",
+      "seniority": "有经验",
+      "experience": "至少 2 年客户拓展、关系管理和零售银行相关经验",
+      "url": "https://jobs.standardchartered.com/job/Hangzhou-Senior-Relationship-Manager%2C-Priority/60045-en_GB/",
+      "source": "official",
+      "roleSummary": "维护优先理财客户关系，了解客户的资产配置目标，结合首席投资办公室的市场观点，借助 myWealth 协助客户搭建和跟踪投资组合。申请入口需登录渣打招聘系统。",
+      "applyUrl": "https://jobs.standardchartered.com/job/Hangzhou-Senior-Relationship-Manager%2C-Priority/60045-en_GB/",
+      "evidence": "https://jobs.standardchartered.com/job/Hangzhou-Senior-Relationship-Manager%2C-Priority/60045-en_GB/",
+      "workplaceEvidence": {
+        "location": "杭州，雇主注明办公室工作。",
+        "collaboration": "使用首席投资办公室提供的市场更新和投资观点服务客户。"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-15T01:00:00Z"
+    },
+    {
+      "id": "amat-r2631528",
+      "employerId": "applied-materials",
+      "title": "Senior Procurement Manager-AR/VR Product-Shanghai",
+      "family": "供应链采购",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "办公方式未披露",
+      "workMode": "未披露",
+      "seniority": "资深",
+      "url": "https://jobs.appliedmaterials.com/en/job/shanghai/senior-procurement-manager-ar-vr-product-shanghai/95/102150828912",
+      "source": "official",
+      "roleSummary": "为光子平台业务制定精密玻璃及晶体基板采购策略，筛选和认证供应商，评估成本与质量风险，支持 AR 光学材料供应。",
+      "applyUrl": "https://jobs.appliedmaterials.com/en/job/shanghai/senior-procurement-manager-ar-vr-product-shanghai/95/102150828912",
+      "evidence": "https://jobs.appliedmaterials.com/en/job/shanghai/senior-procurement-manager-ar-vr-product-shanghai/95/102150828912",
+      "workplaceEvidence": {
+        "travel": "出差比例约 10%。",
+        "collaboration": "与全球供应商、研发、产品工程及运营团队协作。"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z",
+      "employmentType": "full_time",
+      "requisitionId": "R2631528"
+    },
+    {
+      "id": "impact-8970833002",
+      "employerId": "impact",
+      "requisitionId": "8970833002",
+      "title": "HR Generalist, Greater China",
+      "employmentType": "regular",
+      "family": "人力资源",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "办公方式未披露",
+      "workMode": "未披露",
+      "seniority": "有经验",
+      "experience": "5 年以上人力资源经验，含至少 2 年全流程招聘经验",
+      "url": "https://job-boards.greenhouse.io/impact/jobs/8970833002",
+      "source": "official",
+      "roleSummary": "在全球人力资源团队负责大中华区从需求确认到录用的招聘流程，处理员工关系与日常人事运营，协调薪酬团队及外部服务商完成发薪和福利登记。",
+      "applyUrl": "https://job-boards.greenhouse.io/impact/jobs/8970833002",
+      "evidence": "https://job-boards.greenhouse.io/impact/jobs/8970833002",
+      "workplaceEvidence": {
+        "language": "要求普通话与英语流利。",
+        "collaboration": "对接全球人力资源团队及大中华区经理和员工。",
+        "benefits": "职位页列出弹性带薪休假政策，未写明具体天数。"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z"
+    },
+    {
+      "id": "guidepoint-8858092002",
+      "employerId": "guidepoint",
+      "requisitionId": "8858092002",
+      "title": "Legal Counsel",
+      "employmentType": "regular",
+      "family": "法务合规",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "现场办公",
+      "workMode": "现场",
+      "seniority": "有经验",
+      "experience": "至少 5 年相关法律经验，须持相关司法辖区执业资格",
+      "url": "https://job-boards.greenhouse.io/guidepoint/jobs/8858092002",
+      "source": "official",
+      "roleSummary": "作为全球法务团队的亚太法律接口，处理劳动关系、内部调查与隐私合规，起草和谈判商业协议、知识产权及数据授权条款。",
+      "applyUrl": "https://job-boards.greenhouse.io/guidepoint/jobs/8858092002",
+      "evidence": "https://job-boards.greenhouse.io/guidepoint/jobs/8858092002",
+      "workplaceEvidence": {
+        "language": "要求专业水平的英语和普通话。",
+        "collaboration": "与其他地区的法务同事协作。",
+        "schedule": "在亚太工作时段提供法律支持。",
+        "benefits": "列明 14 天年假及 7 天全薪病假。"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z"
+    },
+    {
+      "id": "omp-4669762101",
+      "employerId": "omp",
+      "requisitionId": "4669762101",
+      "title": "Supply Chain (Implementation) Consultant",
+      "employmentType": "regular",
+      "family": "战略咨询",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "办公方式未披露",
+      "workMode": "未披露",
+      "seniority": "未披露",
+      "url": "https://job-boards.eu.greenhouse.io/ompexternaljobboards/jobs/4669762101",
+      "source": "official",
+      "roleSummary": "分析客户的供应链计划问题，与架构师设计方案。负责配置和验证系统、协助上线并培训客户，持续支持实施后的使用。",
+      "applyUrl": "https://job-boards.eu.greenhouse.io/ompexternaljobboards/jobs/4669762101",
+      "evidence": "https://job-boards.eu.greenhouse.io/ompexternaljobboards/jobs/4669762101",
+      "workplaceEvidence": {
+        "language": "要求流利英语。",
+        "travel": "约 20% 的时间拜访客户。",
+        "collaboration": "与解决方案架构师及客户项目团队共同交付。"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z"
+    },
+    {
+      "id": "casetify-6233110004",
+      "employerId": "casetify",
+      "requisitionId": "6233110004",
+      "title": "Assistant Integrated Marketing Manager",
+      "employmentType": "regular",
+      "family": "市场品牌",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "办公方式未披露",
+      "workMode": "未披露",
+      "seniority": "有经验",
+      "experience": "至少 5 年品牌营销经验",
+      "url": "https://job-boards.greenhouse.io/casetify/jobs/6233110004",
+      "source": "official",
+      "roleSummary": "负责中国品牌和新品发布活动，从消费者调研、营销日历和创意简报到本地内容制作及门店活动，协同零售、电商和公关团队执行。",
+      "applyUrl": "https://job-boards.greenhouse.io/casetify/jobs/6233110004",
+      "evidence": "https://job-boards.greenhouse.io/casetify/jobs/6233110004",
+      "workplaceEvidence": {
+        "collaboration": "对接全球团队，将统一营销方案调整为适合中国市场的活动。",
+        "autonomy": "负责新品发布活动全流程和中国市场调研。"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z"
+    },
+    {
+      "id": "gp-8208333003",
+      "employerId": "gp",
+      "requisitionId": "8208333003",
+      "title": "Customer Implementation Manager",
+      "employmentType": "regular",
+      "family": "运营项目",
+      "cities": [
+        "中国"
+      ],
+      "pool": "remote",
+      "mode": "中国远程",
+      "workMode": "远程",
+      "seniority": "有经验",
+      "experience": "至少 6 年面向客户的实施、入职或专业服务经验",
+      "url": "https://job-boards.greenhouse.io/globalizationpartners/jobs/8208333003",
+      "source": "official",
+      "roleSummary": "面向亚太客户，在签约前界定上线范围，统筹多个国家和产品的实施计划。跟进入职、薪资和当地用工准备，维护月度及季度上线预测。",
+      "applyUrl": "https://job-boards.greenhouse.io/globalizationpartners/jobs/8208333003",
+      "evidence": "https://job-boards.greenhouse.io/globalizationpartners/jobs/8208333003",
+      "workplaceEvidence": {
+        "location": "雇主标明中国远程优先，要求常驻中国。",
+        "language": "要求普通话和英语流利。",
+        "schedule": "需覆盖亚太客户所在时区。",
+        "collaboration": "协调各地运营、人力和薪资团队。"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z"
+    },
+    {
+      "id": "monster-4485674009",
+      "employerId": "monster",
+      "requisitionId": "4485674009",
+      "title": "Inventory Control Manager, APAC",
+      "employmentType": "regular",
+      "family": "供应链采购",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "办公方式未披露",
+      "workMode": "未披露",
+      "seniority": "管理",
+      "experience": "超过 7 年快消或制造业库存、物流或供应链经验",
+      "url": "https://job-boards.greenhouse.io/monsterenergyapac/jobs/4485674009",
+      "source": "official",
+      "roleSummary": "负责亚太库存准确率，界定库存团队的职责与考核指标，跟踪内外部合作方表现，落实盘点及库存差异改进。",
+      "applyUrl": "https://job-boards.greenhouse.io/monsterenergyapac/jobs/4485674009",
+      "evidence": "https://job-boards.greenhouse.io/monsterenergyapac/jobs/4485674009",
+      "workplaceEvidence": {
+        "language": "要求英语和普通话流利。",
+        "autonomy": "制定库存准确率指标和团队绩效目标。"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z"
+    },
+    {
+      "id": "adyen-5359280",
+      "employerId": "adyen",
+      "requisitionId": "5359280",
+      "title": "Account Manager",
+      "employmentType": "full_time",
+      "family": "销售合作",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "现场办公",
+      "workMode": "现场",
+      "seniority": "有经验",
+      "experience": "至少 6 年企业客户管理经验，近两年需有服务中国商户的经历",
+      "url": "https://job-boards.greenhouse.io/adyen/jobs/5359280",
+      "source": "official",
+      "roleSummary": "在亚太商业团队负责企业商户的支付业务，持续梳理需求，向商户解释技术方案，推进交叉销售、产品增购和客户关系维护。",
+      "applyUrl": "https://job-boards.greenhouse.io/adyen/jobs/5359280",
+      "evidence": "https://job-boards.greenhouse.io/adyen/jobs/5359280",
+      "workplaceEvidence": {
+        "language": "需每天用英语开展技术交流。",
+        "travel": "需接受国内及国际出差。",
+        "collaboration": "与全球团队协作，面向中国商户。",
+        "location": "以上海办公室为主，不支持全远程，外地入职需迁至上海。"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z"
+    },
+    {
+      "id": "databricks-8844022002",
+      "employerId": "databricks",
+      "requisitionId": "8844022002",
+      "title": "Enterprise Account Executive - China",
+      "employmentType": "regular",
+      "family": "销售合作",
+      "cities": [
+        "中国"
+      ],
+      "pool": "remote",
+      "mode": "中国远程",
+      "workMode": "远程",
+      "seniority": "资深",
+      "experience": "7 年以上企业销售经验，需熟悉大中华区市场",
+      "url": "https://www.databricks.com/company/careers/enterprise-sales/enterprise-account-executive---china-8844022002",
+      "source": "official",
+      "roleSummary": "负责大中华区企业客户的云数据平台销售，入职 90 天内提交区域计划。拓展新客户并经营存量客户，维护商机预测，对收入与销售目标负责。",
+      "applyUrl": "https://www.databricks.com/company/careers/enterprise-sales/enterprise-account-executive---china-8844022002",
+      "evidence": "https://www.databricks.com/company/careers/enterprise-sales/enterprise-account-executive---china-8844022002",
+      "workplaceEvidence": {
+        "location": "雇主将职位地点明确列为中国远程，岗位涉及外勤销售。",
+        "language": "要求用普通话与客户开展业务和技术沟通。",
+        "reporting": "向企业销售总监汇报。"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z"
+    },
+    {
+      "id": "fgs-5294142007",
+      "employerId": "fgs",
+      "requisitionId": "5294142007",
+      "title": "2027 Graduate Programme - Asia",
+      "employmentType": "full_time",
+      "family": "战略咨询",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "现场办公",
+      "workMode": "现场",
+      "seniority": "初级",
+      "experience": "毕业生项目",
+      "url": "https://job-boards.greenhouse.io/fgsglobal/jobs/5294142007",
+      "source": "official",
+      "roleSummary": "可选择上海办公室，参与两年制战略传播项目，与亚洲及全球团队服务企业客户。2027 年 8 月 9 日全职入职，需具备当地工作资格。申请须交英文案例分析和简历，截止时间为 2027 年 3 月 19 日香港时间 23:59。",
+      "applyUrl": "https://job-boards.greenhouse.io/fgsglobal/jobs/5294142007",
+      "evidence": "https://job-boards.greenhouse.io/fgsglobal/jobs/5294142007",
+      "workplaceEvidence": {
+        "language": "上海岗位要求中英文读写及口语能力。",
+        "collaboration": "与亚洲及其他地区团队跨时区协作。",
+        "location": "初期全周到岗，此后每周多数工作日在办公室。"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z"
+    },
+    {
+      "id": "guidepoint-8965100002",
+      "employerId": "guidepoint",
+      "requisitionId": "8965100002",
+      "title": "Facilities Coordinator",
+      "employmentType": "full_time",
+      "family": "运营项目",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "现场办公",
+      "workMode": "现场",
+      "seniority": "初级",
+      "experience": "至少 1 年设施、办公室运营、物业或酒店相关经验",
+      "url": "https://job-boards.greenhouse.io/guidepoint/jobs/8965100002",
+      "source": "official",
+      "roleSummary": "协调上海办公室日常设施维护、供应商服务、物资及安全检查。处理员工和访客的现场请求，支持活动与突发情况。",
+      "applyUrl": "https://job-boards.greenhouse.io/guidepoint/jobs/8965100002",
+      "evidence": "https://job-boards.greenhouse.io/guidepoint/jobs/8965100002",
+      "workplaceEvidence": {
+        "language": "要求普通话流利，英语可用于口头及书面工作。",
+        "schedule": "周一至周五到岗，活动、维护或紧急情况偶尔需要晚间或周末工作。"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z"
+    },
+    {
+      "id": "guidepoint-8905578002",
+      "employerId": "guidepoint",
+      "requisitionId": "8905578002",
+      "title": "Strategic Research Associate",
+      "employmentType": "regular",
+      "family": "战略咨询",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "现场办公",
+      "workMode": "现场",
+      "seniority": "有经验",
+      "experience": "2–3 年客户服务、客户管理或相关经验",
+      "url": "https://job-boards.greenhouse.io/guidepoint/jobs/8905578002",
+      "source": "official",
+      "roleSummary": "与全球项目经理确定客户调研需求，寻找并筛选行业专家，安排访谈和问卷，跟踪一手研究项目的交付。",
+      "applyUrl": "https://job-boards.greenhouse.io/guidepoint/jobs/8905578002",
+      "evidence": "https://job-boards.greenhouse.io/guidepoint/jobs/8905578002",
+      "workplaceEvidence": {
+        "language": "要求英语口语和书面表达流利。",
+        "collaboration": "与全球项目经理和不同时区的合作方协调研究任务。"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z"
+    },
+    {
+      "id": "databento-7507651-11",
+      "employerId": "databento",
+      "requisitionId": "7507651-11",
+      "title": "Financial Data Sales Associate, APAC",
+      "employmentType": "regular",
+      "family": "销售合作",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "办公方式未披露",
+      "workMode": "未披露",
+      "seniority": "有经验",
+      "experience": "要求有量化交易和市场微观结构经验",
+      "url": "https://job-boards.greenhouse.io/databento/jobs/7507651-11",
+      "source": "official",
+      "roleSummary": "为亚太量化及开发团队提供行情数据售前支持，解答技术问题、制作数据样例并收集客户反馈。负责跟踪销售机会和维护预测。",
+      "applyUrl": "https://job-boards.greenhouse.io/databento/jobs/7507651-11",
+      "evidence": "https://job-boards.greenhouse.io/databento/jobs/7507651-11",
+      "workplaceEvidence": {
+        "location": "上海是原文列出的可选工作地之一。",
+        "autonomy": "负责技术销售全流程和客户使用案例。"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z"
+    },
+    {
+      "id": "tal-think-8041186003",
+      "employerId": "tal-think",
+      "requisitionId": "8041186003",
+      "title": "Teach Abroad in China (Beijing/Shanghai)",
+      "employmentType": "full_time",
+      "family": "专业服务",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "现场办公",
+      "workMode": "现场",
+      "seniority": "初级",
+      "experience": "本科及以上，无需既往教学经验",
+      "url": "https://job-boards.greenhouse.io/thinkacademyus/jobs/8041186003",
+      "source": "official",
+      "roleSummary": "北京或上海校区，面向 2–6 岁儿童设计并教授英语阅读课，与家长沟通，参与集体备课和课程优化。面向外籍教师，须符合工作许可及国籍要求，认证条件见原文。",
+      "applyUrl": "https://job-boards.greenhouse.io/thinkacademyus/jobs/8041186003",
+      "evidence": "https://job-boards.greenhouse.io/thinkacademyus/jobs/8041186003",
+      "workplaceEvidence": {
+        "language": "英语须达到母语水平。",
+        "schedule": "每周 40 小时、休息两天，旺季可能调整排班。",
+        "benefits": "提供工作签证支持和补充商业医疗保险。"
+      },
+      "verifiedAt": "2026-12-11",
+      "reviewUntil": "2026-12-18T01:00:00Z",
+      "salary": "税前月薪人民币 25,000–35,000 元，含住房津贴"
+    },
+    {
       "id": "whatnot-android",
-      "company": "Whatnot",
       "title": "Senior Android Engineer - China",
       "family": "工程",
       "cities": [
@@ -29,21 +1473,17 @@
       "evidence": "https://www.whatnot.com/careers/roles/3f1aad83-3751-4338-bde7-13d5cfe277bf",
       "roleSummary": "加入中国的 Games & Buyer Ecosystem 团队，面向欧美市场设计并实现买家游戏化机制、挑战和奖励系统，负责 Android 端 Kotlin 用户功能，并结合业务指标与用户反馈持续迭代。可在家工作，但需居住在北京、上海、深圳或杭州通勤圈。",
       "source": "official",
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-10",
+      "employerId": "whatnot",
+      "workMode": "通勤圈限制",
+      "seniority": "资深",
+      "experience": "4 年以上 Android 原生开发经验",
+      "workplaceEvidence": {
+        "location": "可居家，须在北京、上海、深圳或杭州通勤圈内。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "whatnot-fullstack",
-      "company": "Whatnot",
       "title": "Senior Fullstack Engineer - China",
       "family": "工程",
       "cities": [
@@ -58,21 +1498,16 @@
       "evidence": "https://www.whatnot.com/careers/roles/8f392f8f-67d5-42f5-bf27-e1c0b79c3512",
       "roleSummary": "加入中国的 Games & Buyer Ecosystem 团队，端到端建设移动端、Web 与后端的买家游戏化机制、挑战和奖励系统，并依据购买、参与等指标与用户反馈调整产品策略。岗位标为中国远程，但需居住在北京、上海、深圳或杭州通勤圈。",
       "source": "official",
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-10",
+      "employerId": "whatnot",
+      "workMode": "通勤圈限制",
+      "seniority": "资深",
+      "workplaceEvidence": {
+        "location": "须居住在北京、上海、深圳或杭州通勤圈内。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "alluxio-67793de5-7e03-4c72-9375-219d24d60d48",
-      "company": "Alluxio",
       "title": "Staff Software Engineer-Distributed System Development（Beijing/Shanghai）",
       "family": "工程",
       "cities": [
@@ -86,21 +1521,14 @@
       "evidence": "https://jobs.lever.co/alluxio/67793de5-7e03-4c72-9375-219d24d60d48",
       "roleSummary": "负责 Alluxio 分布式系统核心能力的设计与演进，推动可扩展性、持久性和高可用架构，主导关键技术方向并解决复杂系统问题。岗位地点为北京/上海，线下办公。",
       "source": "official",
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-10",
+      "employerId": "alluxio",
+      "workMode": "未披露",
+      "seniority": "资深",
+      "workplaceEvidence": {}
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "wing-6de1ca37-69c0-4ba1-a7aa-82d4d19dcb4d",
-      "company": "Wing Assistant",
       "title": "Product Manager - AI",
       "family": "产品",
       "cities": [
@@ -114,219 +1542,185 @@
       "evidence": "https://jobs.lever.co/getwingapp/6de1ca37-69c0-4ba1-a7aa-82d4d19dcb4d",
       "roleSummary": "直接与 CPO 合作，负责 Central AI 的 0→1 Agent 产品，快速成为核心用户并端到端拥有产品体验，通过产品深挖和数据发现缺口，在较少评审下交付高影响改进。属于成熟公司内部的新 AI 产品团队，中国可远程，必要时需配合美国东部时间。",
       "source": "official",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-09",
+      "employerId": "wing",
+      "workMode": "远程",
+      "seniority": "未披露",
+      "workplaceEvidence": {
+        "location": "雇主在中国职位列表标明远程全职。",
+        "schedule": "必要时须配合美国东部时间。",
+        "collaboration": "与首席产品官直接协作。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "veeva-de53e456-9ab0-4aff-af62-78eea23877da",
-      "company": "Veeva",
       "title": "Product Manager",
       "family": "产品",
       "cities": [
         "上海"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://careers.veeva.com/job/de53e456-9ab0-4aff-af62-78eea23877da/product-manager-shanghai-china/",
       "reviewUntil": "2026-12-17T01:00:00Z",
       "applyUrl": "https://jobs.lever.co/veeva/de53e456-9ab0-4aff-af62-78eea23877da/apply",
       "evidence": "https://careers.veeva.com/job/de53e456-9ab0-4aff-af62-78eea23877da/product-manager-shanghai-china/",
       "roleSummary": "负责产品全生命周期、战略与路线图，把客户需求转化为 PRD 和用户故事，推动 AI 能力、指标体系及跨职能交付，并对产品采用和业务结果负责。",
       "source": "official",
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-10",
+      "employerId": "veeva",
+      "workMode": "未披露",
+      "seniority": "有经验",
+      "experience": "10 年以上软件产品管理经验",
+      "workplaceEvidence": {
+        "autonomy": "负责产品战略与路线图。",
+        "collaboration": "和质量保证团队共同定义验收标准。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "veeva-8ae64dee-34a9-4e69-84ef-b91bcde3f35f",
-      "company": "Veeva",
       "title": "Senior Product Manager - AI Agent",
       "family": "产品",
       "cities": [
         "上海"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://careers.veeva.com/job/8ae64dee-34a9-4e69-84ef-b91bcde3f35f/senior-product-manager-ai-agent-shanghai-china/",
       "reviewUntil": "2026-12-17T01:00:00Z",
       "applyUrl": "https://jobs.lever.co/veeva/8ae64dee-34a9-4e69-84ef-b91bcde3f35f/apply",
       "evidence": "https://careers.veeva.com/job/8ae64dee-34a9-4e69-84ef-b91bcde3f35f/senior-product-manager-ai-agent-shanghai-china/",
       "roleSummary": "负责 AI Agent 用例、产品路线图与交付，设计人机协同流程和质量指标，协调工程、客户与上市团队，推动客户采用并对产品效果负责。",
       "source": "official",
-      "verifiedAt": "2026-12-10"
+      "verifiedAt": "2026-12-10",
+      "employerId": "veeva",
+      "workMode": "未披露",
+      "seniority": "资深",
+      "experience": "5 年以上数字产品经验，其中至少 2 年专职 AI 产品经验",
+      "workplaceEvidence": {
+        "autonomy": "主导 AI Agent 的产品定义和交付。",
+        "collaboration": "协调工程、客户和市场团队。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "copula-ai-platform-pm",
-      "company": "Copula Lab",
       "title": "AI Model Platform Product Manager",
       "family": "产品",
       "cities": [
         "上海"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://www.copulalab.com/careers/ai-platform-pm",
       "reviewUntil": "2026-12-16T01:00:00Z",
       "applyUrl": "https://www.copulalab.com/careers/ai-platform-pm",
       "evidence": "https://www.copulalab.com/careers/ai-platform-pm",
       "roleSummary": "从 0→1 负责后训练数据平台的产品规划与迭代，覆盖任务定义、数据生产、质检验收和交付全流程；把专家协作与质量要求抽象成可复用平台能力，并与算法、工程和交付团队共同对实际效果及业务结果负责。",
       "source": "official",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-09",
+      "employerId": "copula-lab",
+      "workMode": "未披露",
+      "seniority": "未披露",
+      "workplaceEvidence": {
+        "collaboration": "与数据策略、算法、工程和交付团队协作。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "copula-game-pm",
-      "company": "Copula Lab",
       "title": "Game Product Manager (Model Training)",
       "family": "产品",
       "cities": [
         "上海"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://www.copulalab.com/careers/game-pm",
       "reviewUntil": "2026-12-16T01:00:00Z",
       "applyUrl": "https://www.copulalab.com/careers/game-pm",
       "evidence": "https://www.copulalab.com/careers/game-pm",
       "roleSummary": "把游戏设计和美术生产中的真实需求转化为模型训练任务、数据方案与评测标准，定义输入、约束、交付和质量要求，并依据模型表现与专家反馈持续迭代；与算法、工程和交付团队把方案落成可执行的数据产品。",
       "source": "official",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-09",
+      "employerId": "copula-lab",
+      "workMode": "未披露",
+      "seniority": "未披露",
+      "workplaceEvidence": {
+        "collaboration": "和游戏设计、美术专家共同完善训练任务。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "copula-agent-data-product",
-      "company": "Copula Lab",
       "title": "Data Strategy Product Manager",
       "family": "产品",
       "cities": [
         "上海"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://www.copulalab.com/careers/agent-data-product",
       "reviewUntil": "2026-12-16T01:00:00Z",
       "applyUrl": "https://www.copulalab.com/careers/agent-data-product",
       "evidence": "https://www.copulalab.com/careers/agent-data-product",
       "roleSummary": "负责把法律、金融、咨询、医药、专利、合规等真实业务任务拆成 Agent 可执行的任务环境和数据产品，设计评测指标、rubric、成功标准及验收流程，并协同专家、算法、工程和交付团队形成可运行环境与客户交付物。",
       "source": "official",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-09",
+      "employerId": "copula-lab",
+      "workMode": "未披露",
+      "seniority": "未披露",
+      "workplaceEvidence": {
+        "autonomy": "设计任务的评估指标与验收标准。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "zeno-product-manager-robotics",
-      "company": "Zeno AI",
       "title": "Product Manager, Robotics",
       "family": "产品",
       "cities": [
         "杭州"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://www.zenobot.ai/careers#product-program-service-deployment:~:text=Product%20Manager%2C%20Robotics",
       "reviewUntil": "2026-12-15T01:00:00Z",
       "applyUrl": "https://www.zenobot.ai/careers",
       "evidence": "https://www.zenobot.ai/careers",
       "roleSummary": "研究用户工作流和任务需求，定义机器人功能、优先级与验收标准；与工程团队推进原型和试点，并依据用户反馈与任务数据迭代路线图。属于机器人产品、项目、服务与部署团队。",
       "source": "official",
-      "verifiedAt": "2026-12-08"
+      "verifiedAt": "2026-12-08",
+      "employerId": "zeno",
+      "workMode": "未披露",
+      "seniority": "未披露",
+      "workplaceEvidence": {
+        "autonomy": "确定机器人功能的优先级与验收标准。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "turing-market-ai-fullstack",
-      "company": "Turing Market",
       "title": "AI 全栈开发工程师",
       "family": "工程",
       "cities": [
         "杭州"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://www.turingmarket.ai/careers.html#open-roles",
       "reviewUntil": "2026-12-15T01:00:00Z",
       "applyUrl": "https://www.turingmarket.ai/careers.html#open-roles",
       "evidence": "https://www.turingmarket.ai/careers.html",
       "roleSummary": "端到端负责 Agent 产品核心模块，从方案设计、全栈开发到上线迭代；建设内容生成、分镜拆解和素材匹配能力，搭建评测集、指标和自动化评测管线，并对长任务的性能、可靠性与成本负责。",
       "source": "official",
-      "verifiedAt": "2026-12-08"
+      "verifiedAt": "2026-12-08",
+      "employerId": "turing-market",
+      "workMode": "未披露",
+      "seniority": "未披露",
+      "workplaceEvidence": {
+        "autonomy": "从设计到上线负责核心模块。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "efflora-data-research",
-      "company": "Efflora",
       "title": "大模型 Agent · 数据与评测方向",
-      "family": "数据",
+      "family": "工程",
       "cities": [
         "杭州"
       ],
@@ -338,301 +1732,251 @@
       "evidence": "https://efflora.ai/zh/careers/data-researcher",
       "roleSummary": "正式岗位负责把 Coding、Terminal、GUI 和多模态真实场景转化为可运行、可复现、可自动评测的 Agent 任务，设计 Verifier 与评分规则，维护多模型评测流程，分析失败原因并交付数据质量与能力边界报告。",
       "source": "official",
-      "verifiedAt": "2026-12-08"
+      "verifiedAt": "2026-12-08",
+      "employerId": "efflora",
+      "workMode": "现场",
+      "seniority": "未披露",
+      "workplaceEvidence": {
+        "location": "杭州西溪八方城，线下办公。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "kiraify-d30518",
-      "company": "Kiraify Tech",
       "title": "综合视觉设计师（二次元名片业务）",
       "family": "设计",
       "cities": [
         "杭州"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://kiraify.cn/jobs/visual-designer",
       "reviewUntil": "2026-12-15T01:00:00Z",
       "applyUrl": "https://kiraify.cn/jobs/visual-designer",
       "evidence": "https://kiraify.cn/jobs/visual-designer",
       "roleSummary": "负责二次元数字名片业务的整体视觉与设计规范，端到端完成 App 界面设计和设计走查，产出卡面、主题身份及品牌营销资产，并与产品、研发和内容团队协作推进上线；同时沉淀 AI 辅助设计方法和团队规范。",
       "source": "official",
-      "verifiedAt": "2026-12-08"
+      "verifiedAt": "2026-12-08",
+      "employerId": "kiraify",
+      "workMode": "未披露",
+      "seniority": "未披露",
+      "workplaceEvidence": {
+        "autonomy": "负责数字名片的视觉规范与界面设计。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "coupang-8179229",
-      "company": "Coupang",
       "title": "Senior Director, Machine Learning Engineering-Eats",
       "family": "工程",
       "cities": [
         "上海"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://www.coupang.jobs/en/jobs/8179229/senior-director-machine-learning-engineering-eats/",
       "reviewUntil": "2026-12-16T01:00:00Z",
       "applyUrl": "https://www.coupang.jobs/en/jobs/8179229/senior-director-machine-learning-engineering-eats/",
       "evidence": "https://www.coupang.jobs/en/jobs/8179229/senior-director-machine-learning-engineering-eats/",
-      "roleSummary": "作为 Coupang Eats 的 AI 与算法负责人，统筹搜索、推荐、广告、增长和商品理解的多年路线图，建设并领导机器学习组织，并对韩国及日本市场的业务指标和算法效果负责。该职位编号原先对应的旧标题已由雇主页面替换，本次据当前原文更正。",
+      "roleSummary": "作为 Coupang Eats 的 AI 与算法负责人，统筹搜索、推荐、广告、增长和商品理解的多年路线图，建设并领导机器学习组织，并对韩国及日本市场的业务指标和算法效果负责。",
       "source": "official",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-09",
+      "employerId": "coupang",
+      "workMode": "未披露",
+      "seniority": "高管",
+      "experience": "10 年以上机器学习等相关经验",
+      "workplaceEvidence": {
+        "autonomy": "制定机器学习路线图并领导算法团队。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "coupang-8221841",
-      "company": "Coupang",
       "title": "[Growth Marketing] Sr. Staff Back-end Engineer",
       "family": "工程",
       "cities": [
         "上海"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://www.coupang.jobs/en/jobs/8221841/growth-marketing-sr-staff-back-end-engineer/",
       "reviewUntil": "2026-12-16T01:00:00Z",
       "applyUrl": "https://www.coupang.jobs/en/jobs/8221841/growth-marketing-sr-staff-back-end-engineer/",
       "evidence": "https://www.coupang.jobs/en/jobs/8221841/growth-marketing-sr-staff-back-end-engineer/",
       "roleSummary": "负责下一代站外营销平台的架构、开发和运营，制定短期与长期技术路线，带领工程团队，并与产品、业务、数据科学及机器学习团队协作，保障平台的可用性、可靠性和低延迟。",
       "source": "official",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-09",
+      "employerId": "coupang",
+      "workMode": "未披露",
+      "seniority": "资深",
+      "workplaceEvidence": {
+        "autonomy": "制定营销平台技术路线。",
+        "collaboration": "与业务、产品、数据科学及机器学习团队共同交付。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "coupang-8154969",
-      "company": "Coupang",
       "title": "[Pricing&Retail] Staff Data Analyst",
       "family": "数据",
       "cities": [
         "上海"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://www.coupang.jobs/en/jobs/8154969/pricingretail-staff-data-analyst/",
       "reviewUntil": "2026-12-16T01:00:00Z",
       "applyUrl": "https://www.coupang.jobs/en/jobs/8154969/pricingretail-staff-data-analyst/",
       "evidence": "https://www.coupang.jobs/en/jobs/8154969/pricingretail-staff-data-analyst/",
       "roleSummary": "负责零售与定价相关的决策系统、指标和分析项目，建设并维护数据报告与流程，向技术及业务利益相关者解释结果，协调需求和交付，并指导初级分析师。",
       "source": "official",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-09",
+      "employerId": "coupang",
+      "workMode": "未披露",
+      "seniority": "资深",
+      "experience": "5 年以上数据或商业分析经验",
+      "workplaceEvidence": {
+        "language": "英语熟练为加分项。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "coupang-8370373",
-      "company": "Coupang",
       "title": "Staff Front-end Engineer[L6-1] (Instant Commerce Web Engineering)",
       "family": "工程",
       "cities": [
         "上海"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://www.coupang.jobs/en/jobs/8370373/staff-front-end-engineer-l6-1-instant-commerce-web-engineering/",
       "reviewUntil": "2026-12-16T01:00:00Z",
       "applyUrl": "https://www.coupang.jobs/en/jobs/8370373/staff-front-end-engineer-l6-1-instant-commerce-web-engineering/",
       "evidence": "https://www.coupang.jobs/en/jobs/8370373/staff-front-end-engineer-l6-1-instant-commerce-web-engineering/",
       "roleSummary": "作为 Eats Web 工程团队的前端技术负责人，制定 PC 与移动 Web 平台架构和技术方向，主持重大设计及架构评审，推动跨业务域复杂项目落地，并提升工程质量、效率及团队能力。",
       "source": "official",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-09",
+      "employerId": "coupang",
+      "workMode": "未披露",
+      "seniority": "资深",
+      "workplaceEvidence": {
+        "autonomy": "负责前端架构方向及关键设计评审。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "coupang-8438926",
-      "company": "Coupang",
       "title": "[Ads Quality] Senior Staff Machine Learning Engineer I",
       "family": "工程",
       "cities": [
         "上海"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://www.coupang.jobs/cn/jobs/8438926/ads-quality-senior-staff-machine-learning-engineer-i/?gh_jid=8438926",
       "applyUrl": "https://www.coupang.jobs/cn/jobs/8438926/ads-quality-senior-staff-machine-learning-engineer-i/?gh_jid=8438926",
       "evidence": "https://www.coupang.jobs/cn/jobs/8438926/ads-quality-senior-staff-machine-learning-engineer-i/?gh_jid=8438926",
       "roleSummary": "作为广告质量方向的高级技术负责人，设计和扩展广告全局排序、个性化推荐及广告负载优化模型，建设低延迟大规模推理系统，并与产品、数据科学和基础设施团队共同对用户参与、收入、GMV 与广告主 ROI 负责。",
       "reviewUntil": "2026-12-16T01:00:00Z",
       "source": "official",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-09",
+      "employerId": "coupang",
+      "workMode": "未披露",
+      "seniority": "资深",
+      "experience": "10 年以上应用机器学习经验",
+      "workplaceEvidence": {
+        "autonomy": "主导广告排序及个性化推荐的技术方案。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "coupang-8242187",
-      "company": "Coupang",
       "title": "Staff Back-end Engineer (GenAI Creative)",
       "family": "工程",
       "cities": [
         "上海"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://www.coupang.jobs/en/jobs/8242187/staff-back-end-engineer-genai-creative/",
       "applyUrl": "https://www.coupang.jobs/en/jobs/8242187/staff-back-end-engineer-genai-creative/",
       "evidence": "https://www.coupang.jobs/en/jobs/8242187/staff-back-end-engineer-genai-creative/",
       "roleSummary": "加入 NCA 与台湾广告团队，主导 GenAI 视频创意、AI 智能故障诊断、自动化排序算法改进和 AI-native 研发流程等系统；负责 LLM/多模态 Multi-Agent 架构及核心后端工程，从方案设计到高并发高可用上线交付。",
       "reviewUntil": "2026-12-16T01:00:00Z",
       "source": "official",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-09",
+      "employerId": "coupang",
+      "workMode": "未披露",
+      "seniority": "资深",
+      "workplaceEvidence": {
+        "collaboration": "参与 NCA 和台湾广告团队的项目。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "coupang-8225027",
-      "company": "Coupang",
       "title": "[Ads Quality Global Ranking] Senior Staff Machine Learning Engineer I",
       "family": "工程",
       "cities": [
         "上海"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://www.coupang.jobs/en/jobs/8225027/ads-quality-global-ranking-senior-staff-machine-learning-engineer-i/?gh_jid=8225027",
       "applyUrl": "https://www.coupang.jobs/en/jobs/8225027/ads-quality-global-ranking-senior-staff-machine-learning-engineer-i/?gh_jid=8225027",
       "evidence": "https://www.coupang.jobs/en/jobs/8225027/ads-quality-global-ranking-senior-staff-machine-learning-engineer-i/?gh_jid=8225027",
       "roleSummary": "作为广告平台的高级机器学习技术负责人，主导大规模广告全局排序、个性化推荐、广告负载优化和多阶段排序架构，建设支撑每日数十亿曝光的毫秒级实时评分系统；与产品、数据科学及基础设施团队共同对参与度、收入、GMV 和广告主 ROI 负责，并制定 MLOps 标准、指导高级工程人才。",
       "reviewUntil": "2026-12-16T01:00:00Z",
       "source": "official",
-      "verifiedAt": "2026-12-09"
+      "verifiedAt": "2026-12-09",
+      "employerId": "coupang",
+      "workMode": "未披露",
+      "seniority": "资深",
+      "experience": "10 年以上应用机器学习经验",
+      "workplaceEvidence": {
+        "autonomy": "主导多阶段广告排序架构。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "coupang-8471898",
-      "company": "Coupang",
       "title": "Staff Mobile Engineer[Flutter](Instant Commerce Mobile Delivery and Merchant)",
       "family": "工程",
       "cities": [
         "上海"
       ],
       "pool": "local",
-      "mode": "办公室 / 混合办公待确认",
+      "mode": "办公方式未披露",
       "url": "https://www.coupang.jobs/cn/jobs/8471898/staff-mobile-engineer-flutter-instant-commerce-mobile-delivery-and-merchant/?gh_jid=8471898",
       "applyUrl": "https://www.coupang.jobs/cn/jobs/8471898/staff-mobile-engineer-flutter-instant-commerce-mobile-delivery-and-merchant/?gh_jid=8471898",
       "evidence": "https://www.coupang.jobs/cn/jobs/8471898/staff-mobile-engineer-flutter-instant-commerce-mobile-delivery-and-merchant/?gh_jid=8471898",
       "roleSummary": "加入 Coupang Eats 骑手端与商家端移动团队，作为 Staff 级技术负责人主导 Flutter 重点功能、公共框架、SDK、组件库及跨团队架构升级；对系统稳定性、性能、自动化测试和发布流程负责，并用实验验证工程及业务指标改进。",
       "reviewUntil": "2026-12-18T01:00:00Z",
       "source": "official",
-      "verifiedAt": "2026-12-11"
+      "verifiedAt": "2026-12-11",
+      "employerId": "coupang",
+      "workMode": "未披露",
+      "seniority": "资深",
+      "workplaceEvidence": {
+        "autonomy": "参与跨团队的移动端技术决策。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "fengkan-consultant",
-      "company": "峰瞰智能",
       "title": "企业 AI 业务解决方案顾问",
       "url": "https://www.fengkanai.com/careers-role.html?job=enterprise-ai-solution-consultant",
       "applyUrl": "https://www.fengkanai.com/careers-role.html?job=enterprise-ai-solution-consultant",
       "evidence": "https://www.fengkanai.com/careers.html",
       "roleSummary": "走访企业业务现场，筛选适合引入 AI 的环节，与产品和工程团队重设计工作流程。无需负责生产级编码、部署或销售回款。产品路线图决策权待确认，需团队说明。",
-      "family": "产品",
+      "family": "战略咨询",
       "cities": [
         "杭州"
       ],
       "pool": "local",
-      "mode": "办公方式待确认",
+      "mode": "办公方式未披露",
       "reviewUntil": "2026-12-18T01:00:00Z",
       "source": "official",
-      "verifiedAt": "2026-12-11"
+      "verifiedAt": "2026-12-11",
+      "employerId": "fengkan",
+      "workMode": "未披露",
+      "seniority": "未披露",
+      "workplaceEvidence": {
+        "collaboration": "与客户、产品和工程团队共同梳理业务流程。"
+      }
     },
     {
-      "category": "国际业务",
-      "sector": "官方招聘链接",
-      "experience": "详见官网",
-      "salary": "详见官网",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "unknown",
-        "international": "unknown"
-      },
       "id": "ncs-hz-product-manager",
-      "company": "NCS 恩士迅",
       "title": "产品经理(杭州)",
       "url": "https://www.ncs.com.cn/zh-cn/careers/position/product-manager/",
       "applyUrl": "https://www.ncs.com.cn/zh-cn/careers/position/product-manager/",
@@ -643,345 +1987,67 @@
         "杭州"
       ],
       "pool": "local",
-      "mode": "办公方式待确认",
+      "mode": "办公方式未披露",
       "reviewUntil": "2026-12-18T01:00:00Z",
       "source": "official",
-      "verifiedAt": "2026-12-11"
+      "verifiedAt": "2026-12-11",
+      "employerId": "ncs",
+      "workMode": "未披露",
+      "seniority": "有经验",
+      "experience": "5 年以上支付产品经理经验",
+      "workplaceEvidence": {
+        "language": "要求英语口语流利。"
+      }
     },
     {
       "id": "optiver-shanghai-neo-architect",
-      "company": "Optiver",
       "title": "Solution Architect, Network Enablement & Optimisation",
       "family": "工程",
       "cities": [
         "上海"
       ],
       "pool": "local",
-      "mode": "上海 · 办公方式待确认",
+      "mode": "办公方式未披露",
       "url": "https://www.optiver.com/join-us/jobs/technology/shanghai/solution-architect-network-enablement-and-optimisation/",
       "source": "official",
       "applyUrl": "https://www.optiver.com/join-us/jobs/technology/shanghai/solution-architect-network-enablement-and-optimisation/apply",
       "evidence": "https://www.optiver.com/join-us/jobs/technology/shanghai/solution-architect-network-enablement-and-optimisation/",
       "roleSummary": "在全球 NEO 团队与亚太负责人、交易及工程团队协作，设计中国境内及跨境低延迟网络。评估自建和采购方案，权衡延迟、成本与交付周期，推动合作和落地。需普通话及工作英语，定期在国内外出差。",
-      "experience": "有经验社招",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "evidence",
-        "international": "evidence"
-      },
       "verifiedAt": "2026-12-11",
-      "reviewUntil": "2026-12-18T01:00:00Z"
+      "reviewUntil": "2026-12-18T01:00:00Z",
+      "employerId": "optiver",
+      "workMode": "未披露",
+      "seniority": "有经验",
+      "experience": "有经验社招",
+      "workplaceEvidence": {
+        "language": "要求普通话及工作英语。",
+        "travel": "需定期在境内外出差。",
+        "collaboration": "与亚太负责人及全球网络团队合作。"
+      }
     },
     {
       "id": "optiver-shanghai-technology-procurement",
-      "company": "Optiver",
       "title": "Technology Procurement Sourcing Specialist",
-      "family": "采购",
+      "family": "供应链采购",
       "cities": [
         "上海"
       ],
       "pool": "local",
-      "mode": "上海 · 办公方式待确认",
+      "mode": "办公方式未披露",
       "url": "https://www.optiver.com/join-us/jobs/technology/shanghai/technology-procurement-sourcing-specialist/",
       "source": "official",
       "applyUrl": "https://www.optiver.com/join-us/jobs/technology/shanghai/technology-procurement-sourcing-specialist/apply",
       "evidence": "https://www.optiver.com/join-us/jobs/technology/shanghai/technology-procurement-sourcing-specialist/",
       "roleSummary": "在采购团队独立推进技术硬件及服务采购，比较供应商、参与或主导商务和合同谈判，处理履约问题。分析支出并交付成本优化建议，用自动化改善采购流程。最终签约权限待授权说明确认。",
-      "experience": "4–8 年相关经验",
-      "signals": {
-        "hours": "unknown",
-        "flexibility": "unknown",
-        "autonomy": "evidence",
-        "international": "unknown"
-      },
       "verifiedAt": "2026-12-11",
-      "reviewUntil": "2026-12-18T01:00:00Z"
-    }
-  ],
-  "companies": [
-    {
-      "name": "PettiChat 萌小译",
-      "legalName": "杭州皮皮窝科技有限公司",
-      "product": "开发可夹在猫狗项圈上的 AI 设备。团队将叫声识别为情绪或意图，再用人能理解的语言呈现，也提供人声到宠物声音的互动功能。产品已完成 Kickstarter 众筹并开始商业化，实际识别效果和长期使用表现仍待验证。",
-      "audience": "面向想了解猫狗状态、尝试人宠互动的宠物主人，也面向分销及 OEM/ODM 合作方。Kickstarter 支持者证明有人愿意支持产品，长期付费使用情况尚不明确。",
-      "source": "https://pettichat.com/",
-      "extraSource": "https://www.kickstarter.com/projects/pettichat/pettichat-real-time-pet-translator",
-      "checkedOn": "2026-11-29"
-    },
-    {
-      "name": "remio",
-      "legalName": "杭州久痕科技有限公司",
-      "product": "开发本地优先的 AI 办公助手。它汇集文件、会议、邮件和网页，支持检索、研究和写作，并能生成可编辑的文档、表格与演示稿。产品已开放下载，处于早期增长阶段。",
-      "audience": "面向需要整理资料和产出工作成果的知识工作者，包括产品经理、工程师、销售、营销和人力资源人员，也提供学生场景。官网展示了个别用户评价，付费客户规模尚未确认。",
-      "source": "https://www.remio.ai/zh",
-      "extraSource": "https://www.everdent.cn/",
-      "checkedOn": "2026-11-29"
-    },
-    {
-      "name": "ALLTIME 万物时",
-      "product": "以球藻君 MOLI 等原创角色为核心，开发把 3D 角色和桌面装置结合起来的全息陪伴设备。团队正做交互原型和外观打样。",
-      "audience": "喜欢原创角色、潮玩和桌面陪伴设备的消费者。团队在准备面向海外消费者的众筹。",
-      "source": "https://bonjour.bio/jobs-mapping/team/AllTime"
-    },
-    {
-      "name": "Plantalk",
-      "product": "Plantalk AI 应用帮助用户判断什么时候浇水、怎么调整养护环境。配套的 Plantiemoji 传感器测量土壤湿度、光照和温度，并用屏幕显示植物状态。",
-      "audience": "希望减少养护试错的室内植物爱好者，从新手到家里有多盆植物的用户。",
-      "source": "https://plantalk.ai/"
-    },
-    {
-      "name": "HiddenPeak 泛灵人工智能",
-      "product": "开发可以在本地运行 AI 智能体的个人电脑，把推理、记忆和数据保存在用户自己的设备上。官网公布了首发众筹计划。",
-      "audience": "希望在自己掌控的硬件上运行 AI 助手的个人用户，尤其是看重数据隐私的用户。",
-      "source": "https://www.hiddenpeak.ai/"
-    },
-    {
-      "name": "Kiraify Tech",
-      "product": "绮迹是数字名片 App，可用模板或 AI 设计卡面，再把兴趣、作品、音乐和社交链接放到一张可分享的名片里。",
-      "audience": "希望展示兴趣和创作的个人用户，岗位特别面向二次元及同好社群的视觉需求。",
-      "source": "https://apps.apple.com/br/app/%E7%BB%AE%E8%BF%B9/id6823504887"
-    },
-    {
-      "name": "Exworld Technology",
-      "product": "以《山海经》为灵感开发《山海》，一款由玩家共同塑造秩序和历史的生存沙盒游戏。当前处于概念设计和原型验证阶段。",
-      "audience": "喜欢东方神话、开放世界和生存沙盒的玩家。",
-      "source": "https://exworld.net/"
-    },
-    {
-      "name": "Zeno AI",
-      "product": "开发能在家中感知环境、执行任务并相互协作的机器人，正在通过原型和试点验证使用场景。",
-      "audience": "目标是希望机器人协助处理日常家务的家庭用户。",
-      "source": "https://www.zenobot.ai/"
-    },
-    {
-      "name": "YouNavi",
-      "product": "桌面 AI 会议助手，支持会前梳理、实时转写与问答，以及会后整理分歧、承诺和后续行动。",
-      "audience": "需要频繁开会并跟进决策的销售团队、创业者、产品经理、投资和咨询从业者。",
-      "source": "https://younavi.me/"
-    },
-    {
-      "name": "Turing Market",
-      "product": "图灵集市用 AI 帮品牌筛选海外创作者、起草邀约并跟踪营销合作。网站提供邀请制内测和包含演示数据的产品页面。",
-      "audience": "需要在海外做达人营销的出海品牌和营销团队。",
-      "source": "https://www.turingmarket.ai/"
-    },
-    {
-      "name": "Emergi",
-      "product": "Akasi 阿卡西把个人笔记、知识整理、AI 对话和任务计划放进一个桌面应用。桌宠用团队研发的心智系统记住过去的交流。",
-      "audience": "希望整理知识和推进日常任务的个人用户。团队也为游戏、玩具和机器人开发人格与记忆能力。",
-      "source": "https://www.emergi.cn/products/akasi/"
-    },
-    {
-      "name": "Humanify",
-      "product": "开发 lucidOS，为个人 AI 应用提供长期记忆、持续的人格表现和语音交互能力。招聘资料主要介绍底层系统建设。",
-      "audience": "目标是需要长期互动和语音陪伴的个人用户，公开材料对具体消费产品披露较少。",
-      "source": "https://bonjour.bio/jobs-mapping/team/humanify"
-    },
-    {
-      "name": "SigmaZ",
-      "product": "Tap8 是可实时回应观众的交互视频系统。团队已公开演示，产品页仍标为演示阶段。",
-      "audience": "希望通过视频向 AI 提问和互动的用户，以及想把可交互视频接入产品的开发团队。",
-      "source": "https://tap8.ai/zh"
-    },
-    {
-      "name": "Efflora",
-      "product": "提供用于训练及测试 AI 智能体的数据、任务和强化学习环境，让模型在接近真实工作的场景中练习。",
-      "audience": "训练、评估和迭代模型能力的 AI 实验室及智能体开发团队。",
-      "source": "https://efflora.ai/"
-    },
-    {
-      "name": "Copula Lab",
-      "product": "把金融、法律和科研等领域的专家工作拆解成模型可练习和评估的真实任务，并提供数据生产与交付平台。",
-      "audience": "希望让模型真正完成专业工作的模型实验室及企业 AI 团队。平台同时服务参与任务设计的行业专家。",
-      "source": "https://www.copulalab.com/"
-    },
-    {
-      "name": "Scinetics",
-      "product": "开发面向科学研究的基础模型和 AI 助手，例如 STELLA。首批应用集中在生命科学。",
-      "audience": "希望借助 AI 分析科研问题、检索知识或组织研究流程的科学家及实验室。",
-      "source": "https://scinetics.ai/zh/blog/funding-announcement/"
-    },
-    {
-      "name": "GoWu.AI",
-      "product": "建设开放商务协议、商品知识图谱和商家连接器，帮助购物智能体查找商品并与商家系统交互。",
-      "audience": "希望被智能体发现和接入的商家，以及开发购物或电商智能体的团队。",
-      "source": "https://public.gowu.ai/jobs/"
-    },
-    {
-      "name": "Matcha",
-      "product": "公开产品为用户筛选远程创业公司岗位并通过邮件发送。创始人也提到正在开发新产品，这批岗位对应的具体产品尚未明确。",
-      "audience": "现有产品服务想找到合适远程岗位的求职者，新产品用户尚未披露。",
-      "source": "https://matcha.fm/",
-      "remoteEligibility": {
-        "text": "当前招聘页写明全球远程并列出亚太地区，较早的创始人招聘帖未列亚太。能否从中国大陆工作及如何签约，建议先向雇主确认。",
-        "source": "https://news.ycombinator.com/item?id=48757845"
+      "reviewUntil": "2026-12-18T01:00:00Z",
+      "employerId": "optiver",
+      "workMode": "未披露",
+      "seniority": "有经验",
+      "experience": "4–8 年相关经验",
+      "workplaceEvidence": {
+        "autonomy": "独立推进技术采购并参与或主导合同谈判。"
       }
-    },
-    {
-      "name": "Cheiron",
-      "product": "开发供药物研发团队使用的 AI 工具，整理散落在文档里的研发证据和决策记录，并帮助评估生产变更对各市场报批的影响。",
-      "audience": "负责药品研发、生产质量与监管提交的生物制药团队。",
-      "source": "https://jobs.ashbyhq.com/cheiron/658f2f86-cdf1-430a-8444-b45481132ffb"
-    },
-    {
-      "name": "KOncierge",
-      "product": "做多语言 AI 旅行助手，连接行程咨询、体验查找、预订与本地向导。",
-      "audience": "来韩国旅行的国际游客，以及处理咨询和预订的运营人员。",
-      "source": "https://koncierge.kr/en/careers"
-    },
-    {
-      "name": "MarinaChain",
-      "product": "开发把船舶报告等非结构化资料变成可用数据的工具，支持航运合规和运营决策。",
-      "audience": "航运公司、船厂及处理船舶文档和碳排合规的人员。",
-      "source": "https://www.marinachain.io/en/careers/ai-engineer"
-    },
-    {
-      "name": "Trillion Labs",
-      "product": "研究多语种基础模型以及训练和运行这些模型所需的工具。",
-      "audience": "使用或研究多语种模型的工程团队和研究人员。",
-      "source": "https://trillionlabs.co/careers/member-of-technical-staff"
-    },
-    {
-      "name": "RLWRLD",
-      "product": "开发机器人基础模型，让机器人学习精细手部操作。",
-      "audience": "正在试验机器人自动化的制造、物流和服务业合作伙伴。",
-      "source": "https://www.rlwrld.ai/en/news/63"
-    },
-    {
-      "name": "FateTell",
-      "legalName": "杭州御剑飞行科技有限公司",
-      "source": "https://official-test.fatetell.com/zh-CN",
-      "extraSource": "https://fatetell.com/zh-CN/terms",
-      "checkedOn": "2026-12-04",
-      "product": "已上线网站与 iOS 应用，用 AI 解读八字命盘，提供每日运势和个性化解读。",
-      "audience": "面向对东方命理和个人解读感兴趣的消费者。"
-    },
-    {
-      "name": "bibo / 镭萌科技",
-      "legalName": "杭州镭萌科技有限责任公司",
-      "product": "开发 AI 潮玩生命体 bibo，通过视觉、声音、动作和触觉等多模态感知用户及环境，用非语言动作和叫声回应，并通过长期记忆形成个性化互动。官网称产品已于 2026 年正式发布；公开销量和长期使用表现未披露。",
-      "audience": "面向希望获得低压力情感陪伴、喜爱潮玩和 AI 硬件的消费者。官方展示社媒反响和行业奖项，但尚无公开资料足以确认稳定客户规模。",
-      "source": "https://leimoe.com/",
-      "extraSource": "https://www.moe-lab.com/",
-      "checkedOn": "2026-12-10"
-    },
-    {
-      "name": "CURINY AI / 千悟智能",
-      "legalName": "杭州千悟智能科技有限公司",
-      "product": "开发儿童 AI 智能硬件。Qurik Qenie（千知精灵）是面向 3–12 岁儿童的可穿戴 AI 学习伙伴，提供拍照识物、百科问答、故事、英语对话、情绪陪伴、定位和通话。官网提供购买、售后及已验证用户评价，产品已量产销售；客户规模未披露。",
-      "audience": "面向 3–12 岁儿童及其家长：儿童用于探索、学习和陪伴，家长使用定位、通话及屏幕管理等功能。官网展示已验证购买者评价，可确认已有消费者，但无法据此判断规模。",
-      "source": "https://www.curiny.com/product.html",
-      "extraSource": "https://www.curiny.com/about.html",
-      "checkedOn": "2026-12-10"
-    },
-    {
-      "name": "MemTensor 记忆张量",
-      "legalName": "记忆张量（上海）科技有限公司",
-      "product": "开发记忆原生基础模型 MemT、记忆操作系统 MemOS、企业智能体平台 MemMate 和个人记忆中枢 Memmy，让模型及智能体保存历史信息、任务经验和反馈，并在后续推理与工作中持续复用。产品已发布或开源，公司已进入商业化扩张阶段，不属于仍在验证核心产品的团队。",
-      "audience": "MemT 与 MemOS 面向模型开发者、研究团队和 AI 应用团队；MemMate 面向需要把业务系统和专家经验接入智能体的企业；Memmy 面向希望不同 AI 共享个人偏好和项目上下文的个人用户。官网明确列出企业正在使用其服务，并披露已有商业订单，但各产品客户规模未分别公开。",
-      "source": "https://memtensor.com/",
-      "extraSource": "https://memtensor.com/about/",
-      "checkedOn": "2026-12-11"
-    },
-    {
-      "name": "峰瞰智能",
-      "product": "2024 年成立于杭州，开发本地算力设备、操作系统和企业 AI 平台，让企业在内网运行模型和智能体。公司披露已在多个行业交付。",
-      "audience": "面向需要在自有设备上处理业务数据、部署 AI 应用的企业和技术团队。",
-      "source": "https://www.fengkanai.com/about.html",
-      "extraSource": "https://www.fengkanai.com/careers.html",
-      "checkedOn": "2026-12-11"
-    },
-    {
-      "name": "授客AI",
-      "product": "将企业培训平台和 AI 教练结合，用于员工学习、模拟练习和反馈。官网已提供教练体验和平台演示。",
-      "audience": "面向企业培训负责人、业务主管和参加训练的员工。",
-      "source": "https://www.soke.cn/",
-      "extraSource": "https://www.soke.cn/careers",
-      "checkedOn": "2026-12-11",
-      "legalName": "钉学（杭州）科技有限公司"
-    },
-    {
-      "name": "中嘉数科",
-      "product": "提供智慧病房、护理一体化平台、AI 健康科普和区域慢病及肿瘤防治系统，总部及研发中心在杭州。",
-      "audience": "面向医院护理和运营团队、区域公共卫生管理机构。",
-      "source": "https://www.zhongjiadata.com/",
-      "extraSource": "https://www.zhongjiadata.com/careers/",
-      "checkedOn": "2026-12-11",
-      "legalName": "中嘉数字科技（浙江）有限公司"
-    },
-    {
-      "name": "云深处科技",
-      "product": "开发四足、轮足和人形机器人，已有面向电力巡检、工业运维等场景的系列机型与解决方案。",
-      "audience": "面向需要在复杂地形进行巡检的能源企业、工业运维和应急救援团队。",
-      "source": "https://www.deeprobotics.cn/",
-      "extraSource": "https://www.deeprobotics.cn/recruit/society.html",
-      "checkedOn": "2026-12-11",
-      "legalName": "云深处科技股份有限公司"
-    },
-    {
-      "name": "博世电动工具（中国）有限公司",
-      "product": "博世集团在杭州的电动工具企业。集团 2025 年报列示持股 100%。产品包括充电式工具、电钻和专业测量工具。",
-      "audience": "面向需要钻孔、紧固和现场测量的施工、安装及维修人员。",
-      "source": "https://www.bosch-pt.com.cn/cn/zh/",
-      "extraSource": "https://assets.bosch.com/media/global/bosch_group/our_figures/pdf/bosch-annual-report-2025.pdf",
-      "checkedOn": "2026-12-11"
-    },
-    {
-      "name": "State Street 道富",
-      "product": "集团提供资产托管、基金会计和投资管理服务。官网列有杭州的 State Street Technology (Zhejiang) Co., Ltd.，当地团队负责的具体产品待岗位说明确认。",
-      "audience": "面向资产管理机构及其他机构投资者，支持投资组合的日常运营和管理。",
-      "source": "https://www.statestreet.com/us/en",
-      "extraSource": "https://www.statestreet.com/us/en/about/our-story/office-locations",
-      "checkedOn": "2026-12-11"
-    },
-    {
-      "name": "Amazon 亚马逊",
-      "product": "经营线上零售平台，并通过 AWS 提供云计算服务。官方招聘网站设有杭州站点，当地具体业务归属待职位说明确认。",
-      "audience": "零售平台面向消费者，云服务面向需要计算、存储等基础设施的企业和开发团队。",
-      "source": "https://www.aboutamazon.com/what-we-do",
-      "extraSource": "https://amazon.jobs/content/en/locations/china/hangzhou",
-      "checkedOn": "2026-12-11"
-    },
-    {
-      "name": "Optiver",
-      "product": "在金融市场持续报出买卖价格，使用自有资金和交易系统提供流动性。上海技术岗位涉及连接中国和海外市场的低延迟网络。",
-      "audience": "面向需要买卖报价及交易流动性的市场参与者，具体交易对手未披露。",
-      "source": "https://www.optiver.com/join-us/jobs/",
-      "extraSource": "https://www.optiver.com/join-us/jobs/technology/shanghai/solution-architect-network-enablement-and-optimisation/",
-      "checkedOn": "2026-12-11"
-    }
-  ],
-  "watchlist": [
-    {
-      "employer": "Duolingo",
-      "careers": "https://careers.duolingo.com/",
-      "category": "语言学习",
-      "presenceUrl": "https://careers.duolingo.com/?location=Beijing%2C+China"
-    },
-    {
-      "employer": "Scopely",
-      "careers": "https://careers.scopely.com/us/en",
-      "category": "移动游戏",
-      "presenceUrl": "https://job-boards.greenhouse.io/scopely/jobs/5196206008"
-    },
-    {
-      "employer": "Agoda",
-      "careers": "https://www.agoda.com/careers/",
-      "category": "旅行预订",
-      "presenceUrl": "https://job-boards.greenhouse.io/agoda/jobs/8404854"
-    },
-    {
-      "employer": "Coupang",
-      "careers": "https://www.coupang.jobs/en/",
-      "category": "消费者电商",
-      "presenceUrl": "https://www.coupang.jobs/en/locations/shanghai/"
-    },
-    {
-      "employer": "Kickstarter",
-      "careers": "https://jobs.kickstarter.com/",
-      "category": "创作者众筹",
-      "presenceUrl": "https://job-boards.greenhouse.io/kickstarter/jobs/5279194007"
     }
   ]
 }
