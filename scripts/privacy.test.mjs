@@ -23,3 +23,35 @@ for (const mutate of cases) {
   assert.throws(()=>checkPublic(d),/Public data check failed/);
 }
 console.log('Blocked',cases.length,'synthetic unsafe records');
+const sr = 'https://jobs.smartrecruiters.com/';
+const probe = url => checkPublic({...base,watchlist:[{careers:url}]});
+for (const path of ['Example/744000161988939','Example/3743990016837426-role','BoschGroup/744000163958639--pt']) probe(sr+path);
+for (const url of [
+  sr+'Example/11010519491231002X',sr+'Example/744000161988939?token=example',
+  sr+'Example/744000161988939-13800000000',sr+'Example/744000161988939/extra',
+  sr+'Example/744000161988939%2Fextra',sr+'Example/744000161988939#more',
+  'https://jobs.smartrecruiters.com.invalid/Example/744000161988939',
+  'https://other.example/Example/3743990016837426-role'
+]) assert.throws(()=>probe(url));
+assert.throws(()=>checkPublic({...base,companies:[{product:'744000161988939'}]}));
+const v2={schemaVersion:2,checkedAt:base.checkedAt,jobs:[],employers:[]};
+for(const workplaceEvidence of [{language:'user@example.org'},{note:'private'},{travel:{secret:'secret'}}])
+  assert.throws(()=>checkPublic({...v2,jobs:[{workplaceEvidence}]}));
+console.log('Verified scoped requisition paths and nested evidence checks');
+
+import {checkModel} from './model.mjs';
+const profile={employerId:'sample',name:'Sample',product:'Tools',audience:'Teams',source:'https://example.org/',industry:'工业制造',ownership:'未确认'};
+const role={employerId:'sample',family:'工程',seniority:'未披露',workMode:'未披露',mode:'未披露',
+  source:'official',url:'https://example.org/posting',evidence:'https://example.org/posting',applyUrl:'https://example.org/apply',
+  cities:['杭州'],pool:'local',workplaceEvidence:{},roleSummary:'Test'};
+const validate=(jobs,employers=[profile])=>checkModel({jobs,employers});
+validate([role]);
+for(const change of [{employerId:'missing'},{family:'TBD'},{mode:'详见官网'},{pool:'remote',cities:['中国'],workMode:'远程'},
+  {applyUrl:'https://official-test.example.org/'},{roleSummary:'本次据原文更正'}]){
+  assert.throws(()=>validate([{...role,...change}]));
+}
+assert.throws(()=>validate([role,role]));
+assert.throws(()=>validate([role],[profile,profile]));
+assert.throws(()=>validate([role],[{...profile,industry:'官方招聘链接'}]));
+assert.throws(()=>validate([role],[{...profile,ownership:'合资'}]));
+console.log('Verified employer references, duplicate checks, restrictions and enums');

@@ -17,6 +17,7 @@ node --check docs/app.js
 node scripts/check.mjs
 node scripts/privacy.test.mjs
 node scripts/test.mjs
+python3 -B scripts/triage_test.py
 ```
 
 The checks cover the output file list, data shape, privacy regression cases, local HTTP paths and simulated DOM interactions. Verify mobile and desktop layouts, filters, saved jobs, external links and console errors in a browser. Check hiring status directly with employers' public sources.
@@ -25,16 +26,26 @@ The checks cover the output file list, data shape, privacy regression cases, loc
 
 Use docs/data/dashboard.json as the only published dataset. Use UTF-8, two-space JSON.stringify formatting and a trailing newline. Preserve stable identifiers, unrelated fields and the schema version. Use the existing records as templates for localized values.
 
-| Scope | Fields |
+Version 2 uses one employer registry. The reader and checks also accept the prior v1 snapshot during rollout. Merge the reader first. Roll back data before rolling back the reader.
+
+| Scope | Contract |
 | --- | --- |
-| Root | Numeric schemaVersion 1, actual batch verification time checkedAt in UTC, and arrays jobs, companies, watchlist. |
-| Job identity | Stable id, exact company name matching a profile when available, original title, and family. |
-| Location | Nonempty cities array, pool of local or remote, and mode documenting office or residence constraints. |
-| Evidence | HTTPS url and source of official or legacy Jobicy. Official jobs require HTTPS applyUrl and evidence. For email applications link to the public page with instructions. |
-| Description | Chinese roleSummary. Optional experience, salary, category and sector. Use evidence or unknown for hours, flexibility, autonomy and international within signals. |
-| Timing | verifiedAt uses YYYY-MM-DD. reviewUntil is the internal UTC review timestamp ending in Z. It is independent of the application deadline. Overdue records remain public and move into the review filter based on the device clock. |
-| Company | name, product, audience and HTTPS source. Include checkedOn as YYYY-MM-DD for new profiles. Preserve unknown legacy dates. Optional legalName, extraSource and remoteEligibility with text and source. |
-| Watchlist | employer, category, careers and optional presenceUrl. A hiring page alone does not establish an opening. |
+| Root | schemaVersion 2, checkedAt (actual batch time, UTC), employers and jobs arrays |
+| Employer | Immutable slug employerId, name, industry, ownership. Use ownershipSource for any documented background. A multinational group label describes affiliation only. Never infer local equity percentages. |
+| Profile | product, audience, source and checkedOn (YYYY-MM-DD) for new profiles. Optional legalName, extraSource, careers, presenceUrl and remoteEligibility. Keep unknown legacy dates absent. Directory-only entries require careers and cannot host jobs. |
+| Job | Preserve id for favorites. Link employerId to one full profile. Use employmentType full_time when explicit or regular for a confirmed regular position without stated hours. Include requisitionId when a public ID can be safely represented. For long numeric SmartRecruiters IDs use the canonical URL only. Preserve title. Choose family by the primary deliverable, independent of employer industry and seniority. A manager title alone does not establish direct reports. |
+| Location | cities, pool (local or remote), mode and workMode. Use local for commuting restrictions. Require explicit mainland permission in workplaceEvidence.location for remote. Check both header and body. |
+| Source | source is official. Use public HTTPS url, applyUrl and evidence. A posting with a working embedded application or an explicit route can be its own applyUrl. Review the employer, actual application path, employment type and location. Exclude internships. |
+| Details | roleSummary, optional salary and experience. Include only explicit job facts under workplaceEvidence. Each fact must be traceable to url or evidence. Omit unreported facts. Do not convert language requirements to office language or benefits to hours. |
+| Time | verifiedAt (YYYY-MM-DD), reviewUntil (UTC timestamp ending in Z). Due roles move out of the default feed. Internal review is independent of employer closing dates. |
+
+See scripts/model.mjs for enums and scripts/privacy.mjs for accepted keys. Run the validation commands above on each change. Review high concentration without suppressing valid openings. The default view interleaves employers and folds related roles. Search, filters and saved jobs show all matches.
+
+## Read-only triage and pilot
+
+The Posting triage workflow runs on main on Tuesdays and Fridays at 00:30 UTC. Read the job summary for IDs needing inspection. An empty queue is not verification. New hosts are flagged for review until separately allowlisted. Do not follow redirects in automation, store responses, retry blocked sites aggressively or update dates based on a status code. Recheck flagged pages and actual application paths with permitted employer sources. Keep failure reasons, rejected leads and dated retries outside this repository. If a summary is unavailable, check the live postings directly.
+
+For the first 30 days, compare weekly counts of unique new employers, new roles at known employers, active functions, engineering plus product share, employer concentration, one and two distinct workplace facts, missing profiles, link failures and review effort. Count new employers by identity across all historical tables. Measure the full dataset separately from the current feed. The check script reports snapshot metrics. Treat targets as diagnostics and never as admission rules. At day 90, revisit the first cohort without openings. Test mainland availability from real local networks before making availability claims. Evaluate a weekly digest before adding a subscription service. No tracking is required.
 
 ## Release and rollback
 

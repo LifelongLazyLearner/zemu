@@ -41,8 +41,17 @@ try {
     vm.runInContext('Date.now=()=>0',ctx);
     await vm.runInContext(js,ctx);
     const {list,search,detail,saved,reset,city,expired}=controls;
-    assert.equal(list.children.length,d.jobs.length || 1);
+    assert.equal(list.children.length,new Set(d.jobs.map(j=>(j.employerId||j.company)+'|'+j.family)).size || 1);
     if (d.jobs.length) {
+      if(d.schemaVersion===2){
+        for(const k of ['family','industry','ownership','workMode','seniority']){
+          const field = j => j[k] ?? d.employers.find(e=>e.employerId===j.employerId)[k];
+          controls[k].value=field(d.jobs[0]);
+          controls[k].oninput();
+          assert.equal(list.children.length,d.jobs.filter(j=>field(j)===controls[k].value).length);
+          reset.onclick();
+        }
+      }
       search.value=d.jobs[0].title; search.oninput();
       list.children[0].children[1].onclick(); assert.equal(detail.hidden,false);
       list.children[0].children[0].onclick(); saved.onclick(); assert.equal(list.children.length,1);
@@ -51,7 +60,7 @@ try {
       reset.onclick();vm.runInContext('Date.now=()=>Infinity; render()',ctx);expired.onclick();
       assert.equal(list.children.length,d.jobs.length || 1);
     }
-    tabs[1].onclick();assert.equal(list.children.length,d.companies.length+d.watchlist.length || 1);
+    tabs[1].onclick();assert.equal(list.children.length,(d.employers?.length ?? (d.companies.length+d.watchlist.length)) || 1);
     tabs[2].onclick();assert.equal(list.children.length,4);
     console.log('OK',mobile?'subpath/mobile':'root/desktop');
   }

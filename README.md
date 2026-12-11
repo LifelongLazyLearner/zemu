@@ -15,7 +15,7 @@
 
 ## 从哪里开始
 
-**已有目标岗位？** 在「岗位」里按城市和职能筛选，打开详情查看工作内容、申请入口和最近核查日期。择木目前重点关注杭州，也覆盖上海和明确支持中国大陆办公的远程机会，主要收录工程、数据、产品和设计岗位。
+**已有目标岗位？** 在「岗位」里按城市和职能筛选，打开详情查看工作内容、申请入口和最近核查日期。择木目前重点关注杭州，也覆盖上海和明确支持中国大陆办公的远程机会，覆盖供应链、财务、市场、人力、法务、咨询、工程和产品等职能。企业背景与岗位实际披露的工作方式分开展示。
 
 **还在找方向？** 从「公司观察」开始。比如你想回杭州做产品，可以先挑几家解决不同问题的公司，再看岗位是否允许你参与定义需求、决定优先级，或负责上线后的结果。
 
@@ -36,7 +36,7 @@ Zemu brings company profiles and job openings together. You can see what a team 
 
 ### Where to start
 
-**Have a role in mind?** Filter openings by location and function. Each listing includes a summary, a source link, and the date it was checked. Coverage focuses on Hangzhou, with additional roles in Shanghai and remote positions open to people working from mainland China. The main fields are engineering, data, product, and design.
+**Have a role in mind?** Filter openings by location and function. Each listing includes a summary, a source link, and the date it was checked. Coverage focuses on Hangzhou, with additional roles in Shanghai and remote positions open to people working from mainland China. Functions include supply chain, finance, marketing, HR, legal, consulting, engineering and product. Employer background is separate from working practices documented in each posting.
 
 **Still exploring?** Start with the company directory. For example, if you want to move back to Hangzhou and work in product, compare the problems different teams solve. Then look for evidence that you would help define requirements, set priorities, or own results after launch.
 

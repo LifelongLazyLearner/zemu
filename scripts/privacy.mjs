@@ -29,7 +29,11 @@ const params = new Map([
   ['job', /^[a-z0-9-]{1,90}$/], ['location', /^[A-Za-z ,.-]{1,60}$/]
 ]);
 function destination(value,path) {
-  const decoded = text(value,path);
+  // Mask only the public requisition segment of a canonical SmartRecruiters link.
+  // All other digits (including the slug) still undergo the full privacy scan.
+  requireSafe(typeof value === 'string',path);
+  const sr = /^(https:\/\/jobs\.smartrecruiters\.com\/[a-zA-Z0-9_-]{1,70}\/)(?:744\d{12}|374399\d{10})(-[a-zA-Z0-9-]{1,180})?$/;
+  const decoded = text(value.replace(sr, '$1REQ$2'),path);
   requireSafe(/^https:\/\//.test(value) && !/[\\\s]/.test(value) &&
     !/https?:\/\//i.test(decoded.slice(8)),path);
   let u;
@@ -37,6 +41,8 @@ function destination(value,path) {
   requireSafe(u && !u.username && !u.password && !u.port && !isIP(u.hostname) &&
     /^[a-z0-9.-]+\.[a-z]{2,}$/.test(u.hostname) &&
     !/\.(internal|local|localhost|lan|home|test|invalid|onion)$/.test(u.hostname),path);
+  requireSafe(!/(?:^|[.-])(?:staging|test)\./i.test(u.hostname) || (u.hostname==='official-test.fatetell.com' && value==='https://official-test.fatetell.com/zh-CN' && path.startsWith('companies[')),path);
+  requireSafe(!/(^|\.)(bit\.ly|t\.cn|tinyurl\.com|t\.co|goo\.gl|is\.gd|linkedin\.com|xiaohongshu\.com|zhipin\.com|liepin\.com)$/i.test(u.hostname),path);
   for (const [k,v] of u.searchParams) {
     requireSafe(params.get(k)?.test(v) && u.searchParams.getAll(k).length===1,path);
   }
@@ -57,14 +63,20 @@ function record(obj,keys,links,path) {
     } else if (k==='signals') {
       fields(v,'hours flexibility autonomy international',at);
       for (const signal of Object.values(v)) requireSafe(['evidence','unknown','confirm','history'].includes(signal),at);
+    } else if (k==='workplaceEvidence') {
+      record(v,'language collaboration reporting autonomy schedule travel benefits location','',at);
     } else if (k==='remoteEligibility') record(v,'text source','source',at);
     else requireSafe(!/(?:https?:\/\/|www\.)/i.test(text(v,at)),at);
   }
 }
 export function checkPublic(d) {
-  fields(d,'schemaVersion checkedAt jobs companies watchlist','root');
+  const v2 = d.schemaVersion===2;
+  fields(d,v2?'schemaVersion checkedAt jobs employers':'schemaVersion checkedAt jobs companies watchlist','root');
   text(d.checkedAt,'checkedAt');
-  for (const [group,keys,links] of [
+  for (const [group,keys,links] of v2 ? [
+    ['jobs','id employerId employmentType requisitionId title family cities pool mode url source roleSummary applyUrl evidence verifiedAt reviewUntil salary experience seniority workMode workplaceEvidence','url applyUrl evidence'],
+    ['employers','employerId name legalName product audience source extraSource checkedOn remoteEligibility industry ownership ownershipSource careers presenceUrl','source extraSource careers presenceUrl ownershipSource']
+  ] : [
     ['jobs','id company title family cities pool mode url source roleSummary applyUrl evidence signals verifiedAt reviewUntil salary category sector experience','url applyUrl evidence'],
     ['companies','name legalName product audience source extraSource checkedOn remoteEligibility','source extraSource'],
     ['watchlist','employer category careers presenceUrl','careers presenceUrl']
