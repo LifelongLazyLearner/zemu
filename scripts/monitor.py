@@ -23,8 +23,7 @@ PROVIDERS = {
     'jobs.smartrecruiters.com': 'smartrecruiters',
     'careers.smartrecruiters.com': 'smartrecruiters',
 }
-# Employer-owned career pages whose public posting IDs were checked against the board.
-ALIASES = {'www.whatnot.com': ('ashby', 'whatnot')}
+# Custom domains remain on posting triage until a complete public board is confirmed.
 API = {
     'greenhouse': 'https://boards-api.greenhouse.io/v1/boards/{}/jobs',
     'ashby': 'https://api.ashbyhq.com/posting-api/job-board/{}',
@@ -62,9 +61,7 @@ def channels(data):
             u = urlsplit(row.get(key, ''))
             if u.scheme != 'https':
                 continue
-            if u.netloc in ALIASES:
-                kind, token = ALIASES[u.netloc]
-            elif u.netloc in PROVIDERS:
+            if u.netloc in PROVIDERS:
                 kind, token = PROVIDERS[u.netloc], u.path.strip('/').split('/')[0]
             else:
                 continue
