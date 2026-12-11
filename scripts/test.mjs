@@ -1,0 +1,58 @@
+// Dependency-free smoke test. This simulates DOM state, not browser layout.
+import {readFileSync} from 'node:fs';
+import {createServer} from 'node:http';
+import {once} from 'node:events';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const server = createServer((req,res)=>{
+  const path = req.url.replace(/^\/zemu\//,'/').slice(1) || 'index.html';
+  if (!['index.html','app.js','style.css','data/dashboard.json'].includes(path)) {
+    res.writeHead(404).end(); return;
+  }
+  res.end(readFileSync(new URL('../docs/'+path, import.meta.url)));
+});
+class Element {
+  children=[]; attrs={}; value=''; classList={toggle(){}, add(){},remove(){}};
+  append(...nodes){ this.children.push(...nodes); }
+  replaceChildren(...nodes){ this.children=nodes; }
+  add(node){ this.append(node); }
+  setAttribute(k,v){ this.attrs[k]=v; }
+  getAttribute(k){ return this.attrs[k]; }
+  querySelector(){ return null; }
+  focus(){}
+}
+server.listen(0,'127.0.0.1');
+await once(server,'listening');
+try {
+  for (const mobile of [false,true]) {
+    const base='http://127.0.0.1:'+server.address().port+(mobile?'/zemu/':'/');
+    const get=async path=>{
+      const res=await fetch(new URL(path,base)); assert.equal(res.status,200);return res;
+    };
+    const html=await (await get('./')).text();
+    const controls=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()]));
+    const tabs=Array.from(html.matchAll(/data-page="([^"]+)"/g),m=>({dataset:{page:m[1]},classList:{toggle(){}}}));
+    await get('./style.css');
+    const js=await (await get('./app.js')).text();
+    const d=await (await get('./data/dashboard.json')).json();
+    const ctx=vm.createContext({document:{getElementById:k=>controls[k],createElement:()=>new Element(),
+      querySelectorAll:()=>tabs,addEventListener(){}},window:{scrollTo(){}},Option:Element,
+      matchMedia:()=>({matches:mobile,addEventListener(){}}),fetch:get,localStorage:{getItem(){},setItem(){}},console});
+    vm.runInContext('Date.now=()=>0',ctx);
+    await vm.runInContext(js,ctx);
+    const {list,search,detail,saved,reset,city,expired}=controls;
+    assert.equal(list.children.length,d.jobs.length || 1);
+    if (d.jobs.length) {
+      search.value=d.jobs[0].title; search.oninput();
+      list.children[0].children[1].onclick(); assert.equal(detail.hidden,false);
+      list.children[0].children[0].onclick(); saved.onclick(); assert.equal(list.children.length,1);
+      reset.onclick();city.value='remote';city.oninput();
+      assert.equal(list.children.length,d.jobs.filter(j=>j.pool==='remote').length || 1);
+      reset.onclick();vm.runInContext('Date.now=()=>Infinity; render()',ctx);expired.onclick();
+      assert.equal(list.children.length,d.jobs.length || 1);
+    }
+    tabs[1].onclick();assert.equal(list.children.length,d.companies.length+d.watchlist.length || 1);
+    tabs[2].onclick();assert.equal(list.children.length,4);
+    console.log('OK',mobile?'subpath/mobile':'root/desktop');
+  }
+} finally { server.close(); }

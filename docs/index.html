@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>择木 Zemu · 发现值得加入的公司</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <strong class="brand">择木</strong>
+    <nav aria-label="主导航">
+      <button data-page="jobs">岗位</button><button data-page="companies">公司观察</button><button data-page="rules">规则与来源</button>
+    </nav>
+    <span class="verified" id="date"></span>
+  </header>
+  <main>
+    <header class="heading"><h1 id="title">正在加载机会…</h1><p id="sub" role="status"></p></header>
+    <noscript>请启用 JavaScript 读取岗位。</noscript>
+    <div id="tools" hidden>
+      <input id="search" type="search" placeholder="搜索公司、岗位或关键词" aria-label="搜索">
+      <select id="city" aria-label="地区"></select>
+      <select id="family" aria-label="职能"></select>
+      <button id="saved" aria-pressed="false">☆ 已收藏</button>
+      <button id="expired" aria-pressed="false">待复核</button>
+      <button id="reset">重置</button>
+    </div>
+    <div id="layout"><div id="list"></div><aside class="drawer" id="detail" tabindex="-1" hidden></aside></div>
+  </main>
+</body>
+</html>
