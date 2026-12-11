@@ -35,7 +35,7 @@ try {
     await get('./style.css');
     const js=await (await get('./app.js')).text();
     const d=await (await get('./data/dashboard.json')).json();
-    const ctx=vm.createContext({document:{getElementById:k=>controls[k],createElement:()=>new Element(),
+    const ctx=vm.createContext({URL,document:{getElementById:k=>controls[k],createElement:()=>new Element(),
       querySelectorAll:()=>tabs,addEventListener(){}},window:{scrollTo(){}},Option:Element,
       matchMedia:()=>({matches:mobile,addEventListener(){}}),fetch:get,localStorage:{getItem(){},setItem(){}},console});
     vm.runInContext('Date.now=()=>0',ctx);

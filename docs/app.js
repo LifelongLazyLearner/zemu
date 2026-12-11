@@ -23,7 +23,10 @@ function button(text, action, cls) {
 function link(label, url, cls) {
   const a = el('a', label + ' ↗', cls);
   if (/^https:\/\//i.test(url)) {
-    a.href = url;
+    let target;
+    try { target = new URL(url); } catch { return a; }
+    if (target.username || target.password || target.port || target.protocol !== 'https:') return a;
+    a.href = target.href;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
   }
@@ -126,7 +129,7 @@ function render() {
       ['范围','优先杭州，兼顾上海和明确允许在中国大陆工作的远程岗位。跨行业观察，聚焦工程、数据、产品和设计。'],
       ['证据','雇主职位和 Jobicy 来源分别标注。工作方式四项独立展示，有依据不代表条件优越。公司入档不代表正在招聘。'],
       ['时效','页面读取已提交的数据快照。超过内部复核期限的岗位移入待复核，雇主未必已停止招聘。'],
-      ['收藏与隐私','收藏只保存在当前浏览器的当前站点。切换域名不会同步收藏。公开部署后任何人都能读取页面数据。']
+      ['收藏与隐私','搜索和筛选在浏览器内完成。收藏仅保存在本机浏览器，可取消收藏或清除本站数据。网站托管服务可能记录访问请求。点击外链后适用对方的隐私政策。']
     ]) list.append(section(title,body));
     return;
   }
@@ -158,7 +161,7 @@ function reset() {
   for (const id of ['saved','expired']) $(id).setAttribute('aria-pressed','false');
 }
 async function start() {
-  const res = await fetch('./data/dashboard.json', {cache:'no-store'});
+  const res = await fetch('./data/dashboard.json', {cache:'no-store', credentials:'omit', redirect:'error', mode:'same-origin'});
   if (!res.ok) throw Error('HTTP ' + res.status);
   data = await res.json();
   if (data.schemaVersion !== 1) throw Error('数据版本不兼容');

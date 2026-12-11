@@ -1,3 +1,4 @@
+import {checkPublic} from './privacy.mjs';
 import {readFileSync, readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const root = new URL('../docs/',import.meta.url);
@@ -8,7 +9,10 @@ assert.deepEqual(readdirSync(root).sort(),['app.js','data','index.html','style.c
 assert.deepEqual(readdirSync(new URL('data/',root)),['dashboard.json']);
 const raw = read('data/dashboard.json');
 assert(!/bearer\s+|private key|[\w.-]+@[\w.-]+\.[a-z]+|[?&](token|key|signature|auth)=|chatgpt\.site/i.test(raw),'请移除凭据或联系信息');
-const d = JSON.parse(raw);
+let d;
+try { d = JSON.parse(raw); } catch { throw new Error('Invalid dashboard JSON'); }
+checkPublic(d);
+assert(raw.trim()===JSON.stringify(d,null,2), "Use canonical JSON without duplicate keys");
 const date = s => typeof s==='string' && /^\d{4}-\d\d-\d\d$/.test(s) && new Date(s).toISOString().startsWith(s);
 const utc = s => typeof s==='string' && s.endsWith('Z') && Number.isFinite(Date.parse(s));
 const https = s => {
@@ -28,11 +32,11 @@ unique(d.companies.map(c=>c.name.toLowerCase().trim()));
 unique(d.watchlist.map(w=>w.employer));
 for (const j of d.jobs) {
   required(j,'id company title family pool mode url source roleSummary');
-  assert(!/实习|\bintern(ship)?\b/i.test(j.title),j.id);
+  assert(!/实习|\bintern(ship)?\b/i.test(j.title),'Invalid job record');
   assert(['local','remote'].includes(j.pool));
   assert(['official','Jobicy'].includes(j.source));
   assert(Array.isArray(j.cities) && j.cities.length && j.cities.every(s=>typeof s==='string' && s.trim()));
-  assert(date(j.verifiedAt) && utc(j.reviewUntil) && Date.parse(j.reviewUntil)>Date.parse(j.verifiedAt),j.id);
+  assert(date(j.verifiedAt) && utc(j.reviewUntil) && Date.parse(j.reviewUntil)>Date.parse(j.verifiedAt),'Invalid job record');
   https(j.url);
   if (j.source==='official') { https(j.evidence); https(j.applyUrl); }
 }
@@ -47,3 +51,8 @@ for (const w of d.watchlist) { required(w,'employer category careers'); https(w.
 for (const path of ['./style.css','./app.js']) assert(read('index.html').includes(path));
 assert(read('app.js').includes('./data/dashboard.json'));
 console.log('OK',d.jobs.length,'jobs,',d.companies.length,'profiles,',d.watchlist.length,'watchlist');
+// Also inspect assets that bypass the JSON schema.
+for (const name of ['index.html','style.css','app.js']) {
+  const source=read(name).normalize('NFKC');
+  assert(!/\b[\w.+-]+@[\w.-]+\.[a-z]{2,}|\b1[3-9]\d{9}\b|\b\d{17}[0-9X]|(?:github_pat_|ghp_|sk-proj-|AKIA|AIza)[\w-]{12,}|Bearer\s+|PRIVATE KEY|chatgpt\.site|appgprj_|https?:\/\//i.test(source), 'Review public asset '+name);
+}
