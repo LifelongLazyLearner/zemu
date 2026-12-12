@@ -20,7 +20,7 @@ function remember(k, value) {
   catch { $('storage').hidden = false; }
 }
 const activeFor = id => data.jobs.filter(j=>j.employerId===id && !due(j));
-const currentIds = id => activeFor(id).map(j=>j.id);
+const currentIds = id => data.jobs.filter(j=>j.employerId===id).map(j=>j.id);
 const isNew = j => follows.has(j.employerId) && !follows.get(j.employerId).includes(j.id) && !due(j);
 function followButton(e,compact=false) {
   const id = e.employerId, has = follows.has(id);
