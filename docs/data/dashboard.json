@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "checkedAt": "2026-12-11T13:07:48Z",
+  "checkedAt": "2026-12-12T01:20:00Z",
   "employers": [
     {
       "employerId": "pettichat",
@@ -181,7 +181,7 @@
       "audience": "面向需要钻孔、紧固和现场测量的施工、安装及维修人员。",
       "source": "https://www.bosch-pt.com.cn/cn/zh/",
       "extraSource": "https://assets.bosch.com/media/global/bosch_group/our_figures/pdf/bosch-annual-report-2025.pdf",
-      "checkedOn": "2026-12-11",
+      "checkedOn": "2026-12-12",
       "industry": "工业制造",
       "ownership": "跨国集团",
       "ownershipSource": "https://assets.bosch.com/media/global/bosch_group/our_figures/pdf/bosch-annual-report-2025.pdf"
@@ -508,7 +508,7 @@
       "audience": "工业设备制造商、系统集成商和经销商。",
       "source": "https://www.rexel.com.cn/contact-us/",
       "extraSource": "https://jobs.smartrecruiters.com/rexel1/744000152621910",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-12"
     },
     {
       "employerId": "sika",
@@ -532,7 +532,7 @@
       "audience": "需要管理跨境运输和项目货物交付的企业。",
       "source": "https://www.dsv.com/en-cn/",
       "extraSource": "https://jobs.dsv.com/job/Shanghai-Senior-Operations-%E9%AB%98%E7%BA%A7%E6%93%8D%E4%BD%9C-SH-200051/1464457933",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-12"
     },
     {
       "employerId": "wildbrain",
@@ -818,7 +818,7 @@
       "product": "提供检验、检测和认证服务。杭州业务涉及工业阀门和铸锻件厂商。",
       "audience": "需要验证产品质量及符合性、进入目标市场的制造企业。",
       "source": "https://jobs.tuv.com/en/job/%E5%B7%A5%E4%B8%9A%E9%98%80%E9%97%A8%E8%AE%A4%E8%AF%81%E9%94%80%E5%94%AEField-Sales-Executive-Hangzhou/c2324",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-12"
     },
     {
       "employerId": "webbing",
@@ -1016,6 +1016,141 @@
     }
   ],
   "jobs": [
+    {
+      "id": "bosch-pt-product-purchasing",
+      "employerId": "bosch-power-tools",
+      "title": "产品采购工程师_PT",
+      "employmentType": "full_time",
+      "family": "供应链采购",
+      "cities": [
+        "杭州"
+      ],
+      "pool": "local",
+      "mode": "办公方式未披露",
+      "workMode": "未披露",
+      "seniority": "有经验",
+      "experience": "未披露具体工作年限",
+      "url": "https://jobs.smartrecruiters.com/BoschGroup/744000131551139",
+      "source": "official",
+      "roleSummary": "负责电动工具产品全生命周期的采购策略、目标成本与质量管理，协调事业部和商务、质量、物流采购团队处理跨职能问题。",
+      "applyUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000131551139",
+      "evidence": "https://jobs.smartrecruiters.com/BoschGroup/744000131551139",
+      "workplaceEvidence": {
+        "location": "岗位地点为杭州，法律实体为博世电动工具（中国）有限公司。",
+        "language": "要求英语听说读写能力良好。",
+        "collaboration": "作为事业部与商务、质量和物流采购团队的接口，负责采购问题升级处理。"
+      },
+      "verifiedAt": "2026-12-12",
+      "reviewUntil": "2026-12-19T01:00:00Z"
+    },
+    {
+      "id": "bosch-pt-planning-manager",
+      "employerId": "bosch-power-tools",
+      "title": "供应链计划经理（生产/物料计划）/Production and Procurement Manager_PT",
+      "employmentType": "full_time",
+      "family": "供应链采购",
+      "cities": [
+        "杭州"
+      ],
+      "pool": "local",
+      "mode": "办公方式未披露",
+      "workMode": "未披露",
+      "seniority": "管理",
+      "experience": "至少 5 年相关经验，其中至少 2 年计划或物流经验，并有至少 2 年团队或项目管理经验",
+      "url": "https://jobs.smartrecruiters.com/BoschGroup/744000133749443",
+      "source": "official",
+      "roleSummary": "管理生产与物料计划、库存和供应链成本，协调供应商、采购及区域物流团队，并负责团队目标与人才梯队。",
+      "applyUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000133749443",
+      "evidence": "https://jobs.smartrecruiters.com/BoschGroup/744000133749443",
+      "workplaceEvidence": {
+        "location": "岗位地点为杭州，法律实体为博世电动工具（中国）有限公司。",
+        "language": "要求英语书面、阅读及口语流利。",
+        "collaboration": "与全球技术和物流团队、供应商、采购及区域物流团队协作。"
+      },
+      "verifiedAt": "2026-12-12",
+      "reviewUntil": "2026-12-19T01:00:00Z"
+    },
+    {
+      "id": "tuv-rheinland-c2324",
+      "employerId": "tuv-rheinland",
+      "requisitionId": "c2324",
+      "title": "工业阀门认证销售 Field Sales Executive",
+      "employmentType": "full_time",
+      "family": "销售合作",
+      "cities": [
+        "杭州"
+      ],
+      "pool": "local",
+      "mode": "杭州外勤",
+      "workMode": "现场",
+      "seniority": "有经验",
+      "experience": "检验、检测或认证行业经验优先，未披露硬性年限",
+      "url": "https://jobs.tuv.com/en/job/%E5%B7%A5%E4%B8%9A%E9%98%80%E9%97%A8%E8%AE%A4%E8%AF%81%E9%94%80%E5%94%AEField-Sales-Executive-Hangzhou/c2324",
+      "source": "official",
+      "roleSummary": "面向工业阀门及铸锻件企业开发和维护认证客户，跟进销售线索、客户拜访及行业活动，对订单收入和销售目标负责。",
+      "applyUrl": "https://jobs.tuv.com/en/job/%E5%B7%A5%E4%B8%9A%E9%98%80%E9%97%A8%E8%AE%A4%E8%AF%81%E9%94%80%E5%94%AEField-Sales-Executive-Hangzhou/c2324",
+      "evidence": "https://jobs.tuv.com/en/job/%E5%B7%A5%E4%B8%9A%E9%98%80%E9%97%A8%E8%AE%A4%E8%AF%81%E9%94%80%E5%94%AEField-Sales-Executive-Hangzhou/c2324",
+      "workplaceEvidence": {
+        "location": "岗位地点为杭州，包含客户现场拜访及行业活动。雇主标明为永久、全职岗位；办公模式未说明。",
+        "language": "要求基础英语口语、阅读和写作能力。"
+      },
+      "verifiedAt": "2026-12-12",
+      "reviewUntil": "2026-12-19T01:00:00Z"
+    },
+    {
+      "id": "dsv-132968",
+      "employerId": "dsv",
+      "requisitionId": "132968",
+      "title": "Senior Operations 高级操作",
+      "employmentType": "full_time",
+      "family": "运营项目",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "办公方式未披露",
+      "workMode": "未披露",
+      "seniority": "有经验",
+      "experience": "原文未披露具体年限",
+      "url": "https://jobs.dsv.com/job/Shanghai-Senior-Operations-%E9%AB%98%E7%BA%A7%E6%93%8D%E4%BD%9C-SH-200051/1464457933/",
+      "source": "official",
+      "roleSummary": "协调项目物流操作团队，跟踪运输项目进度，处理客户和分包商沟通、费用审核、报价及异常解决。",
+      "applyUrl": "https://jobs.dsv.com/job/Shanghai-Senior-Operations-%E9%AB%98%E7%BA%A7%E6%93%8D%E4%BD%9C-SH-200051/1464457933/",
+      "evidence": "https://jobs.dsv.com/job/Shanghai-Senior-Operations-%E9%AB%98%E7%BA%A7%E6%93%8D%E4%BD%9C-SH-200051/1464457933/",
+      "workplaceEvidence": {
+        "location": "岗位地点为上海，雇主标明全职；办公方式未披露。",
+        "collaboration": "需与客户、分包商、内部部门及海外办公室协作推进运输项目。"
+      },
+      "verifiedAt": "2026-12-12",
+      "reviewUntil": "2026-12-19T01:00:00Z"
+    },
+    {
+      "id": "rexel-finance-manager",
+      "employerId": "rexel",
+      "title": "Finance Manager",
+      "employmentType": "full_time",
+      "family": "财务投资",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "办公室办公",
+      "workMode": "现场",
+      "seniority": "管理",
+      "experience": "10 年以上财务经验，并有大型跨国公司财务负责人或团队管理经历",
+      "url": "https://jobs.smartrecruiters.com/REXEL1/744000152621910",
+      "source": "official",
+      "roleSummary": "负责公司预算、预测、损益、现金流、内控与审计，支持总经理制定业务策略，并带领跨部门财务协作。",
+      "applyUrl": "https://jobs.smartrecruiters.com/REXEL1/744000152621910",
+      "evidence": "https://jobs.smartrecruiters.com/REXEL1/744000152621910",
+      "workplaceEvidence": {
+        "location": "岗位地点为上海杨浦，职位标明全职、永久合同。",
+        "reporting": "直接向总经理汇报，并在职能上向 Rexel 中国 CFO 汇报。"
+      },
+      "verifiedAt": "2026-12-12",
+      "reviewUntil": "2026-12-19T01:00:00Z",
+      "salary": "人民币 20,000–30,000 元/月"
+    },
     {
       "id": "webbing-5033114101",
       "employerId": "webbing",
@@ -1575,11 +1710,11 @@
       "employmentType": "regular",
       "family": "销售合作",
       "cities": [
-        "上海"
+        "中国"
       ],
-      "pool": "local",
-      "mode": "办公方式未披露",
-      "workMode": "未披露",
+      "pool": "remote",
+      "mode": "中国远程",
+      "workMode": "远程",
       "seniority": "有经验",
       "experience": "要求有量化交易和市场微观结构经验",
       "url": "https://job-boards.greenhouse.io/databento/jobs/7507651-11",
@@ -1588,11 +1723,12 @@
       "applyUrl": "https://job-boards.greenhouse.io/databento/jobs/7507651-11",
       "evidence": "https://job-boards.greenhouse.io/databento/jobs/7507651-11",
       "workplaceEvidence": {
-        "location": "上海是原文列出的可选工作地之一。",
-        "autonomy": "负责技术销售全流程和客户使用案例。"
+        "location": "招聘页明确列出 Remote 及中国大陆的上海和北京，并说明支持 100% 远程工作；申请表要求说明是否需要签证支持。",
+        "autonomy": "负责技术销售全流程和客户使用案例。",
+        "collaboration": "负责亚太区销售，与产品及客户团队协作服务开发者和量化客户。"
       },
-      "verifiedAt": "2026-12-11",
-      "reviewUntil": "2026-12-18T01:00:00Z"
+      "verifiedAt": "2026-12-12",
+      "reviewUntil": "2026-12-19T01:00:00Z"
     },
     {
       "id": "tal-think-8041186003",
