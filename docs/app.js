@@ -107,7 +107,13 @@ function details(item) {
     el('div', [places(j), j.family,j.employmentType==='full_time'?'全职':null,j.mode==='办公方式未披露'?null:j.mode,j.experience,j.salary].filter(v=>v && v!=='详见官网' && !v.includes('待确认')).join(' · '), 'drawer-meta'));
   const links = el('div', '', 'actions');
   if (due(j)) d.append(el('p', '复核期限已过，在招状态待确认。', 'notice'));
-  else links.append(link(j.source === 'Jobicy' ? '查看来源' : '前往申请', j.applyUrl || j.url, 'primary-link'));
+  else {
+    const apply=link(j.source === 'Jobicy' ? '查看来源' : '前往申请', j.applyUrl || j.url, 'primary-link');
+    apply.onclick = event => {
+      if (due(j)) { event.preventDefault(); refreshExpiry(); }
+    };
+    links.append(apply);
+  }
   if (due(j) || (j.applyUrl && j.applyUrl !== j.url)) links.append(link('职位原文', j.url));
   if (j.evidence && j.evidence !== j.url) links.append(link('核验依据', j.evidence));
   d.append(links, section('这个岗位会做什么', j.roleSummary));
@@ -321,10 +327,79 @@ function openTopic() {
   reset(true);
   $('city').value = hash === '#hangzhou' ? '杭州' : 'remote';
 }
+const snapshotKey = 'zemu.public.v2';
+function validSnapshot(d) {
+  if (d?.schemaVersion !== 2 || !Array.isArray(d.employers) || !Array.isArray(d.jobs) ||
+      !Number.isFinite(Date.parse(d.checkedAt)) || typeof d.checkedAt !== 'string') return false;
+  const filled = s => typeof s==='string' && !!s.trim();
+  const names = new Set(d.employers.map(e=>e.employerId));
+  return names.size===d.employers.length && d.employers.every(e=>filled(e.employerId) && filled(e.name)) &&
+    d.jobs.every(j=>names.has(j.employerId) && filled(j.id) && filled(j.title) && filled(j.roleSummary) &&
+      filled(j.verifiedAt) && filled(j.reviewUntil) && Number.isFinite(Date.parse(j.reviewUntil)) &&
+      Array.isArray(j.cities) && j.cities.length && j.cities.every(filled) && j.workplaceEvidence);
+}
+function unavailable() {
+  $('title').textContent = '暂时无法加载最新数据';
+  $('intro').textContent = '请检查网络连接，稍后重试。';
+  $('sub').textContent = '';
+  $('tools').hidden = $('detail').hidden = true;
+  document.querySelectorAll('[data-page]').forEach(b=>b.disabled=true);
+  const list = $('list');
+  list.className = 'wide';
+  const retry = button('重新加载', () => {
+    retry.disabled = true;
+    $('sub').textContent = '正在重新加载…';
+    return start().catch(unavailable);
+  },'pill');
+  list.replaceChildren(retry);
+  try {
+    const d = JSON.parse(localStorage.getItem(snapshotKey));
+    if (!validSnapshot(d)) return;
+    const names = new Map(d.employers.map(e=>[e.employerId,e.name]));
+    const day = d.checkedAt.slice(0,10);
+    // Cached records are untrusted. Render text only, never links or actions.
+    list.append(button('查看上次保存的只读快照（'+day+'）', () => {
+      $('title').textContent = '历史快照 · '+day;
+      $('intro').textContent = '仅供回顾。在招状态未经核实，请重新加载后再投递。';
+      list.replaceChildren(retry);
+      if (!d.jobs.length) list.append(el('p','这份快照没有职位记录。'));
+      for (const j of d.jobs) {
+        const item = section(names.get(j.employerId)+' · '+j.title, j.roleSummary);
+        item.append(el('p',places(j)+' · 核查于 '+j.verifiedAt+(due(j)?' · 已过复核期':'')));
+        list.append(item);
+      }
+    },'pill'));
+  } catch { /* Retry remains available without storage. */ }
+}
+
+function refreshExpiry() {
+  if (data.jobs.some(j=>j.pastDue!==due(j))) {
+    for(const j of data.jobs) j.pastDue=due(j);
+    $('detail').replaceChildren();
+    render();
+  }
+}
+function syncLists({key:changed}) {
+  if (changed!==null && changed!==key && changed!==memoryKey) return;
+  try {
+    const ids=JSON.parse(localStorage.getItem(key) || '[]');
+    const entries=JSON.parse(localStorage.getItem(memoryKey) || '[]');
+    if (!Array.isArray(ids) || !ids.every(x=>typeof x==='string') || !Array.isArray(entries) ||
+        !entries.every(x=>Array.isArray(x) && typeof x[0]==='string' && Array.isArray(x[1]))) return;
+    saved=new Set(ids);
+    follows.clear();
+    for(const [id,items] of entries) follows.set(id,items);
+  } catch { return; }
+  render();
+}
+
 async function start() {
-  const res = await fetch('./data/dashboard.json', {cache:'no-store', credentials:'omit', redirect:'error', mode:'same-origin'});
-  if (!res.ok) throw Error('HTTP ' + res.status);
+  const res = await fetch('./data/dashboard.json', {cache:'no-cache', credentials:'omit', redirect:'error',
+    mode:'same-origin', signal:globalThis.AbortSignal?.timeout?.(15000)});
+  if (!res.ok) throw Error();
   data = await res.json();
+  const snapshot = validSnapshot(data) ? JSON.stringify(data) : null;
+  if (!snapshot && data?.schemaVersion!==1) throw Error();
   if(data.schemaVersion===1){
     data.employers=[...data.companies,...data.watchlist.map(w=>({...w,name:w.employer}))];
     for(const e of data.employers) e.employerId=e.name;
@@ -344,6 +419,7 @@ async function start() {
     }
     remember(memoryKey,JSON.stringify([...follows]));
   }
+  document.querySelectorAll('[data-page]').forEach(b=>b.disabled=false);
   $('date').textContent = '数据快照 ' + data.checkedAt.slice(0,10);
   $('city').add(new Option('全部地区',''));
   for(const [val,name] of [['杭州','杭州'],['remote','中国大陆远程'],['上海','上海']]) $('city').add(new Option(name,val));
@@ -369,19 +445,18 @@ async function start() {
     render();
   };
   $('reset').onclick = () => { reset(); render(); };
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && data.jobs.some(j=>due(j) && !j.pastDue)) {
-      for (const j of data.jobs) j.pastDue=due(j);
-      render();
-    }
-  });
+  for (const j of data.jobs) j.pastDue=due(j);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshExpiry(); });
+  window.addEventListener('pageshow', refreshExpiry);
+  window.addEventListener('storage', syncLists);
+  setInterval(refreshExpiry, 300000);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobile.matches) closeDetail(); });
   mobile.addEventListener('change', render);
   openTopic();
   window.addEventListener('hashchange', () => { openTopic(); render(); });
   render();
+  if (snapshot) {
+    try { localStorage.setItem(snapshotKey,snapshot); } catch { /* Optional cache only. */ }
+  }
 }
-start().catch(err => {
-  $('title').textContent = '暂时无法读取数据';
-  $('sub').textContent = '请用本地 HTTP 服务预览，并检查 data/dashboard.json。' + err.message;
-});
+start().catch(unavailable);
