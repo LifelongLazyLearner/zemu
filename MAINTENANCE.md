@@ -22,9 +22,10 @@ python3 -B scripts/monitor_test.py
 python3 -B scripts/freshness_test.py
 python3 -B scripts/pilot_test.py
 python3 -B scripts/verify_release_test.py
+python3 -B scripts/browser_smoke.py
 ```
 
-The checks cover the output file list, data shape, privacy regression cases, local HTTP paths and simulated DOM interactions. Verify mobile and desktop layouts, filters, saved jobs, external links and console errors in a browser. Check hiring status directly with employers' public sources.
+The browser smoke check uses Chrome or Chromium with a temporary profile, a loopback server and simulated review dates. It runs on the hosted runner even when a local browser is unavailable. The checks cover the output file list, data shape, privacy regression cases, local HTTP paths and simulated DOM interactions. Verify mobile and desktop layouts, filters, saved jobs, external links and console errors in a browser. Check hiring status directly with employers' public sources.
 
 ## Public data contract
 
