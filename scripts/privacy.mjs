@@ -65,6 +65,9 @@ function record(obj,keys,links,path) {
     else if (k==='cities') {
       requireSafe(Array.isArray(v),at);
       for (const city of v) requireSafe(['中国','上海','杭州'].includes(city),at);
+    } else if (k==='channels') {
+      requireSafe(Array.isArray(v),at);
+      v.forEach((entry,i)=>record(entry,'channelId provider boardToken scope status verifiedOn','',at+'['+i+']'));
     } else if (k==='signals') {
       fields(v,'hours flexibility autonomy international',at);
       for (const signal of Object.values(v)) requireSafe(['evidence','unknown','confirm','history'].includes(signal),at);
@@ -80,7 +83,7 @@ export function checkPublic(d) {
   text(d.checkedAt,'checkedAt');
   for (const [group,keys,links] of v2 ? [
     ['jobs','id employerId employmentType requisitionId title family cities pool mode url source roleSummary applyUrl evidence verifiedAt reviewUntil salary experience seniority workMode workplaceEvidence','url applyUrl evidence'],
-    ['employers','employerId name legalName product audience source extraSource checkedOn remoteEligibility industry ownership ownershipSource careers presenceUrl','source extraSource careers presenceUrl ownershipSource']
+    ['employers','employerId name legalName product audience source extraSource checkedOn remoteEligibility channels industry ownership ownershipSource careers presenceUrl','source extraSource careers presenceUrl ownershipSource']
   ] : [
     ['jobs','id company title family cities pool mode url source roleSummary applyUrl evidence signals verifiedAt reviewUntil salary category sector experience','url applyUrl evidence'],
     ['companies','name legalName product audience source extraSource checkedOn remoteEligibility','source extraSource'],

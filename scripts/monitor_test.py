@@ -12,6 +12,24 @@ NOW = 1900000000
 
 
 class Monitor(unittest.TestCase):
+    def test_durable_boards(self):
+        channel = dict(provider='smartrecruiters', boardToken='BoschGroup',
+                       scope='group', status='verified')
+        employers = [dict(employerId=name, channels=[dict(channel)]) for name in ('one', 'two')]
+        data = dict(employers=employers, jobs=[dict(employerId='one',
+                    url='https://jobs.smartrecruiters.com/boschgroup/123')])
+        expected = {('smartrecruiters', 'BoschGroup'): {'one', 'two'}}
+        self.assertEqual(m.channels(data), expected)
+        data['jobs'].clear()
+        self.assertEqual(m.channels(data), expected)
+        for token in ('REXEL1', 'rexel1'):
+            employers[0]['channels'].append(dict(channel, boardToken=token))
+            expected['smartrecruiters', token] = {'one'}
+        self.assertEqual(m.channels(data), expected)
+        for bad in [dict(boardToken='../invalid'), dict(provider='unknown'), dict(status='pending')]:
+            with self.assertRaises(ValueError):
+                m.channels(dict(employers=[dict(employerId='a', channels=[dict(channel, **bad)])], jobs=[]))
+
     def run_scan(self, root, result):
         output = root/'output'
         output.write_text('')

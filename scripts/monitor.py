@@ -53,6 +53,19 @@ def digest(value):
 
 def channels(data):
     found = {}
+    # Keep the provider/token identity used by historical snapshots. A group
+    # board is polled once and does not imply a vacancy at every affiliate.
+    for employer in data.get('employers', []):
+        for channel in employer.get('channels', []):
+            kind, token = channel['provider'], channel['boardToken']
+            if (channel['status'] != 'verified' or kind not in API or not SLUG.fullmatch(token)
+                    or '..' in token or token.lower() in ('jobs', 'apply')
+                    or channel['scope'] not in ('group', 'employer')):
+                raise ValueError('Invalid board registration')
+            if kind == 'smartrecruiters' and token.lower() == 'boschgroup':
+                token = 'BoschGroup'
+            found.setdefault((kind, token), set()).add(employer['employerId'])
+    # Additive migration keeps other approved URL-derived feeds visible.
     for row in data.get('employers', []) + data['jobs']:
         owner = row.get('employerId')
         if not owner:
