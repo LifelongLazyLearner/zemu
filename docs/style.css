@@ -159,6 +159,7 @@ button:focus-visible,a:focus-visible,article:focus-visible {
   color:#344b77;
 }
 [hidden] { display:none !important }
+html:has(#detail[aria-modal="true"]) { overflow:hidden }
 body { overflow-wrap:anywhere }
 main { max-width:1440px; margin:auto; padding:34px 4vw 60px }
 .brand::before { content:"◈"; color:var(--teal); margin-right:9px }

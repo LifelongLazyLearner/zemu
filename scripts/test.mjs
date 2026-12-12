@@ -18,6 +18,7 @@ class Element {
   add(node){ this.append(node); }
   setAttribute(k,v){ this.attrs[k]=v; }
   getAttribute(k){ return this.attrs[k]; }
+  removeAttribute(k){ delete this.attrs[k]; }
   querySelector(){ return null; }
   focus(){}
 }
@@ -37,7 +38,7 @@ try {
     const d=await (await get('./data/dashboard.json')).json();
     const memory=new Map(), events={};
     const ctx=vm.createContext({URL,URLSearchParams,setInterval(fn,ms){assert.equal(ms,300000);events.tick=fn;},document:{getElementById:k=>controls[k],createElement:()=>new Element(),
-      querySelectorAll:()=>tabs,addEventListener(){}},Option:class extends Element {constructor(label,value){super();this.value=value;}},
+      querySelectorAll:q=>q==='[data-page]'?tabs:[controls.tools,controls.list],addEventListener(){}},Option:class extends Element {constructor(label,value){super();this.value=value;}},
       window:{scrollTo(){},location:{href:base+'?private=1',hash:'',pathname:'/',search:''},
         history:{replaceState(){ctx.window.location.hash='';}},addEventListener(k,f){events[k]=f;}},
       matchMedia:()=>({matches:mobile,addEventListener(){}}),fetch:get,localStorage:{getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)},console});
@@ -64,6 +65,11 @@ try {
       }
       search.value=d.jobs[0].title; search.oninput();
       list.children[0].children[1].onclick(); assert.equal(detail.hidden,false);
+      assert.equal(Boolean(controls.tools.inert),mobile);
+      assert.equal(Boolean(list.inert),mobile);
+      assert.equal(detail.getAttribute('aria-modal')==='true',mobile);
+      if (mobile) detail.children[0].onclick();
+      assert(!list.inert && !controls.tools.inert);
       list.children[0].children[0].onclick(); saved.onclick(); assert.equal(list.children.length,1);
       reset.onclick();city.value='remote';city.oninput();
       assert.equal(list.children.length,d.jobs.filter(j=>j.pool==='remote').length || 1);
@@ -245,6 +251,7 @@ try {
       assert.match(info.children[0].textContent,/本期未收录 2/);
       const remove=detail.children.find(e=>e.textContent==='★ 取消收藏');
       remove.onclick();
+      assert(!list.inert && !controls.tools.inert);
       assert.deepEqual(JSON.parse(memory.get('zemu.saved.v1')),['missing-private-id','second-tab']);
       assert(detail.hidden);
       reset.onclick();

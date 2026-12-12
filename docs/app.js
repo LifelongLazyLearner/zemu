@@ -90,10 +90,25 @@ function profile(node, c) {
   if (c.extraSource && c.extraSource !== c.source) links.append(link('补充来源', c.extraSource));
   node.append(links, el('small', [c.legalName, c.checkedOn ? '核查于 ' + c.checkedOn : ''].filter(Boolean).join(' · ')));
 }
+// On phones the drawer covers the page. Keep the desktop split view interactive.
+function showDetail(visible, label='') {
+  const drawer=$('detail');
+  drawer.hidden=!visible;
+  const modal=visible && mobile.matches;
+  if (!modal && !drawer.getAttribute('aria-modal')) return;
+  for (const node of document.querySelectorAll('.topbar, main > :not(#layout), #list')) node.inert=modal;
+  if (modal) {
+    drawer.setAttribute('role','dialog');
+    drawer.setAttribute('aria-modal','true');
+    drawer.setAttribute('aria-label',label);
+  } else {
+    for (const attr of ['role','aria-modal','aria-label']) drawer.removeAttribute(attr);
+  }
+}
 function details(item) {
   const d = $('detail');
   d.replaceChildren(button('关闭 ×', closeDetail, 'close'));
-  d.hidden = false;
+  showDetail(true, page==='jobs'?item.title:item.name);
   d.scrollTop = 0;
   if (page === 'companies') {
     d.append(el('h2', item.name));
@@ -177,7 +192,8 @@ function details(item) {
   }
 }
 function closeDetail() {
-  $('detail').hidden = true;
+  if ($('detail').hidden) return;
+  showDetail(false);
   $('list').querySelector('.selected .job-main')?.focus({preventScroll:true});
 }
 // Keep an open detail only if the same record still passes all filters.
@@ -187,7 +203,10 @@ function refreshReading(focusSelector=null) {
   const top=drawer.scrollTop;
   render();
   if (!reading || selected!==reading) return;
-  if (mobile.matches) details(reading);
+  if (mobile.matches) {
+    details(reading);
+    drawer.focus({preventScroll:true});
+  }
   drawer.scrollTop=top;
   if (focusSelector) drawer.querySelector(focusSelector)?.focus({preventScroll:true});
 }
@@ -318,7 +337,7 @@ function render() {
     }
     select.hidden=rules || (!jobs && !['industry','ownership'].includes(k)) || select.children.length<2;
   }
-  $('detail').hidden = true;
+  showDetail(false);
   const list = $('list');
   const expanded=new Map();
   for (const [id,{panel,first}] of groupPanels) {
@@ -495,7 +514,8 @@ function unavailable() {
   $('title').textContent = '暂时无法加载最新数据';
   $('intro').textContent = '请检查网络连接，稍后重试。';
   $('sub').textContent = '';
-  $('tools').hidden = $('detail').hidden = true;
+  $('tools').hidden = true;
+  showDetail(false);
   document.querySelectorAll('[data-page]').forEach(b=>b.disabled=true);
   const list = $('list');
   list.className = 'wide';

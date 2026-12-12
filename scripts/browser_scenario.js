@@ -19,6 +19,19 @@
       click('.job-main');
       check(find('#detail .actions a')?.protocol==='https:');
       widthOK();
+      stage('focus');
+      const field=find('#search');
+      field.focus({preventScroll:true});
+      if (view==='phone') {
+        check(document.activeElement===find('#detail'));
+        check(find('#detail').getAttribute('aria-label')===find('#detail h2').textContent);
+        check(find('#list').inert && find('.topbar').inert);
+        document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));
+        check(find('#detail').hidden && document.activeElement===find('.selected .job-main'));
+        field.focus({preventScroll:true});
+        check(document.activeElement===field);
+        click('.job-main');
+      } else check(document.activeElement===field);
       stage('save');
       click('#detail .save-detail');
       check(find('#detail .save-detail').getAttribute('aria-pressed')==='true');
@@ -28,10 +41,12 @@
       const top=drawer.scrollTop;
       window.dispatchEvent(new StorageEvent('storage',{key:'zemu.saved.v1'}));
       check(!drawer.hidden && drawer.scrollTop===top);
+      if (view==='phone') check(document.activeElement===drawer);
       click('#detail .follow');
       check(!drawer.hidden && drawer.scrollTop===top);
       check(find('#detail .follow').getAttribute('aria-pressed')==='true');
       if(view==='phone') click('#detail .close');
+      check(!find('#list').inert && !find('#tools').inert);
       click('#saved');
       check(find('#savedInfo').innerText.includes('复核期内 1'));
       check(document.querySelectorAll('.job-main').length===1);
@@ -45,6 +60,7 @@
       stage('remove');
       click('#detail .save-detail');
       check(find('#detail').hidden && !find('.job-main'));
+      check(!find('#list').inert && !find('.topbar').inert);
       Date.now=()=>0;
       window.dispatchEvent(new Event('pageshow'));
     }
