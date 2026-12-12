@@ -1,3 +1,4 @@
+import {feeds, feedPaths} from './feeds.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
@@ -104,13 +105,17 @@ function home(template) {
     {'@type':'WebSite',name:'择木 Zemu',url:origin+'/'},
     {'@type':'Organization',name:'择木 Zemu',url:origin+'/'}
   ]);
+  const labels=['全部岗位','杭州','大陆远程'];
+  const discovery=feedPaths.map((file,i)=>`<link rel="alternate" type="application/rss+xml" title="择木 · ${labels[i]}" href="/${file}">`).join('\n  ');
   const intro = `<section id="seo-snapshot" aria-label="求职专题">
       <p>从雇主原文了解团队与工作地点。办公安排以具体岗位为准，申请前请核对官网。</p>
       <a href="/hangzhou/">杭州雇主与招聘渠道 →</a>
       <a href="/remote-china/">大陆远程与签约核验 →</a>
+      <p>复制链接到 RSS 阅读器订阅岗位快照 · ${feedPaths.map((file,i)=>`<a href="/${file}">${labels[i]}</a>`).join(' · ')}</p>
     </section>`;
   return template.replace(/<title>.*<\/title>/, `<title>${title}</title>`)
     .replace(/<meta name="description".*?>/, `<meta name="description" content="${description}">\n  ${tags}`)
+    .replace('</head>',discovery+'\n</head>')
     .replace('<noscript>', intro+'\n    <noscript>');
 }
 
@@ -178,6 +183,7 @@ export function render(environment, topics = sources(), raw = read('docs/data/da
   const csp = template.match(/<meta http-equiv="Content-Security-Policy"[^>]+>/)?.[0];
   assert(csp, 'Missing source CSP');
   const files = {
+    ...feeds(data,origin),
     'index.html':page(home(template)),
     'app.js':read('docs/app.js'),
     'style.css':read('docs/style.css') + '\n' + read('content/topics.css'),
