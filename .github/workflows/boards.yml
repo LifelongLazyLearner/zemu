@@ -82,7 +82,6 @@ jobs:
       - name: Verify deployed files independently of board changes
         run: |
           set -euo pipefail
-          if [[ -f scripts/indexing.mjs ]]; then VERCEL_ENV=production node scripts/indexing.mjs; fi
           for asset in index.html app.js style.css data/dashboard.json; do
             url="https://zemu-brown.vercel.app/$asset"
             if [[ "$asset" == index.html ]]; then url="https://zemu-brown.vercel.app/"; fi
