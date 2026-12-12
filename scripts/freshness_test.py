@@ -114,6 +114,16 @@ class Forecast(unittest.TestCase):
         self.assertEqual((bucket['remaining48'], bucket['remaining72']), (3,1))
         self.assertEqual(bucket['nextReviewShanghai'], '2026-12-12T11:19:01+08:00')
 
+    def test_week_queue(self):
+        sample = data(job(1, 7*DAY), job(2, 7*DAY+1), job(3, 0), job(4, 5*DAY, remote=True),
+                      job(5, 3*DAY, ['上海']), job(6, 4*DAY, ['杭州', '上海']), job(7, DAY, ['上海']))
+        report = f.forecast(sample, NOW)
+        self.assertEqual(report['reviewQueue168'], ['job-7','job-6','job-4','job-1','job-5'])
+        self.assertEqual(report['markets']['all']['due168'], 5)
+        self.assertEqual(report['markets']['hangzhou']['dueByDayShanghai']['2026-12-19'], ['job-1'])
+        self.assertEqual(report['markets']['shanghai']['due168'], 3)
+        self.assertEqual(report['markets']['remote']['status'], 'ok')
+
     def test_markets(self):
         sample = [job(i, 60*3600 if i < 6 else 4*DAY) for i in range(12)]
         sample += [job(i, cities=['杭州','上海']) for i in (12,13)]
@@ -203,7 +213,10 @@ class Schedules(unittest.TestCase):
         _, state = check(d, pages=stub)
         self.assertEqual(state['levels']['boards-age'], 1)
         for elapsed in (36*3600, 36*3600+1):
-            report, state = check(d, NOW+timedelta(seconds=elapsed), stub, state)
+            at = f.FIRST['boards']+timedelta(seconds=elapsed)
+            report, state = check(d, at, stub, state)
+            fresh, _ = check(d, at, stub)
+            self.assertEqual(fresh['schedules']['boards']['boards']['overdue'], elapsed > 36*3600)
             self.assertEqual(report['schedules']['boards']['live']['overdue'], elapsed > 36*3600)
         report, _ = check(d, NOW+timedelta(hours=40), history(['pending','success']))
         board = report['schedules']['boards']['boards']

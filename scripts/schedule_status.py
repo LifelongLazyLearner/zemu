@@ -5,10 +5,7 @@ from datetime import datetime, timedelta
 
 import freshness as f
 
-# First eligible UTC slots after main merges 30ca7da, b2dc154 and 5ef4076.
-FIRST = {'boards': f.instant('2026-12-12T00:08:00Z'),
-         'freshness': f.instant('2026-12-12T13:37:00Z'),
-         'triage': f.instant('2026-12-15T00:30:00Z')}
+FIRST = f.FIRST
 
 
 def public_runs(path):
