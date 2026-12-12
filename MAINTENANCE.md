@@ -79,3 +79,14 @@ The public site does not require a login. Search and filters run locally. Favori
 scripts/privacy.mjs checks accepted fields, URL parameters, common identifiers and secrets. Review free text manually for names and contextual disclosures. If something leaks, remove it through an urgent PR, verify the redeployment, inspect caches, prior deployments and Git history, and have the owner revoke exposed credentials.
 
 The initial 2026-12-11 import used the public job snapshot and company directory. Three legacy Jobicy review windows used the prior 48-hour policy. The import did not independently reverify each posting. Scheduled updates now use GitHub data PRs. Never write back to the old site.
+
+### Board history recovery
+
+Check review.json for baselineOnly and priorSuccessOver36h. These describe observation gaps, not closures. When continuity is uncertain, use the most recent complete main Employer boards run before the gap. A health failure can still have a valid snapshot. Exclude branch probes. Download the original board-state ZIP from that run without repacking it. In a temporary directory outside the repository, set RUN_ID to the run number from the Actions URL (the numeric run ID) and WORK to the absolute temporary directory path. From the repository root run
+
+```sh
+python3 -B scripts/recover_board.py "$RUN_ID" "$WORK/board-state.zip" "$WORK/previous.json"
+python3 -B scripts/monitor.py --previous "$WORK/previous.json" --out "$WORK/comparison"
+```
+
+Recovery reads public GitHub metadata and verifies the archive digest, run origin, attempt time, state shape and reported counts. It refuses existing output paths. Inspect comparison/review.json privately. This local comparison cannot seed the Actions cache, reconstruct unobserved events or prove a closing date. Do not commit the files. A lost cache starts a new baseline. Corrupt cache contents stop the scan pending recovery.
