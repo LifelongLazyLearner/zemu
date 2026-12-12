@@ -15,7 +15,7 @@ www.whatnot.com jobs.lever.co careers.veeva.com www.copulalab.com www.zenobot.ai
 www.turingmarket.ai jobs.appliedmaterials.com efflora.ai kiraify.cn www.coupang.jobs www.fengkanai.com
 www.ncs.com.cn www.optiver.com jobs.smartrecruiters.com job-boards.greenhouse.io
 job-boards.eu.greenhouse.io careers.omp.com jobs.dsv.com careers.abbvie.com
-careers.appliedmaterials.com www.databricks.com careers.fedex.com jobs.standardchartered.com
+careers.appliedmaterials.com www.databricks.com careers.fedex.com jobs.standardchartered.com jobs.tuv.com
 """.split())
 CLOSED = re.compile(r'no longer (?:available|accepting applications)|position (?:is closed|has been filled)|job has expired|已下线|停止招聘|已结束', re.I)
 

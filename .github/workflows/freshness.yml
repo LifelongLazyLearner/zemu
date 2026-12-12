@@ -1,0 +1,31 @@
+name: Market freshness
+on:
+  schedule:
+    - cron: '37 1,13 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: zemu-freshness-main
+  cancel-in-progress: false
+jobs:
+  forecast:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.repository == 'LifelongLazyLearner/zemu'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node scripts/check.mjs && python3 -B scripts/freshness_test.py
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/freshness.json
+          key: zemu-freshness-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            zemu-freshness-v1-
+      - name: Check public deadlines and scheduled run metadata
+        run: python3 -B scripts/freshness.py --scheduled-cache "$RUNNER_TEMP/freshness.json"
+      - uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/freshness.json
+          key: zemu-freshness-v1-${{ github.run_id }}-${{ github.run_attempt }}
