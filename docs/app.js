@@ -321,7 +321,10 @@ function searchable(item) {
   if (!indexes.has(item)) indexes.set(item,searchIndex(item));
   return indexes.get(item);
 }
+// Ignore late clipboard results after a view change or a newer copy request.
+let copyRequest=0;
 function render() {
+  copyRequest++;
   $('shareStatus').hidden=true;
   const jobs = page === 'jobs', rules = page === 'rules';
   document.querySelectorAll('[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === page));
@@ -488,11 +491,14 @@ function shareURL() {
   return url.href;
 }
 async function copyFilters() {
-  const link=shareURL(), status=$('shareStatus');
+  const request=++copyRequest, link=shareURL(), status=$('shareStatus');
+  status.hidden=true;
   try {
     await navigator.clipboard.writeText(link);
+    if (request!==copyRequest) return;
     status.textContent='已复制，仅包含当前页面和下拉筛选项。';
   } catch {
+    if (request!==copyRequest) return;
     const a=el('a','长按或右键复制筛选链接');
     a.href=link;
     status.replaceChildren(a);

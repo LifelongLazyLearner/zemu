@@ -219,6 +219,26 @@ try {
     const shared=new URL(vm.runInContext('shareURL()',ctx));
     assert.equal(shared.pathname,new URL(base).pathname);
     assert(!shared.href.includes('private'));
+    // The user may change filters while the clipboard permission prompt is open.
+    let decline;
+    ctx.navigator={clipboard:{writeText:()=>new Promise((_,reject)=>{decline=reject;})}};
+    const delayed=controls.share.onclick();
+    city.value='杭州';city.oninput();
+    decline(new Error('denied'));
+    await delayed;
+    assert(controls.shareStatus.hidden,'outdated fallback link appeared after filter change');
+    let finish;
+    ctx.navigator.clipboard.writeText=()=>new Promise(resolve=>{finish=resolve;});
+    const earlier=controls.share.onclick();
+    delete ctx.navigator;
+    await controls.share.onclick();
+    finish();
+    await earlier;
+    assert(!controls.shareStatus.hidden);
+    assert(!controls.shareStatus.textContent?.includes('已复制'));
+    const fallback=new URL(controls.shareStatus.children[0].href);
+    assert.equal(new URLSearchParams(fallback.hash.slice(9)).get('city'),'杭州');
+    assert(!fallback.href.includes('private'));
     ctx.window.location.hash=shared.hash+'&saved=yes&family=unknown';
     events.hashchange();
     assert.equal(city.value,'remote');
