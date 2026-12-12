@@ -90,6 +90,24 @@
     widthOK();
     click('#list .pill');
     check(!location.hash && find('#city').value==='remote' && !find('#share').disabled);
+    click('#reset');
+    if (find('.job-main')) {
+      stage('quota');
+      click('.job-main');
+      const write=Storage.prototype.setItem;
+      try {
+        Storage.prototype.setItem=()=>{throw new DOMException('Full','QuotaExceededError');};
+        click('#detail .save-detail');
+        window.dispatchEvent(new StorageEvent('storage',{key:'zemu.follows.v1'}));
+        check(find('#detail .save-detail').getAttribute('aria-pressed')==='true');
+        check(find('#detail').innerText.includes('收藏更改仅在本页有效'));
+        widthOK();
+      } finally {
+        Storage.prototype.setItem=write;
+      }
+      click('#detail .save-detail');
+      check(find('#storage').hidden && !find('#detail').innerText.includes('收藏更改仅在本页有效'));
+    }
     stage('passed-'+view);
   }
   stage('load');

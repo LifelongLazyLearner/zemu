@@ -262,6 +262,30 @@ try {
       assert.equal(controls.expired.textContent,'待复核 '+d.jobs.length);
       assert(detail.hidden);
       vm.runInContext('Date.now=()=>0',ctx);
+      // A full quota can block writes while the older lists are still readable.
+      memory.delete('zemu.saved.v1');
+      memory.delete('zemu.follows.v1');
+      events.storage({key:null});
+      const write=ctx.localStorage.setItem;
+      ctx.localStorage.setItem=()=>{throw Error('quota');};
+      list.children[0].children[1].onclick();
+      const action=cls=>detail.children.find(e=>e.className?.includes(cls));
+      action('save-detail').onclick();
+      events.storage({key:'zemu.follows.v1'});
+      assert.equal(action('save-detail').getAttribute('aria-pressed'),'true');
+      assert(JSON.stringify(detail.children).includes('收藏更改仅在本页有效'));
+      action('follow').onclick();
+      events.storage({key:'zemu.saved.v1'});
+      assert.equal(action('follow').getAttribute('aria-pressed'),'true');
+      assert(JSON.stringify(detail.children).includes('关注更改仅在本页有效'));
+      assert(!controls.storage.hidden);
+      ctx.localStorage.setItem=write;
+      tabs[1].onclick();
+      list.children[0].children[1].onclick();
+      assert(!JSON.stringify(detail.children).includes('关注保存在此浏览器'));
+      action('follow').onclick();
+      assert(controls.storage.hidden);
+      tabs[0].onclick();
       const cache=memory.get('zemu.public.v2');
       assert.deepEqual(JSON.parse(cache),d);
       const offline=vm.createContext({...ctx,fetch:async(path,opts)=>{
