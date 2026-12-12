@@ -442,11 +442,18 @@ def main():
     if data['schemaVersion'] != 2:
         print('Registry pending. Continue standard posting triage.')
         return
-    snapshot, queue, bad = monitor(data, previous, int(time.time()))
+    now = int(time.time())
+    snapshot, queue, bad = monitor(data, previous, now)
+    if not valid_state(snapshot):
+        raise BoardError('Refusing to publish invalid board history')
     args.out.mkdir(exist_ok=True, parents=True)
     (args.out/'state.json').write_text(json.dumps(snapshot))
     # Public artifacts contain only hashes, counts and already published board identifiers.
-    report = {'boards':len(snapshot),'failed':bad,'queue':queue}
+    # Keep unobserved time explicit without converting it to a closure.
+    gaps = sorted(name for name in snapshot if name in previous and 'ok' in previous[name]
+                  and now - previous[name]['ok'] > 36 * 3600)
+    report = {'boards':len(snapshot),'failed':bad,'queue':queue,
+              'baselineOnly': not previous, 'priorSuccessOver36h':gaps}
     (args.out/'review.json').write_text(json.dumps(report, indent=2))
     summary = json.dumps(report, indent=2)
     print(summary)

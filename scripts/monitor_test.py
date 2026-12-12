@@ -12,6 +12,65 @@ NOW = 1900000000
 
 
 class Monitor(unittest.TestCase):
+    def test_trusted_archive(self):
+        import hashlib
+        import io
+        from zipfile import ZipFile
+        import recover_board as recovery
+        state = {'ashby/demo': {'ok': NOW, 'failures': 1, 'roles': {}}}
+        run = dict(id=9, repository=dict(full_name=recovery.REPO),
+                   head_repository=dict(full_name=recovery.REPO), head_branch='main',
+                   path='.github/workflows/boards.yml', event='schedule', status='completed',
+                   conclusion='failure', head_sha='a'*40, run_started_at='2026-12-12T01:00:00Z')
+        item = dict(name='board-state', expired=False, created_at='2026-12-12T01:01:00Z',
+                    workflow_run=dict(id=9, head_sha=run['head_sha'], head_branch='main'))
+        def fetch(path):
+            return run if path == '/runs/9' else dict(total_count=1, artifacts=[item])
+        def pack(data, count=1, extra=False):
+            buf = io.BytesIO()
+            with ZipFile(buf, 'w') as z:
+                z.writestr('state.json', json.dumps(data))
+                z.writestr('review.json', json.dumps(dict(boards=count, failed=1)))
+                if extra:
+                    z.writestr('../other', 'unexpected')
+            raw = buf.getvalue()
+            item['digest'] = 'sha256:' + hashlib.sha256(raw).hexdigest()
+            return raw
+        raw = pack(state)
+        self.assertEqual(recovery.recover(9, raw, fetch), state)
+        for obj, change in [(run, dict(event='push')), (run, dict(head_branch='other')),
+                            (run, dict(path='other')), (item, dict(expired=True)),
+                            (item, dict(created_at='2026-12-11T00:00:00Z')),
+                            (item['workflow_run'], dict(head_sha='b'*40))]:
+            with patch.dict(obj, change), self.assertRaises(ValueError):
+                recovery.recover(9, raw, fetch)
+        with self.assertRaises(ValueError):
+            recovery.recover(9, raw+b'bad', fetch)
+        for args in [({},), (state, 2), (state, 1, True)]:
+            with self.assertRaises(ValueError):
+                recovery.recover(9, pack(*args), fetch)
+
+    def test_reject_invalid_snapshot_before_publication(self):
+        with TemporaryDirectory() as tmp:
+            root = m.Path(tmp)
+            with self.assertRaises(m.BoardError):
+                self.run_scan(root, ({'ashby/demo': {'failures': -1}}, [], 0))
+            self.assertFalse((root/'boards').exists())
+            self.assertEqual((root/'output').read_text(), '')
+
+    def test_observation_gap_boundary(self):
+        with TemporaryDirectory() as tmp:
+            root = m.Path(tmp)
+            prior = {'ashby/older': {'ok': NOW-36*3600-1, 'failures': 0, 'roles': {}},
+                     'ashby/boundary': {'ok': NOW-36*3600, 'failures': 0, 'roles': {}}}
+            with patch.object(m, 'previous_state', return_value=prior), patch.object(m.time, 'time', return_value=NOW):
+                self.run_scan(root, (prior, [], 0))
+            report = json.loads((root/'boards/review.json').read_text())
+            self.assertFalse(report['baselineOnly'])
+            self.assertEqual(report['priorSuccessOver36h'], ['ashby/older'])
+            self.run_scan(root, (prior, [], 0))
+            self.assertTrue(json.loads((root/'boards/review.json').read_text())['baselineOnly'])
+
     def test_durable_boards(self):
         channel = dict(provider='smartrecruiters', boardToken='BoschGroup',
                        scope='group', status='verified')
