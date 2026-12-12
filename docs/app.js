@@ -241,6 +241,8 @@ function row(item) {
   r.append(open, meta);
   return r;
 }
+// Remember only the currently rendered groups, never persist expansion.
+const groupPanels=new Map();
 let visibleUpdates=[];
 const filterNames={...filters, city:'地区', hiring:'收录状态'};
 let unavailableFilters=[];
@@ -304,6 +306,11 @@ function render() {
   }
   $('detail').hidden = true;
   const list = $('list');
+  const expanded=new Map();
+  for (const [id,{panel,first}] of groupPanels) {
+    if (panel.open) expanded.set(id,first);
+  }
+  groupPanels.clear();
   list.className = rules ? 'wide' : '';
   list.replaceChildren();
   $('share').disabled=unavailableFilters.length>0;
@@ -383,10 +390,13 @@ function render() {
     const group=grouped?groups.get(key):[item];
     if(!group) continue;
     groups.delete(key);
-    const first=group.includes(selected)?selected:item;
+    const previous=expanded.get(key);
+    const first=group.includes(previous)?previous:group.includes(selected)?selected:item;
     const entry=row(first);
     if(group.length>1){
       const more=el('details','','similar');
+      more.open=expanded.has(key);
+      groupPanels.set(key,{panel:more,first});
       more.append(el('summary','这家公司还有 '+(group.length-1)+' 个岗位'));
       for(const j of group) if(j!==first) more.append(row(j));
       entry.append(more);
@@ -402,6 +412,7 @@ function clearTopic(changed) {
   }
 }
 function reset(keepTopic = false) {
+  groupPanels.clear();
   if (!keepTopic) clearTopic();
   selected = null;
   for (const id of ['search','city','hiring',...Object.keys(filters)]) $(id).value = '';
