@@ -56,7 +56,7 @@ assert.throws(()=>validate([role],[{...profile,industry:'官方招聘链接'}]))
 assert.throws(()=>validate([role],[{...profile,ownership:'合资'}]));
 console.log('Verified employer references, duplicate checks, restrictions and enums');
 
-import {output} from './indexing.mjs';
+import {applyIndexingPolicy as output} from './build-seo.mjs';
 const html=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
 assert.match(output(html,v2,'preview'),/noindex,nofollow/);
 assert.match(output(html,base,'production'),/noindex,nofollow/);

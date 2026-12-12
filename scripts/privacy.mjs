@@ -90,3 +90,6 @@ export function checkPublic(d) {
     d[group].forEach((item,i)=>record(item,keys,links,group+'['+i+']'));
   }
 }
+
+// Reuse the same checks for static editorial sources and generated pages.
+export {text as checkText, destination as checkDestination};

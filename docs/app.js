@@ -302,10 +302,24 @@ function render() {
   }
   if (selected && !mobile.matches) details(selected);
 }
-function reset() {
+function clearTopic() {
+  if (['#hangzhou','#remote-china'].includes(window.location.hash)) {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+}
+function reset(keepTopic = false) {
+  if (!keepTopic) clearTopic();
   selected = null;
   for (const id of ['search','city','hiring',...Object.keys(filters)]) $(id).value = '';
   for (const id of ['saved','expired','changes','following']) $(id).setAttribute('aria-pressed','false');
+}
+// Topic links override the starting view for this visit only.
+function openTopic() {
+  const hash = window.location.hash;
+  if (hash !== '#hangzhou' && hash !== '#remote-china') return;
+  page = 'jobs';
+  reset(true);
+  $('city').value = hash === '#hangzhou' ? '杭州' : 'remote';
 }
 async function start() {
   const res = await fetch('./data/dashboard.json', {cache:'no-store', credentials:'omit', redirect:'error', mode:'same-origin'});
@@ -346,7 +360,8 @@ async function start() {
   document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => {
     page = b.dataset.page; if(page!=='rules') remember(pageKey,page); reset(); render(); window.scrollTo(0,0);
   });
-  for (const id of ['search','city','hiring',...Object.keys(filters)]) $(id).oninput = render;
+  for (const id of ['search','hiring',...Object.keys(filters)]) $(id).oninput = render;
+  $('city').oninput = () => { clearTopic(); render(); };
   for (const id of ['saved','expired','changes','following']) $(id).onclick = () => {
     $(id).setAttribute('aria-pressed', String(!pressed(id)));
     if(id==='changes' && pressed(id)) $('expired').setAttribute('aria-pressed','false');
@@ -362,6 +377,8 @@ async function start() {
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobile.matches) closeDetail(); });
   mobile.addEventListener('change', render);
+  openTopic();
+  window.addEventListener('hashchange', () => { openTopic(); render(); });
   render();
 }
 start().catch(err => {
