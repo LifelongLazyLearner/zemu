@@ -114,6 +114,36 @@ try {
       vm.runInContext('data.jobs.pop()',ctx);
       reset.onclick();
     }
+    if (d.schemaVersion===2 && d.jobs.length) {
+      const remoteCount=d.jobs.filter(j=>j.pool==='remote').length;
+      for (const q of ['远程','Remote','ＲＥＭＯＴＥ','中国大陆远程','中国远程','全远程']) {
+        search.value=q;
+        search.oninput();
+        assert.equal(controls.sub.textContent,remoteCount+' 个复核期内职位',q);
+      }
+      vm.runInContext(`data.jobs.push(
+        {...data.jobs[0],id:'local-only',roleSummary:'test',workplaceEvidence:{},title:'TestRole',pool:'local',mode:'不支持远程',workMode:'现场'},
+        {...data.jobs[0],id:'hybrid',roleSummary:'test',workplaceEvidence:{},title:'TestRole',pool:'local',mode:'远程 / 混合',workMode:'通勤圈限制'},
+        {...data.jobs[0],id:'remote-only',cities:['中国'],roleSummary:'test',workplaceEvidence:{},title:'TestRole',pool:'remote',mode:'异地办公',workMode:'远程'}
+      )`,ctx);
+      for (const [q,n] of [['testrole remote',1],['远程 testrole',1],['testrole',3],['testrole 不支持远程',1]]) {
+        search.value=q;
+        search.oninput();
+        assert.equal(controls.sub.textContent,n+' 个复核期内职位',q);
+      }
+      search.value='testrole remote';
+      search.oninput();
+      assert.match(controls.intro.textContent,/通勤范围/);
+      city.value='杭州';
+      city.oninput();
+      assert.equal(list.children[1].textContent,'清除地区筛选');
+      list.children[1].onclick();
+      assert.equal(city.value,'');
+      assert.equal(search.value,'testrole remote');
+      assert.equal(controls.sub.textContent,'1 个复核期内职位');
+      vm.runInContext('data.jobs.splice(-3)',ctx);
+      reset.onclick();
+    }
     const match=q=>vm.runInContext('matches(searchIndex({name:"Apple",title:"Software Engineer",cities:["杭州"]}),'+JSON.stringify(q)+')',ctx);
     assert(match(['苹果','hangzhou','软件']));
     assert(!match(['苹果','上海']));

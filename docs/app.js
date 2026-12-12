@@ -100,7 +100,7 @@ function details(item) {
   }
   const j = item;
   d.append(el('h2', j.title), el('p', j.company, 'company-name'),
-    el('div', [places(j), j.family,j.employmentType==='full_time'?'全职':null,j.mode==='办公方式未披露'?null:j.mode,j.experience,j.salary].filter(v=>v && v!=='详见官网' && !v.includes('待确认')).join(' · '), 'drawer-meta'));
+    el('div', [places(j), j.family,j.employmentType==='full_time'&&!j.mode?.includes('全职')?'全职':null,j.mode==='办公方式未披露'?null:j.mode,j.experience,j.salary].filter(v=>v && v!=='详见官网' && !v.includes('待确认')).join(' · '), 'drawer-meta'));
   d.append(saveButton(j));
   const links = el('div', '', 'actions');
   if (due(j)) d.append(el('p', '复核期限已过，在招状态待确认。', 'notice'));
@@ -262,6 +262,8 @@ function matches(index, terms) {
     return index.text.includes(word) || (/.[-‐‑]./.test(word) && index.spaced.includes(unhyphenate(word)));
   }));
 }
+// A location restriction or a negative sentence can also contain “remote”.
+const remoteTerms=new Set(['remote','远程','中国大陆远程','中国远程','全远程']);
 const indexes=new WeakMap();
 function searchable(item) {
   if (!indexes.has(item)) indexes.set(item,searchIndex(item));
@@ -311,8 +313,11 @@ function render() {
   }
   const q = normalize($('search').value);
   const terms = [...new Set(q.split(/\s+/))];
+  const remoteOnly=jobs && terms.some(t=>remoteTerms.has(t));
+  const keywords=remoteOnly?terms.filter(t=>!remoteTerms.has(t)):terms;
   const all = jobs ? data.jobs : data.employers;
   const items = all.filter(x => {
+    if (remoteOnly && x.pool!=='remote') return false;
     if (jobs && (due(x) !== pressed('expired') || (pressed('saved') && !saved.has(x.id)))) return false;
     if (pressed('following') && !follows.has(x.employerId)) return false;
     if (jobs && pressed('changes') && !isNew(x)) return false;
@@ -320,7 +325,7 @@ function render() {
     const city = $('city').value;
     if (jobs && city && !(city === 'remote' ? x.pool === 'remote' : x.cities.includes(city))) return false;
     for(const k of Object.keys(filters)) if($(k).value && x[k]!==$(k).value) return false;
-    return !q || matches(searchable(x),terms);
+    return !q || matches(searchable(x),keywords);
   });
   visibleUpdates=jobs?items.filter(isNew):[];
   $('markRead').hidden = !pressed('changes') || !visibleUpdates.length;
@@ -332,8 +337,14 @@ function render() {
   $('expired').textContent = '待复核 ' + data.jobs.filter(due).length;
   $('sub').textContent = jobs ? items.length + (pressed('expired') ? ' 个待复核岗位 · 在招状态待确认' : ' 个复核期内职位')
     : items.length + ' 家公司 · 仅显示择木已核实的职位';
+  if (remoteOnly) $('intro').textContent='仅显示明确支持中国大陆远程办公的职位。限定通勤范围的职位可按城市查找。';
   if (!items.length) {
     selected=null;
+    if (remoteOnly && $('city').value && $('city').value!=='remote') {
+      list.append(el('p','当前城市筛选只显示当地岗位。清除地区筛选即可查看中国大陆远程职位。','notice'),
+        button('清除地区筛选',()=>{ $('city').value=''; clearTopic(); render(); $('city').focus(); },'pill'));
+      return;
+    }
     list.append(el('p', jobs && pressed('saved') && !saved.size ? '还没有收藏职位。点击职位旁的 ☆ 即可收藏。' :
       jobs && pressed('saved') && !data.jobs.some(j=>saved.has(j.id)) ? '本期没有可查看的收藏职位。' :
       jobs && pressed('saved') && !data.jobs.some(j=>saved.has(j.id) && due(j)===pressed('expired')) ?
