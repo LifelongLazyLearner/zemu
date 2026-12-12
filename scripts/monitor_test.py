@@ -166,6 +166,36 @@ class Monitor(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.pages('lever','co',lambda url:lever)
 
+    def test_lever_section_edits(self):
+        job = dict(id='abc', text='Developer', categories={'location':'Shanghai'},
+                   descriptionPlain='', lists=[dict(text='Requirements',content='Two years')])
+        key = ('lever','demo')
+        def snapshot(**changes):
+            return m.pages(*key, lambda url: [dict(job, **changes)])
+        old, _ = m.update({}, snapshot(), NOW, key)
+        for change in [dict(lists=[dict(text='Requirements',content='Three years')]),
+                       dict(additionalPlain='Weekly travel'), dict(descriptionBodyPlain='New terms'),
+                       dict(salaryRange={'currency':'CNY','max':123})]:
+            state, events = m.update(old, snapshot(**change), NOW+1, key)
+            self.assertEqual(events, {'changed':1})
+            self.assertNotIn('Three years', json.dumps(state))
+            self.assertFalse(m.update(state, snapshot(**change), NOW+2, key)[1])
+        self.assertFalse(m.update(old, snapshot(createdAt=123), NOW+1, key)[1])
+
+    def test_large_lever_remote_form(self):
+        key = ('lever','demo')
+        jobs = [dict(id=str(i), text='Developer', categories={'location':'China'},
+                     workplaceType='remote' if i == 30 else 'onsite') for i in range(31)]
+        jobs.append(dict(jobs[-1], id='99', categories={'location':'USA'}))
+        seen = []
+        def fetch(url, html):
+            seen.append(url)
+            return '<label>Must reside in China?</label>'
+        rows = m.pages(*key,lambda url:jobs)
+        _, events = m.update({},rows,NOW,key,fetch,[1])
+        self.assertEqual(seen, ['https://jobs.lever.co/demo/30/apply'])
+        self.assertEqual(events, {'baseline':31, 'form-residency':1})
+
     def test_lifecycle(self):
         rows=[('a',True,'Shanghai','v1'),('b',False,'SG','v1')]
         init, log=m.update({},rows,NOW,GH)

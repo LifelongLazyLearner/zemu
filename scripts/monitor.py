@@ -190,10 +190,23 @@ def pages(kind, board, fetch=read):
             if type(job.get('isListed', True)) is not bool:
                 raise BoardError('invalid posting metadata')
             relevant = job.get('isListed', True) and bool(REGION.search(geo))
-            rows.append((uid, relevant and candidate(title, term), geo, digest([
+            fields = [
                 title, place, term, job.get('workplaceType'), job.get('isRemote'),
                 job.get('descriptionPlain'), job.get('updated_at'), job.get('releasedDate')
-            ])))
+            ]
+            if kind == 'lever':
+                # Lever often puts all the requirements in lists and leaves
+                # descriptionPlain empty. Retain only the final digest.
+                sections = {k: job[k] for k in ('lists', 'additionalPlain', 'descriptionBodyPlain',
+                                                 'openingPlain', 'salaryRange', 'salaryDescriptionPlain')
+                            if job.get(k)}
+                if sections:
+                    fields.append(sections)
+                # Use the independent work mode to prioritize form checks only
+                # after matching the actual location. Keep the form budget.
+                if str(job.get('workplaceType', '')).lower() == 'remote':
+                    geo += ' remote'
+            rows.append((uid, relevant and candidate(title, term), geo, digest(fields)))
         if total is not None:
             if len(rows) == total:
                 return rows
