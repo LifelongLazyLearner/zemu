@@ -21,6 +21,7 @@ python3 -B scripts/triage_test.py
 python3 -B scripts/monitor_test.py
 python3 -B scripts/freshness_test.py
 python3 -B scripts/pilot_test.py
+python3 -B scripts/verify_release_test.py
 ```
 
 The checks cover the output file list, data shape, privacy regression cases, local HTTP paths and simulated DOM interactions. Verify mobile and desktop layouts, filters, saved jobs, external links and console errors in a browser. Check hiring status directly with employers' public sources.
@@ -75,7 +76,7 @@ Review /, /hangzhou/ and /remote-china/ with and without JavaScript. Check both 
 
 Review each content entry against a dated employer source. Reference the registry by employerId and either a sourceKey or jobId. Use observedOn for the actual evidence review and updatedOn for substantive page edits. Never advance either on a rebuild. The generator omits examples for retired job IDs. Review removed examples and changes to referenced URLs, geography or employment terms in the data diff. Recheck the editorial text separately before making new claims. Keep live status and expiry filtering in the dashboard.
 
-Check the Vercel status for the merged SHA and compare https://zemu-brown.vercel.app/ and its assets, including /data/dashboard.json, with that commit. Record deployment and live verification separately. For rollback, open a revert PR and repeat verification after merge. If using GitHub Pages, publish main /docs and retest under the project subpath. Recheck security headers on any new host.
+Check the Vercel status for the merged SHA and compare https://zemu-brown.vercel.app/ and its assets, including /data/dashboard.json, with that commit. After fetching the merged commit, run `python3 -B scripts/verify_release.py FULL_MERGED_SHA` with curl 7.83 or later. It checks all four assets and configured headers against Git objects, ignores working tree edits and rejects redirects. A nonzero exit means parity is unconfirmed. Check the deployment status, current main and any newer releases before diagnosing drift. Record deployment and live verification separately. For rollback, open a revert PR and repeat verification after merge. If using GitHub Pages, publish main /docs and retest under the project subpath. Recheck security headers on any new host.
 
 ## Privacy and history
 
