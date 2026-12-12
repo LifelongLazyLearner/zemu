@@ -137,7 +137,8 @@ try {
     }
     if (d.schemaVersion===2 && d.jobs.length) {
       const remoteCount=d.jobs.filter(j=>j.pool==='remote').length;
-      for (const q of ['远程','Remote','ＲＥＭＯＴＥ','中国大陆远程','中国远程','全远程']) {
+      for (const q of ['远程','Remote','ＲＥＭＯＴＥ','中国大陆远程','中国远程','全远程',
+        'China remote','Remote China','mainland China remote','中国大陆 远程','远程办公','远程工作','中国大陆远程办公']) {
         search.value=q;
         search.oninput();
         assert.equal(controls.sub.textContent,remoteCount+' 个复核期内职位',q);
@@ -147,7 +148,9 @@ try {
         {...data.jobs[0],id:'hybrid',roleSummary:'test',workplaceEvidence:{},title:'TestRole',pool:'local',mode:'远程 / 混合',workMode:'通勤圈限制'},
         {...data.jobs[0],id:'remote-only',cities:['中国'],roleSummary:'test',workplaceEvidence:{},title:'TestRole',pool:'remote',mode:'异地办公',workMode:'远程'}
       )`,ctx);
-      for (const [q,n] of [['testrole remote',1],['远程 testrole',1],['testrole',3],['testrole 不支持远程',1]]) {
+      for (const [q,n] of [['testrole remote',1],['远程 testrole',1],
+        ['中国大陆 远程办公 testrole',1],['testrole China remote',1],['mainland China remote testrole',1],
+        ['China remote no-such-fixture',0],['testrole',3],['testrole 不支持远程',1]]) {
         search.value=q;
         search.oninput();
         assert.equal(controls.sub.textContent,n+' 个复核期内职位',q);

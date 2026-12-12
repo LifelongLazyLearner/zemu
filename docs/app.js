@@ -270,7 +270,9 @@ function matches(index, terms) {
   }));
 }
 // A location restriction or a negative sentence can also contain “remote”.
-const remoteTerms=new Set(['remote','远程','中国大陆远程','中国远程','全远程']);
+const remoteTerm = term => /^(?:remote|(?:中国大陆|中国|全)?远程(?:办公|工作)?)$/.test(term);
+// The remote pool already guarantees this geography even when the title omits it.
+const remoteScope = new Set(['中国','中国大陆','china','mainland']);
 const indexes=new WeakMap();
 function searchable(item) {
   if (!indexes.has(item)) indexes.set(item,searchIndex(item));
@@ -336,8 +338,8 @@ function render() {
   }
   const q = normalize($('search').value);
   const terms = [...new Set(q.split(/\s+/))];
-  const remoteOnly=jobs && terms.some(t=>remoteTerms.has(t));
-  const keywords=remoteOnly?terms.filter(t=>!remoteTerms.has(t)):terms;
+  const remoteOnly=jobs && terms.some(remoteTerm);
+  const keywords=remoteOnly?terms.filter(t=>!remoteTerm(t) && !remoteScope.has(t)):terms;
   const all = jobs ? data.jobs : data.employers;
   const items = all.filter(x => {
     if (remoteOnly && x.pool!=='remote') return false;
