@@ -101,6 +101,7 @@ function details(item) {
   const j = item;
   d.append(el('h2', j.title), el('p', j.company, 'company-name'),
     el('div', [places(j), j.family,j.employmentType==='full_time'?'全职':null,j.mode==='办公方式未披露'?null:j.mode,j.experience,j.salary].filter(v=>v && v!=='详见官网' && !v.includes('待确认')).join(' · '), 'drawer-meta'));
+  d.append(saveButton(j));
   const links = el('div', '', 'actions');
   if (due(j)) d.append(el('p', '复核期限已过，在招状态待确认。', 'notice'));
   else {
@@ -169,19 +170,48 @@ function closeDetail() {
   $('detail').hidden = true;
   $('list').querySelector('.selected .job-main')?.focus({preventScroll:true});
 }
+function saveButton(item,compact=false) {
+  const has=saved.has(item.id);
+  const label=has?'取消收藏':'收藏';
+  const star=button((has?'★':'☆')+(compact?'':' '+label), () => {
+    if (has) saved.delete(item.id); else saved.add(item.id);
+    remember(key,JSON.stringify([...saved]));
+    const top=$('detail').scrollTop;
+    render();
+    if (!compact && selected===item) {
+      if (mobile.matches) details(item);
+      $('detail').scrollTop=top;
+      $('detail').querySelector('.save-detail')?.focus({preventScroll:true});
+    }
+  },compact?'save':'pill save-detail');
+  star.setAttribute('aria-label',label+' '+item.title);
+  star.setAttribute('aria-pressed',String(has));
+  return star;
+}
+
+function savedSummary(jobs) {
+  const info=$('savedInfo');
+  info.replaceChildren();
+  info.hidden=!jobs || !pressed('saved') || !saved.size;
+  if (info.hidden) return;
+  const known=data.jobs.filter(j=>saved.has(j.id));
+  const past=known.filter(due).length, current=known.length-past, missing=saved.size-known.length;
+  const summary='全部收藏 · 复核期内 '+current+' · 待复核 '+past+(missing?' · 本期未收录 '+missing:'');
+  info.append(el('span',summary));
+  const expired=pressed('expired');
+  if (expired?current:past) info.append(button(expired?'查看全部复核期内收藏':'查看全部待复核收藏',()=>{
+    reset();
+    $('saved').setAttribute('aria-pressed','true');
+    $('expired').setAttribute('aria-pressed',String(!expired));
+    render();
+    $('saved').focus({preventScroll:true});
+  },'pill'));
+  if (missing) info.append(el('small','本期未收录的职位仍保留收藏标记，招聘状态未知。'));
+}
 function row(item) {
   const isJob = page === 'jobs';
   const r = el('article', '', 'job-row' + (item === selected ? ' selected' : ''));
-  if (isJob) {
-    const has = saved.has(item.id);
-    const star = button(has ? '★' : '☆', () => {
-      if (has) saved.delete(item.id); else saved.add(item.id);
-      remember(key,JSON.stringify([...saved]));
-      render();
-    }, 'save');
-    star.setAttribute('aria-label', (has ? '取消收藏 ' : '收藏 ') + item.title);
-    r.append(star);
-  } else r.append(followButton(item,true));
+  r.append(isJob ? saveButton(item,true) : followButton(item,true));
   const open = button('', () => {
     selected = item;
     $('list').querySelector('.selected')?.classList.remove('selected');
@@ -246,6 +276,7 @@ function render() {
   const changes=data.jobs.filter(isNew);
   const hiring = new Set(data.jobs.filter(j=>!due(j)).map(j=>j.employerId));
   $('tools').hidden = rules;
+  savedSummary(jobs);
   $('search').placeholder = jobs ? '多词搜索，如 杭州 engineer' : '搜索公司、业务或产品';
   $('following').textContent = '我的关注 '+data.employers.filter(e=>follows.has(e.employerId)).length;
   $('changes').hidden = !jobs || (!changes.length && !pressed('changes'));
@@ -303,7 +334,11 @@ function render() {
     : items.length + ' 家公司 · 仅显示择木已核实的职位';
   if (!items.length) {
     selected=null;
-    list.append(el('p', pressed('following') && !follows.size ? '还没有关注公司。到「找公司」点击 ＋，下次回来就能看更新。' : jobs && !pressed('expired') && data.jobs.every(due) ?
+    list.append(el('p', jobs && pressed('saved') && !saved.size ? '还没有收藏职位。点击职位旁的 ☆ 即可收藏。' :
+      jobs && pressed('saved') && !data.jobs.some(j=>saved.has(j.id)) ? '本期没有可查看的收藏职位。' :
+      jobs && pressed('saved') && !data.jobs.some(j=>saved.has(j.id) && due(j)===pressed('expired')) ?
+        (pressed('expired')?'没有待复核的收藏职位。':'没有复核期内的收藏职位。') :
+      pressed('following') && !follows.size ? '还没有关注公司。到「找公司」点击 ＋，下次回来就能看更新。' : jobs && !pressed('expired') && data.jobs.every(due) ?
       '这份快照已到复核期。点击「待复核」查看历史岗位。' : '没有符合条件的记录，请调整筛选。','notice'));
     return;
   }

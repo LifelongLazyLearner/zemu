@@ -308,3 +308,6 @@ main { padding-top:30px; max-width:1480px }
   .save { min-width:30px }
   .wide { padding:8px 14px }
 }
+#savedInfo:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; background:var(--soft); color:var(--navy); border-radius:10px; padding:12px 14px; font-size:14px }
+#savedInfo small { flex-basis:100%; color:var(--muted) }
+#savedInfo button,.save-detail { cursor:pointer; color:var(--teal) }
