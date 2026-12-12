@@ -132,11 +132,18 @@ try {
       memory.set('zemu.public.v2','{');
       await list.children[0].onclick();
       assert.equal(list.children.length,1);
+      // Another tab edited preferences after the failed fetch.
+      const updated=[[d.employers[0].employerId,['job-read-elsewhere']]];
+      memory.set('zemu.follows.v1',JSON.stringify(updated));
+      memory.set('zemu.saved.v1',JSON.stringify(['saved-elsewhere']));
       offline.fetch=get;
       vm.runInContext('Date.now=()=>0',offline);
       await list.children[0].onclick();
       assert(!controls.tools.hidden);
       assert(!tabs[0].disabled);
+      assert.deepEqual(JSON.parse(memory.get('zemu.follows.v1')),updated);
+      assert(vm.runInContext("saved.has('saved-elsewhere')",offline));
+      assert.equal(vm.runInContext("JSON.stringify([...follows])",offline),JSON.stringify(updated));
       assert.deepEqual(JSON.parse(memory.get('zemu.public.v2')),d);
     }
     console.log('OK',mobile?'subpath/mobile':'root/desktop');

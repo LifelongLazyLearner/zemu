@@ -4,16 +4,12 @@ const mobile = matchMedia('(max-width:850px)');
 const key = 'zemu.saved.v1';
 const filters = {family:'职能', industry:'行业', seniority:'资历', workMode:'办公方式', ownership:'企业背景'};
 let employers, data, page = 'jobs', selected = null, saved = new Set();
-try { saved = new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch {}
 const follows = new Map();
 const memoryKey = 'zemu.follows.v1';
 const pageKey = 'zemu.view';
 try {
   const view = localStorage.getItem(pageKey);
   if (['companies','jobs'].includes(view)) page = view;
-  for (const [id, ids] of JSON.parse(localStorage.getItem(memoryKey) || '[]')) {
-    if (typeof id === 'string' && Array.isArray(ids)) follows.set(id, ids);
-  }
 } catch {}
 function remember(k, value) {
   try { localStorage.setItem(k, value); }
@@ -379,17 +375,23 @@ function refreshExpiry() {
     render();
   }
 }
-function syncLists({key:changed}) {
-  if (changed!==null && changed!==key && changed!==memoryKey) return;
+function readLists() {
   try {
     const ids=JSON.parse(localStorage.getItem(key) || '[]');
+    if (Array.isArray(ids) && ids.every(x=>typeof x==='string')) saved=new Set(ids);
+  } catch { /* Preserve the last readable list. */ }
+  try {
     const entries=JSON.parse(localStorage.getItem(memoryKey) || '[]');
-    if (!Array.isArray(ids) || !ids.every(x=>typeof x==='string') || !Array.isArray(entries) ||
-        !entries.every(x=>Array.isArray(x) && typeof x[0]==='string' && Array.isArray(x[1]))) return;
-    saved=new Set(ids);
+    if (!Array.isArray(entries) || !entries.every(x=>Array.isArray(x) && typeof x[0]==='string' &&
+        Array.isArray(x[1]) && x[1].every(id=>typeof id==='string'))) return false;
     follows.clear();
     for(const [id,items] of entries) follows.set(id,items);
-  } catch { return; }
+    return true;
+  } catch { return false; }
+}
+function syncLists({key:changed}) {
+  if (changed!==null && changed!==key && changed!==memoryKey) return;
+  readLists();
   render();
 }
 
@@ -410,14 +412,18 @@ async function start() {
     const e=employers.get(j.employerId);
     if(e) Object.assign(j,{company:e.name,industry:e.industry,ownership:e.ownership});
   }
-  if(data.schemaVersion===2) {
+  // Other tabs may have changed either list while the request was pending.
+  const readable=readLists();
+  if(data.schemaVersion===2 && readable) {
+    let migrated=false;
     for (const [id,keys] of follows) {
       const entry=data.employers.find(e=>e.name===id);
       if(entry && !follows.has(entry.employerId)) {
         follows.delete(id); follows.set(entry.employerId,keys);
+        migrated=true;
       }
     }
-    remember(memoryKey,JSON.stringify([...follows]));
+    if (migrated) remember(memoryKey,JSON.stringify([...follows]));
   }
   document.querySelectorAll('[data-page]').forEach(b=>b.disabled=false);
   $('date').textContent = '数据快照 ' + data.checkedAt.slice(0,10);
