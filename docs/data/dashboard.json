@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "checkedAt": "2026-12-12T06:47:13Z",
+  "checkedAt": "2026-12-12T11:12:19Z",
   "employers": [
     {
       "employerId": "pettichat",
@@ -295,7 +295,17 @@
       "audience": "建设 AI 训练平台和大规模数据基础设施的工程团队。",
       "source": "https://www.alluxio.io/",
       "checkedOn": "2026-12-11",
-      "careers": "https://www.alluxio.io/careers"
+      "careers": "https://www.alluxio.io/careers",
+      "channels": [
+        {
+          "channelId": "alluxio-lever",
+          "provider": "lever",
+          "boardToken": "alluxio",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "veeva",
@@ -2353,22 +2363,25 @@
         "上海"
       ],
       "pool": "local",
-      "mode": "办公方式未披露",
+      "mode": "上海现场办公 · 全职",
       "url": "https://careers.veeva.com/job/de53e456-9ab0-4aff-af62-78eea23877da/product-manager-shanghai-china/",
-      "reviewUntil": "2026-12-17T01:00:00Z",
+      "reviewUntil": "2026-12-19T03:00:00Z",
       "applyUrl": "https://jobs.lever.co/veeva/de53e456-9ab0-4aff-af62-78eea23877da/apply",
       "evidence": "https://careers.veeva.com/job/de53e456-9ab0-4aff-af62-78eea23877da/product-manager-shanghai-china/",
       "roleSummary": "负责产品全生命周期、战略与路线图，把客户需求转化为 PRD 和用户故事，推动 AI 能力、指标体系及跨职能交付，并对产品采用和业务结果负责。",
       "source": "official",
-      "verifiedAt": "2026-12-10",
+      "verifiedAt": "2026-12-12",
       "employerId": "veeva",
-      "workMode": "未披露",
+      "workMode": "现场",
       "seniority": "有经验",
       "experience": "至少 10 年软件产品管理经验",
       "workplaceEvidence": {
         "autonomy": "负责产品战略与路线图。",
-        "collaboration": "和质量保证团队共同定义验收标准。"
-      }
+        "collaboration": "和质量保证团队共同定义验收标准。",
+        "location": "申请页注明上海现场办公，未写明每周到岗天数。"
+      },
+      "employmentType": "full_time",
+      "requisitionId": "de53e456-9ab0-4aff-af62-78eea23877da"
     },
     {
       "id": "veeva-8ae64dee-34a9-4e69-84ef-b91bcde3f35f",
@@ -2378,22 +2391,25 @@
         "上海"
       ],
       "pool": "local",
-      "mode": "办公方式未披露",
+      "mode": "上海现场办公 · 全职",
       "url": "https://careers.veeva.com/job/8ae64dee-34a9-4e69-84ef-b91bcde3f35f/senior-product-manager-ai-agent-shanghai-china/",
-      "reviewUntil": "2026-12-17T01:00:00Z",
+      "reviewUntil": "2026-12-19T03:00:00Z",
       "applyUrl": "https://jobs.lever.co/veeva/8ae64dee-34a9-4e69-84ef-b91bcde3f35f/apply",
       "evidence": "https://careers.veeva.com/job/8ae64dee-34a9-4e69-84ef-b91bcde3f35f/senior-product-manager-ai-agent-shanghai-china/",
-      "roleSummary": "负责 AI Agent 用例、产品路线图与交付，设计人机协同流程和质量指标，协调工程、客户与上市团队，推动客户采用并对产品效果负责。",
+      "roleSummary": "负责生命科学行业 CRM 的 AI Agent 功能，决定哪些工作交给 Agent、何时需要人工介入，以及如何处理异常。用准确率、任务完成率和客户采用情况衡量效果。",
       "source": "official",
-      "verifiedAt": "2026-12-10",
+      "verifiedAt": "2026-12-12",
       "employerId": "veeva",
-      "workMode": "未披露",
+      "workMode": "现场",
       "seniority": "资深",
       "experience": "至少 5 年数字产品经验，其中要求至少 2 年专职 AI 产品团队经验",
       "workplaceEvidence": {
         "autonomy": "主导 AI Agent 的产品定义和交付。",
-        "collaboration": "协调工程、客户和市场团队。"
-      }
+        "collaboration": "与工程、质量保证团队及客户共同交付，独立主持客户需求访谈。",
+        "location": "申请页注明上海现场办公，未写明每周到岗天数。"
+      },
+      "employmentType": "full_time",
+      "requisitionId": "8ae64dee-34a9-4e69-84ef-b91bcde3f35f"
     },
     {
       "id": "copula-ai-platform-pm",
@@ -2809,6 +2825,60 @@
       "workplaceEvidence": {
         "autonomy": "独立推进技术采购并参与或主导合同谈判。"
       }
+    },
+    {
+      "id": "alluxio-45aef5a1-d760-4677-8c44-1602a8cc024c",
+      "employerId": "alluxio",
+      "title": "高级客户经理",
+      "family": "销售合作",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "上海现场办公",
+      "workMode": "现场",
+      "seniority": "资深",
+      "employmentType": "regular",
+      "requisitionId": "45aef5a1-d760-4677-8c44-1602a8cc024c",
+      "url": "https://jobs.lever.co/alluxio/45aef5a1-d760-4677-8c44-1602a8cc024c",
+      "applyUrl": "https://jobs.lever.co/alluxio/45aef5a1-d760-4677-8c44-1602a8cc024c/apply",
+      "evidence": "https://jobs.lever.co/alluxio/45aef5a1-d760-4677-8c44-1602a8cc024c",
+      "roleSummary": "面向中国大型企业开拓数据平台业务，制定区域销售计划，开发新客户并扩大现有客户的采购。需要与数据平台及机器学习团队负责人讨论业务需求。",
+      "experience": "至少 5 年中国市场企业软件销售经验，需熟练使用 Salesforce。",
+      "workplaceEvidence": {
+        "location": "上海现场办公，未注明工时。",
+        "autonomy": "制定销售策略和执行计划，负责目标客户的收入增长。"
+      },
+      "source": "official",
+      "verifiedAt": "2026-12-12",
+      "reviewUntil": "2026-12-19T07:00:00Z"
+    },
+    {
+      "id": "alluxio-67793de5-7e03-4c72-9375-219d24d60d48",
+      "employerId": "alluxio",
+      "title": "Staff Software Engineer-Distributed System Development（Beijing/Shanghai）",
+      "family": "工程",
+      "cities": [
+        "上海"
+      ],
+      "pool": "local",
+      "mode": "北京或上海现场办公",
+      "workMode": "现场",
+      "seniority": "资深",
+      "employmentType": "regular",
+      "requisitionId": "67793de5-7e03-4c72-9375-219d24d60d48",
+      "url": "https://jobs.lever.co/alluxio/67793de5-7e03-4c72-9375-219d24d60d48",
+      "applyUrl": "https://jobs.lever.co/alluxio/67793de5-7e03-4c72-9375-219d24d60d48/apply",
+      "evidence": "https://jobs.lever.co/alluxio/67793de5-7e03-4c72-9375-219d24d60d48",
+      "roleSummary": "与产品管理团队一起推进分布式数据服务的架构设计，带领团队把缓存、并发和高可用方案落地到千节点规模的系统。",
+      "experience": "要求有 1 至 2 年或以上技术负责人经历，能用英语进行书面和口头沟通。",
+      "workplaceEvidence": {
+        "location": "北京或上海现场办公，未注明工时。",
+        "autonomy": "参与产品架构设计，带领团队从方案构思走到交付。"
+      },
+      "source": "official",
+      "verifiedAt": "2026-12-12",
+      "reviewUntil": "2026-12-19T07:00:00Z"
     }
   ]
 }
