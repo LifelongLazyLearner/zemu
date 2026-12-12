@@ -104,6 +104,27 @@ try {
     reset.onclick();
     assert.equal(ctx.window.location.hash,'');
     if (d.jobs.length) {
+      // An expanded employer should stay open while comparing and saving jobs.
+      vm.runInContext(`data.jobs.push(...['first','second'].map(id=>({...data.jobs[0],id:'group-'+id,
+        employerId:'test-group',title:'Comparison '+id})));render()`,ctx);
+      const groupRow=()=>list.children.find(row=>row.children[1]?.children[0]?.textContent.startsWith('Comparison '));
+      const expanded=()=>groupRow().children.find(node=>node.className==='similar');
+      const firstTitle=groupRow().children[1].children[0].textContent;
+      expanded().open=true;
+      expanded().children[1].children[0].onclick();
+      assert(expanded().open);
+      assert.equal(expanded().children[1].children[0].textContent,'★');
+      expanded().children[1].children[1].onclick();
+      events.storage({key:'zemu.saved.v1'});
+      assert(expanded().open);
+      assert.equal(groupRow().children[1].children[0].textContent,firstTitle);
+      assert.equal(detail.hidden,false);
+      expanded().children[1].children[0].onclick();
+      expanded().open=false;
+      events.storage({key:'zemu.saved.v1'});
+      assert(!expanded().open);
+      vm.runInContext('data.jobs.splice(-2)',ctx);
+      reset.onclick();
       // Exercise the input handler, including normalization and splitting.
       vm.runInContext(`data.jobs.push({...data.jobs[0],id:'fixture',title:'Fixture Back-end Engineer',cities:['杭州']})`,ctx);
       for (const query of ['fixture  杭州\tengineer','fixture　hangzhou 工程师','fixture back-end','fixture back end','fixture back‑end']) {

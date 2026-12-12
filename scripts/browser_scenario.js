@@ -48,6 +48,22 @@
       Date.now=()=>0;
       window.dispatchEvent(new Event('pageshow'));
     }
+    click('#reset');
+    if (find('.similar')) {
+      stage('compare');
+      click('.similar summary');
+      const title=find('.similar .job-main h3').textContent;
+      click('.similar .save');
+      check(find('.similar').open && find('.similar .save').getAttribute('aria-pressed')==='true');
+      click('.similar .job-main');
+      window.dispatchEvent(new StorageEvent('storage',{key:'zemu.saved.v1'}));
+      check(find('.similar').open && find('.similar .job-main h3').textContent===title);
+      check(find('#detail h2').textContent===title);
+      if(view==='phone') click('#detail .close');
+      click('.similar .save');
+      check(find('.similar').open && find('.similar .save').getAttribute('aria-pressed')==='false');
+      widthOK();
+    }
     stage('companies');
     click('[data-page=companies]');
     check(!find('#hiring').hidden);
