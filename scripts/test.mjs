@@ -186,9 +186,15 @@ try {
       info.children[1].onclick();
       assert.equal(expired.getAttribute('aria-pressed'),'false');
       list.children[0].children[1].onclick();
+      detail.scrollTop=119;
+      memory.set('zemu.saved.v1',JSON.stringify([testId,'missing-private-id','second-tab']));
+      events.storage({key:'zemu.saved.v1'});
+      assert.equal(detail.hidden,false);
+      assert.equal(detail.scrollTop,119);
+      assert.match(info.children[0].textContent,/本期未收录 2/);
       const remove=detail.children.find(e=>e.textContent==='★ 取消收藏');
       remove.onclick();
-      assert.deepEqual(JSON.parse(memory.get('zemu.saved.v1')),['missing-private-id']);
+      assert.deepEqual(JSON.parse(memory.get('zemu.saved.v1')),['missing-private-id','second-tab']);
       assert(detail.hidden);
       reset.onclick();
       assert(info.hidden);

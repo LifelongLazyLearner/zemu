@@ -23,9 +23,7 @@ function followButton(e,compact=false) {
   const b = button(compact ? (has?'✓':'＋') : (has?'✓ 已关注':'＋ 关注公司'), () => {
     if (has) follows.delete(id); else follows.set(id, currentIds(id));
     remember(memoryKey,JSON.stringify([...follows]));
-    const keep = selected && !$('detail').hidden;
-    render();
-    if (keep && mobile.matches && selected) details(selected);
+    refreshReading(compact?null:'.follow');
   },compact?'save':'pill follow');
   b.setAttribute('aria-label',(has?'取消关注 ':'关注 ')+e.name);
   b.setAttribute('aria-pressed',String(has));
@@ -170,19 +168,24 @@ function closeDetail() {
   $('detail').hidden = true;
   $('list').querySelector('.selected .job-main')?.focus({preventScroll:true});
 }
+// Keep an open detail only if the same record still passes all filters.
+function refreshReading(focusSelector=null) {
+  const drawer=$('detail');
+  const reading=drawer.hidden?null:selected;
+  const top=drawer.scrollTop;
+  render();
+  if (!reading || selected!==reading) return;
+  if (mobile.matches) details(reading);
+  drawer.scrollTop=top;
+  if (focusSelector) drawer.querySelector(focusSelector)?.focus({preventScroll:true});
+}
 function saveButton(item,compact=false) {
   const has=saved.has(item.id);
   const label=has?'取消收藏':'收藏';
   const star=button((has?'★':'☆')+(compact?'':' '+label), () => {
     if (has) saved.delete(item.id); else saved.add(item.id);
     remember(key,JSON.stringify([...saved]));
-    const top=$('detail').scrollTop;
-    render();
-    if (!compact && selected===item) {
-      if (mobile.matches) details(item);
-      $('detail').scrollTop=top;
-      $('detail').querySelector('.save-detail')?.focus({preventScroll:true});
-    }
+    refreshReading(compact?null:'.save-detail');
   },compact?'save':'pill save-detail');
   star.setAttribute('aria-label',label+' '+item.title);
   star.setAttribute('aria-pressed',String(has));
@@ -483,8 +486,8 @@ function unavailable() {
 function refreshExpiry() {
   if (data.jobs.some(j=>j.pastDue!==due(j))) {
     for(const j of data.jobs) j.pastDue=due(j);
-    $('detail').replaceChildren();
-    render();
+    refreshReading();
+    if ($('detail').hidden) $('detail').replaceChildren();
   }
 }
 function readLists() {
@@ -504,7 +507,7 @@ function readLists() {
 function syncLists({key:changed}) {
   if (changed!==null && changed!==key && changed!==memoryKey) return;
   readLists();
-  render();
+  refreshReading();
 }
 
 async function start() {
