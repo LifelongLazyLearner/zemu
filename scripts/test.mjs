@@ -36,7 +36,7 @@ try {
     const js=await (await get('./app.js')).text();
     const d=await (await get('./data/dashboard.json')).json();
     const memory=new Map(), events={};
-    const ctx=vm.createContext({URL,document:{getElementById:k=>controls[k],createElement:()=>new Element(),
+    const ctx=vm.createContext({URL,setInterval(fn,ms){assert.equal(ms,300000);events.tick=fn;},document:{getElementById:k=>controls[k],createElement:()=>new Element(),
       querySelectorAll:()=>tabs,addEventListener(){}},Option:Element,
       window:{scrollTo(){},location:{hash:'',pathname:'/',search:''},
         history:{replaceState(){ctx.window.location.hash='';}},addEventListener(k,f){events[k]=f;}},
@@ -104,6 +104,41 @@ try {
     reset.onclick();
     assert.equal(ctx.window.location.hash,'');
     tabs[2].onclick();assert.equal(list.children.length,4);
+    if(d.schemaVersion===2 && d.jobs.length){
+      tabs[0].onclick();
+      memory.set('zemu.saved.v1',JSON.stringify(['shared']));
+      events.storage({key:'zemu.saved.v1'});
+      assert(vm.runInContext("saved.has('shared')",ctx));
+      vm.runInContext('Date.now=()=>Infinity',ctx);
+      events.tick();
+      assert.equal(controls.expired.textContent,'待复核 '+d.jobs.length);
+      assert(detail.hidden);
+      vm.runInContext('Date.now=()=>0',ctx);
+      const cache=memory.get('zemu.public.v2');
+      assert.deepEqual(JSON.parse(cache),d);
+      const offline=vm.createContext({...ctx,fetch:async(path,opts)=>{
+        assert.equal(opts.cache,'no-cache');
+        return {ok:false,status:503};
+      }});
+      await vm.runInContext(js,offline);
+      assert.equal(list.children.length,2);
+      assert.equal(list.children[0].textContent,'重新加载');
+      list.children[1].onclick();
+      assert.match(controls.title.textContent,/历史快照/);
+      assert.equal(list.children.length,d.jobs.length+1);
+      assert(!JSON.stringify(list.children).includes('前往申请'));
+      assert(!JSON.stringify(list.children).includes('"href"'));
+      assert.equal(memory.get('zemu.public.v2'),cache);
+      memory.set('zemu.public.v2','{');
+      await list.children[0].onclick();
+      assert.equal(list.children.length,1);
+      offline.fetch=get;
+      vm.runInContext('Date.now=()=>0',offline);
+      await list.children[0].onclick();
+      assert(!controls.tools.hidden);
+      assert(!tabs[0].disabled);
+      assert.deepEqual(JSON.parse(memory.get('zemu.public.v2')),d);
+    }
     console.log('OK',mobile?'subpath/mobile':'root/desktop');
   }
 } finally { server.close(); }
