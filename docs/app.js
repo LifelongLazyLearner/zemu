@@ -25,7 +25,13 @@ function remember(k, value) {
   }
   persisted(k);
 }
-const activeFor = id => data.jobs.filter(j=>j.employerId===id && !due(j));
+function rolesFor(id) {
+  const current=[], pending=[];
+  for (const job of data.jobs) {
+    if (job.employerId===id) (due(job)?pending:current).push(job);
+  }
+  return {current,pending};
+}
 const currentIds = id => data.jobs.filter(j=>j.employerId===id).map(j=>j.id);
 const isNew = j => follows.has(j.employerId) && !follows.get(j.employerId).includes(j.id) && !due(j);
 function followButton(e,compact=false) {
@@ -114,12 +120,16 @@ function details(item) {
     d.append(el('h2', item.name));
     profile(d, item);
 
-    const jobs = activeFor(item.employerId);
-    d.append(section('相关岗位', jobs.length ? '选择职位查看详情' : '暂无已核实职位。关注后再次打开择木，可查看这家公司新收录的职位。'));
+    const {current,pending}=rolesFor(item.employerId);
+    const roleButton = j => button((isNew(j)?'新收录 · ':'')+j.title, () => {
+      page = 'jobs'; reset(); selected = j;
+      $('expired').setAttribute('aria-pressed',String(due(j)));
+      render(); details(j); d.focus();
+    }, 'pill');
+    if (current.length) d.append(el('h3','复核期内'), ...current.map(roleButton));
+    if (pending.length) d.append(section('待复核','这些职位是否仍在招聘，请查看雇主原文。'), ...pending.map(roleButton));
+    if (!current.length && !pending.length) d.append(section('相关岗位','择木暂未收录这家公司的职位。'));
     if (follows.has(item.employerId) && !temporary.has(memoryKey)) d.append(el('p','关注保存在此浏览器。下次打开「找职位」可查看关注动态。','highlight'));
-    for (const j of jobs) d.append(button((isNew(j)?'新收录 · ':'')+j.title, () => {
-      page = 'jobs'; reset(); selected = j; render(); details(j); d.focus();
-    }, 'pill'));
     return;
   }
   const j = item;
@@ -265,9 +275,11 @@ function row(item) {
     meta.append(el('strong', places(item)), item.verifiedAt);
   }
   else {
-    const jobs=activeFor(item.employerId), updates=jobs.filter(isNew).length;
+    const {current,pending}=rolesFor(item.employerId), updates=current.filter(isNew).length;
     if(updates) meta.append(el('b',updates+' 条新收录'));
-    meta.append(jobs.length?jobs.length+' 个职位':'暂无已核实职位');
+    if (current.length) meta.append(el('span','复核期内 '+current.length));
+    if (pending.length) meta.append(el('span','待复核 '+pending.length));
+    if (!current.length && !pending.length) meta.append('暂未收录职位');
   }
   r.append(open, meta);
   return r;
@@ -362,7 +374,7 @@ function render() {
     for (const [title, body] of [
       ['范围','面向准备回国和已经回国的求职者，优先杭州和中国大陆可远程职位，也看上海。按团队职责筛选，收录研发、专业职能和独立创业团队。暂不收录实习、独立合同工、人力外包或产线倒班岗位。'],
       ['证据','工作方式以具体岗位的原文为准。企业背景不能说明工时、管理风格或福利。公司入档不代表正在招聘。'],
-      ['时效','页面读取已提交的数据快照。超过内部复核期限的岗位移入待复核，雇主未必已停止招聘。'],
+      ['时效','「复核期内」表示上次核查时可以申请。「待复核」表示已到下次核查时间。申请前请以雇主原文为准。'],
       ['收藏与隐私','搜索和筛选在浏览器内完成。收藏、关注、已读状态和上次入口仅保存在当前浏览器。关注后再次打开网站，点击找职位中的关注动态，查看上次标记已读后新收录的岗位。没有后台推送。网站托管服务可能记录访问请求。点击外链后适用对方的隐私政策。']
     ]) list.append(section(title,body));
     return;
@@ -393,7 +405,7 @@ function render() {
     Number(hiring.has(b.employerId))-Number(hiring.has(a.employerId)));
   $('expired').textContent = '待复核 ' + data.jobs.filter(due).length;
   $('sub').textContent = jobs ? items.length + (pressed('expired') ? ' 个待复核岗位 · 在招状态待确认' : ' 个复核期内职位')
-    : items.length + ' 家公司 · 仅显示择木已核实的职位';
+    : items.length + ' 家公司 · 仅统计择木收录的职位';
   if (remoteOnly) $('intro').textContent='仅显示明确支持中国大陆远程办公的职位。限定通勤范围的职位可按城市查找。';
   if (!items.length) {
     selected=null;
