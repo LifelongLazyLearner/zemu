@@ -242,6 +242,8 @@ function row(item) {
   return r;
 }
 let visibleUpdates=[];
+const filterNames={...filters, city:'地区', hiring:'收录状态'};
+let unavailableFilters=[];
 const normalize = value => value.normalize('NFKC').toLowerCase().trim();
 const synonyms = [
   '杭州 hangzhou', '上海 shanghai', '远程 remote', '混合 hybrid', '英文 英语 english',
@@ -304,6 +306,17 @@ function render() {
   const list = $('list');
   list.className = rules ? 'wide' : '';
   list.replaceChildren();
+  $('share').disabled=unavailableFilters.length>0;
+  if (unavailableFilters.length) {
+    // Never silently broaden an old shared search or display raw URL values.
+    selected=null;
+    visibleUpdates=[];
+    $('detail').replaceChildren();
+    $('sub').textContent='分享条件未完整恢复';
+    list.append(el('p','链接中的'+unavailableFilters.map(k=>filterNames[k]).join('、')+'选项在当前列表中不可用。请重新选择，或跳过这些条件。','notice'),
+      button('跳过失效条件并查看结果',()=>{ clearTopic(); render(); $('search').focus(); },'pill'));
+    return;
+  }
   if (rules) {
     $('sub').textContent = '每条记录可回到原始来源。请在投递前确认最新状态。';
     for (const [title, body] of [
@@ -382,7 +395,8 @@ function render() {
   }
   if (selected && !mobile.matches) details(selected);
 }
-function clearTopic() {
+function clearTopic(changed) {
+  unavailableFilters=changed ? unavailableFilters.filter(k=>k!==changed) : [];
   if (window.location.hash.startsWith('#filters:') || ['#hangzhou','#remote-china'].includes(window.location.hash)) {
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
@@ -419,6 +433,7 @@ async function copyFilters() {
 // Topic links override the starting view for this visit only.
 function openTopic() {
   const hash = window.location.hash;
+  unavailableFilters=[];
   if (hash.startsWith('#filters:') && hash.length<=2048) {
     const params=new URLSearchParams(hash.slice(9));
     const view=params.get('view');
@@ -429,7 +444,9 @@ function openTopic() {
     render();
     for(const k of shareKeys(view)) {
       const value=params.get(k);
-      if(value && [...$(k).children].some(option=>option.value===value)) $(k).value=value;
+      if(!value) continue;
+      if([...$(k).children].some(option=>option.value===value)) $(k).value=value;
+      else unavailableFilters.push(k);
     }
     return;
   }
@@ -558,7 +575,7 @@ async function start() {
     page = b.dataset.page; if(page!=='rules') remember(pageKey,page); reset(); render(); window.scrollTo(0,0);
   });
   $('search').oninput=render;
-  for(const k of ['city','hiring',...Object.keys(filters)]) $(k).oninput=()=>{ clearTopic(); render(); };
+  for(const k of ['city','hiring',...Object.keys(filters)]) $(k).oninput=()=>{ clearTopic(k); render(); };
   for (const id of ['saved','expired','changes','following']) $(id).onclick = () => {
     $(id).setAttribute('aria-pressed', String(!pressed(id)));
     if(id==='changes' && pressed(id)) $('expired').setAttribute('aria-pressed','false');
