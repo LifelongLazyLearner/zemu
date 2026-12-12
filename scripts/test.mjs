@@ -36,9 +36,9 @@ try {
     const js=await (await get('./app.js')).text();
     const d=await (await get('./data/dashboard.json')).json();
     const memory=new Map(), events={};
-    const ctx=vm.createContext({URL,setInterval(fn,ms){assert.equal(ms,300000);events.tick=fn;},document:{getElementById:k=>controls[k],createElement:()=>new Element(),
-      querySelectorAll:()=>tabs,addEventListener(){}},Option:Element,
-      window:{scrollTo(){},location:{hash:'',pathname:'/',search:''},
+    const ctx=vm.createContext({URL,URLSearchParams,setInterval(fn,ms){assert.equal(ms,300000);events.tick=fn;},document:{getElementById:k=>controls[k],createElement:()=>new Element(),
+      querySelectorAll:()=>tabs,addEventListener(){}},Option:class extends Element {constructor(label,value){super();this.value=value;}},
+      window:{scrollTo(){},location:{href:base+'?private=1',hash:'',pathname:'/',search:''},
         history:{replaceState(){ctx.window.location.hash='';}},addEventListener(k,f){events[k]=f;}},
       matchMedia:()=>({matches:mobile,addEventListener(){}}),fetch:get,localStorage:{getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)},console});
     vm.runInContext('Date.now=()=>0',ctx);
@@ -103,6 +103,21 @@ try {
     }
     reset.onclick();
     assert.equal(ctx.window.location.hash,'');
+    const match=q=>vm.runInContext('matches(searchIndex({name:"Apple",title:"Software Engineer",cities:["杭州"]}),'+JSON.stringify(q)+')',ctx);
+    assert(match(['苹果','hangzhou','软件']));
+    assert(!match(['苹果','上海']));
+    assert(!match(['ai']));
+    city.value='remote'; search.value='private';
+    const shared=new URL(vm.runInContext('shareURL()',ctx));
+    assert.equal(shared.pathname,new URL(base).pathname);
+    assert(!shared.href.includes('private'));
+    ctx.window.location.hash=shared.hash+'&saved=yes&family=unknown';
+    events.hashchange();
+    assert.equal(city.value,'remote');
+    assert.equal(search.value,'');
+    assert.equal(controls.family.value,'');
+    assert.equal(saved.getAttribute('aria-pressed'),'false');
+    reset.onclick();
     tabs[2].onclick();assert.equal(list.children.length,4);
     if(d.schemaVersion===2 && d.jobs.length){
       tabs[0].onclick();

@@ -209,7 +209,35 @@ function row(item) {
   return r;
 }
 let visibleUpdates=[];
+const normalize = value => value.normalize('NFKC').toLowerCase().trim();
+const synonyms = [
+  '杭州 hangzhou', '上海 shanghai', '远程 remote', '混合 hybrid', '英文 英语 english',
+  '苹果 apple', '亚马逊 amazon', '爱彼迎 airbnb', '博世 bosch', '道富 state-street',
+  '工程师 engineer engineering', '软件 software', '设计师 designer', '市场营销 marketing',
+  '财务 finance', '供应链 supply-chain', '运营 operations', '招聘 recruiting',
+  '数据 data', '法务 legal', '采购 procurement', '销售 sales', '人力资源 hr',
+  '名义雇主 eor', '产品经理 pm product-manager', '产品 product', '机器学习 ml', '人工智能 ai'
+].map(group=>group.split(' '));
+const aliases = new Map(synonyms.flatMap(group=>group.map(term=>[term,group])));
+function searchIndex(x) {
+  const text=normalize([x.company,x.name,x.title,x.family,x.mode,x.roleSummary,x.product,x.audience,
+    x.legalName,x.industry,x.seniority,x.ownership,x.workMode,...(x.cities||[]),
+    x.pool==='remote'?'远程':'',...Object.values(x.workplaceEvidence||{})].join(' '));
+  return {text, words:new Set(text.match(/[a-z0-9]+/g)||[])};
+}
+function matches(index, terms) {
+  return terms.every(term=>(aliases.get(term)||[term]).some(word=>{
+    if (aliases.has(word) && /^[a-z]+$/.test(word)) return index.words.has(word);
+    return index.text.includes(word.replaceAll('-', ' '));
+  }));
+}
+const indexes=new WeakMap();
+function searchable(item) {
+  if (!indexes.has(item)) indexes.set(item,searchIndex(item));
+  return indexes.get(item);
+}
 function render() {
+  $('shareStatus').hidden=true;
   const jobs = page === 'jobs', rules = page === 'rules';
   document.querySelectorAll('[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === page));
   $('title').textContent = rules?'规则与来源':'回国工作，也能保留你喜欢的工作方式。';
@@ -217,7 +245,7 @@ function render() {
   const changes=data.jobs.filter(isNew);
   const hiring = new Set(data.jobs.filter(j=>!due(j)).map(j=>j.employerId));
   $('tools').hidden = rules;
-  $('search').placeholder = jobs ? '搜索公司、职位或关键词' : '搜索公司、业务或产品';
+  $('search').placeholder = jobs ? '多词搜索，如 杭州 engineer' : '搜索公司、业务或产品';
   $('following').textContent = '我的关注 '+data.employers.filter(e=>follows.has(e.employerId)).length;
   $('changes').hidden = !jobs || (!changes.length && !pressed('changes'));
   $('changes').textContent = '关注动态 '+changes.length;
@@ -249,7 +277,8 @@ function render() {
     ]) list.append(section(title,body));
     return;
   }
-  const q = $('search').value.trim().toLowerCase();
+  const q = normalize($('search').value);
+  const terms = [...new Set(q.split(/\s+/))];
   const all = jobs ? data.jobs : data.employers;
   const items = all.filter(x => {
     if (jobs && (due(x) !== pressed('expired') || (pressed('saved') && !saved.has(x.id)))) return false;
@@ -259,8 +288,7 @@ function render() {
     const city = $('city').value;
     if (jobs && city && !(city === 'remote' ? x.pool === 'remote' : x.cities.includes(city))) return false;
     for(const k of Object.keys(filters)) if($(k).value && x[k]!==$(k).value) return false;
-    return [x.company,x.name,x.title,x.family,x.mode,x.roleSummary,x.product,x.audience,x.legalName,x.industry,x.seniority,x.ownership,x.workMode,...Object.values(x.workplaceEvidence||{})]
-      .join(' ').toLowerCase().includes(q);
+    return !q || matches(searchable(x),terms);
   });
   visibleUpdates=jobs?items.filter(isNew):[];
   $('markRead').hidden = !pressed('changes') || !visibleUpdates.length;
@@ -305,7 +333,7 @@ function render() {
   if (selected && !mobile.matches) details(selected);
 }
 function clearTopic() {
-  if (['#hangzhou','#remote-china'].includes(window.location.hash)) {
+  if (window.location.hash.startsWith('#filters:') || ['#hangzhou','#remote-china'].includes(window.location.hash)) {
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
 }
@@ -315,9 +343,46 @@ function reset(keepTopic = false) {
   for (const id of ['search','city','hiring',...Object.keys(filters)]) $(id).value = '';
   for (const id of ['saved','expired','changes','following']) $(id).setAttribute('aria-pressed','false');
 }
+// Share only public dropdowns. Never copy input text or browser preferences.
+const shareKeys = view => view==='jobs' ? ['city',...Object.keys(filters)] : ['hiring','industry','ownership'];
+function shareURL() {
+  const url=new URL(window.location.href);
+  url.search='';
+  url.hash='';
+  const params=new URLSearchParams({view:page});
+  for(const k of shareKeys(page)) if($(k).value) params.set(k,$(k).value);
+  url.hash='filters:'+params;
+  return url.href;
+}
+async function copyFilters() {
+  const link=shareURL(), status=$('shareStatus');
+  try {
+    await navigator.clipboard.writeText(link);
+    status.textContent='已复制，仅包含当前页面和下拉筛选项。';
+  } catch {
+    const a=el('a','长按或右键复制筛选链接');
+    a.href=link;
+    status.replaceChildren(a);
+  }
+  status.hidden=false;
+}
 // Topic links override the starting view for this visit only.
 function openTopic() {
   const hash = window.location.hash;
+  if (hash.startsWith('#filters:') && hash.length<=2048) {
+    const params=new URLSearchParams(hash.slice(9));
+    const view=params.get('view');
+    if (!['companies','jobs'].includes(view)) return;
+    page=view;
+    reset(true);
+    // Populate this view's available options before restoring shared values.
+    render();
+    for(const k of shareKeys(view)) {
+      const value=params.get(k);
+      if(value && [...$(k).children].some(option=>option.value===value)) $(k).value=value;
+    }
+    return;
+  }
   if (hash !== '#hangzhou' && hash !== '#remote-china') return;
   page = 'jobs';
   reset(true);
@@ -442,14 +507,15 @@ async function start() {
   document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => {
     page = b.dataset.page; if(page!=='rules') remember(pageKey,page); reset(); render(); window.scrollTo(0,0);
   });
-  for (const id of ['search','hiring',...Object.keys(filters)]) $(id).oninput = render;
-  $('city').oninput = () => { clearTopic(); render(); };
+  $('search').oninput=render;
+  for(const k of ['city','hiring',...Object.keys(filters)]) $(k).oninput=()=>{ clearTopic(); render(); };
   for (const id of ['saved','expired','changes','following']) $(id).onclick = () => {
     $(id).setAttribute('aria-pressed', String(!pressed(id)));
     if(id==='changes' && pressed(id)) $('expired').setAttribute('aria-pressed','false');
     if(id==='expired' && pressed(id)) $('changes').setAttribute('aria-pressed','false');
     render();
   };
+  $('share').onclick=copyFilters;
   $('reset').onclick = () => { reset(); render(); };
   for (const j of data.jobs) j.pastDue=due(j);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshExpiry(); });
