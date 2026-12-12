@@ -64,6 +64,19 @@
       check(find('.similar').open && find('.similar .save').getAttribute('aria-pressed')==='false');
       widthOK();
     }
+    stage('remote-search');
+    const city=find('#city'), search=find('#search');
+    city.value='remote';
+    city.dispatchEvent(new Event('input'));
+    const remoteResults=find('#list').innerText;
+    click('#reset');
+    for (const query of ['China remote','中国大陆 远程办公']) {
+      search.value=query;
+      search.dispatchEvent(new Event('input'));
+      check(find('#list').innerText===remoteResults);
+      widthOK();
+    }
+    click('#reset');
     stage('companies');
     click('[data-page=companies]');
     check(!find('#hiring').hidden);
