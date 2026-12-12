@@ -435,6 +435,26 @@ def previous_state(path):
     raise SystemExit('Invalid board history. Recovery required from a trusted main snapshot.')
 
 
+def failure_code(error):
+    # Only bounded diagnostics. Provider text and raw exception messages stay private.
+    if isinstance(error, TimeoutError):
+        return 'timeout'
+    if isinstance(error, OSError):
+        return 'network'
+    if isinstance(error, BoardError):
+        reason = str(error)
+        if re.fullmatch(r'http-[1-5][0-9]{2}', reason):
+            return reason
+        if reason in ('blocked-address', 'unreviewed-host', 'oversized', 'check-content'):
+            return reason
+        return {'repeated posting identifier or page': 'duplicate-page-or-id',
+                'page limit reached': 'page-limit', 'changing board': 'changing-board',
+                'missing page': 'missing-page'}.get(reason, 'invalid-response')
+    if isinstance(error, (json.JSONDecodeError, UnicodeDecodeError)):
+        return 'decode'
+    return 'unknown'
+
+
 def monitor(data, prior, now, fetch=read):
     boards = channels(data)
     if not boards:
@@ -449,9 +469,11 @@ def monitor(data, prior, now, fetch=read):
         previous = prior.get(name, {})
         try:
             rows = pages(kind, board, fetch)
-        except Exception:
-            rows = None
-        state[name], events = update(previous, rows, now, key, fetch, budget)
+        except Exception as error:
+            state[name], events = update(previous, None, now, key, fetch, budget)
+            events['failure-' + failure_code(error)] += 1
+        else:
+            state[name], events = update(previous, rows, now, key, fetch, budget)
         fails = state[name]['failures']
         if fails == 3:
             events['repeated-failure'] += 1
