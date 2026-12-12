@@ -179,6 +179,29 @@ class Monitor(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.pages('lever','co',lambda url:lever)
 
+    @patch.object(m, 'PAGE', 1)
+    @patch.object(m.time, 'sleep')
+    def test_lever_timeout_budget(self, sleep):
+        row = [dict(id='a', text='Lab', categories={'location':'Shanghai'})]
+        fetch = unittest.mock.Mock(side_effect=[row, TimeoutError(), []])
+        self.assertEqual(len(m.pages('lever', 'co', fetch)), 1)
+        self.assertEqual(fetch.call_args_list[1], fetch.call_args_list[2])
+        sleep.assert_called_once_with(2)
+        # A later page cannot consume another retry or publish a partial result.
+        fetch = unittest.mock.Mock(side_effect=[TimeoutError(), row, TimeoutError(), []])
+        with self.assertRaises(TimeoutError):
+            m.pages('lever', 'co', fetch)
+        self.assertEqual(fetch.call_count, 3)
+        for error in [m.BoardError('http-429'), m.BoardError('http-403')]:
+            fetch = unittest.mock.Mock(side_effect=error)
+            with self.assertRaises(m.BoardError):
+                m.pages('lever', 'co', fetch)
+            fetch.assert_called_once()
+        fetch = unittest.mock.Mock(side_effect=TimeoutError())
+        with self.assertRaises(TimeoutError):
+            m.pages('greenhouse', 'co', fetch)
+        fetch.assert_called_once()
+
     def test_lever_section_edits(self):
         job = dict(id='abc', text='Developer', categories={'location':'Shanghai'},
                    descriptionPlain='', lists=[dict(text='Requirements',content='Two years')])

@@ -137,13 +137,22 @@ def pages(kind, board, fetch=read):
         raise BoardError('bad board')
     root = API[kind].format(board)
     rows, seen, total = [], set(), None
+    retry_timeout = kind == 'lever'
     for _ in range(MAX_PAGES):
         url = root
         if kind == 'lever':
             url += f'?mode=json&skip={len(rows)}&limit={PAGE}'
         if kind == 'smartrecruiters':
             url += f'?offset={len(rows)}&limit={PAGE}'
-        doc = fetch(url)
+        try:
+            doc = fetch(url)
+        except TimeoutError:
+            # One extra GET per Lever board, not per page. Never retry HTTP denials.
+            if not retry_timeout:
+                raise
+            retry_timeout = False
+            time.sleep(2)
+            doc = fetch(url)
         if kind != 'lever' and not isinstance(doc, dict):
             raise BoardError('invalid response')
         if kind == 'smartrecruiters':
