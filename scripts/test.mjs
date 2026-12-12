@@ -152,7 +152,7 @@ try {
       vm.runInContext(`data.jobs.push(
         {...data.jobs[0],id:'local-only',roleSummary:'test',workplaceEvidence:{},title:'TestRole',pool:'local',mode:'不支持远程',workMode:'现场'},
         {...data.jobs[0],id:'hybrid',roleSummary:'test',workplaceEvidence:{},title:'TestRole',pool:'local',mode:'远程 / 混合',workMode:'通勤圈限制'},
-        {...data.jobs[0],id:'remote-only',cities:['中国'],roleSummary:'test',workplaceEvidence:{},title:'TestRole',pool:'remote',mode:'异地办公',workMode:'远程'}
+        {...data.jobs[0],id:'remote-only',employerId:'unfollowed-fixture',cities:['中国'],roleSummary:'test',workplaceEvidence:{},title:'TestRole',pool:'remote',mode:'异地办公',workMode:'远程'}
       )`,ctx);
       for (const [q,n] of [['testrole remote',1],['远程 testrole',1],
         ['中国大陆 远程办公 testrole',1],['testrole China remote',1],['mainland China remote testrole',1],
@@ -171,7 +171,30 @@ try {
       assert.equal(city.value,'');
       assert.equal(search.value,'testrole remote');
       assert.equal(controls.sub.textContent,'1 个复核期内职位');
-      vm.runInContext('data.jobs.splice(-3)',ctx);
+      // Only the remote match crosses its review deadline. Other jobs remain active.
+      city.value='remote';
+      city.oninput();
+      vm.runInContext("data.jobs.at(-1).reviewUntil='2000-01-01T00:00:00Z'; Date.now=()=>946684800000",ctx);
+      events.tick();
+      assert.equal(controls.sub.textContent,'0 个复核期内职位');
+      assert.match(list.children[0].textContent,/1 个符合条件的职位待复核/);
+      assert(detail.hidden);
+      controls.following.onclick();
+      assert.equal(list.children.length,1);
+      controls.following.onclick();
+      list.children[1].onclick();
+      assert.equal(search.value,'testrole remote');
+      assert.equal(city.value,'remote');
+      assert.equal(expired.getAttribute('aria-pressed'),'true');
+      assert.equal(list.children.length,1);
+      list.children[0].children[1].onclick();
+      assert(!JSON.stringify(detail.children).includes('前往申请'));
+      if (mobile) detail.children[0].onclick();
+      expired.onclick();
+      search.value='remote no-such-fixture';
+      search.oninput();
+      assert.equal(list.children.length,1);
+      vm.runInContext('Date.now=()=>0; data.jobs.splice(-3)',ctx);
       reset.onclick();
     }
     const match=q=>vm.runInContext('matches(searchIndex({name:"Apple",title:"Software Engineer",cities:["杭州"]}),'+JSON.stringify(q)+')',ctx);

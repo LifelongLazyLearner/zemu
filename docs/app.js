@@ -372,9 +372,9 @@ function render() {
   const remoteOnly=jobs && terms.some(remoteTerm);
   const keywords=remoteOnly?terms.filter(t=>!remoteTerm(t) && !remoteScope.has(t)):terms;
   const all = jobs ? data.jobs : data.employers;
-  const items = all.filter(x => {
+  const matchesFilters = x => {
     if (remoteOnly && x.pool!=='remote') return false;
-    if (jobs && (due(x) !== pressed('expired') || (pressed('saved') && !saved.has(x.id)))) return false;
+    if (jobs && pressed('saved') && !saved.has(x.id)) return false;
     if (pressed('following') && !follows.has(x.employerId)) return false;
     if (jobs && pressed('changes') && !isNew(x)) return false;
     if (!jobs && $('hiring').value && (hiring.has(x.employerId))!==($('hiring').value==='yes')) return false;
@@ -382,7 +382,8 @@ function render() {
     if (jobs && city && !(city === 'remote' ? x.pool === 'remote' : x.cities.includes(city))) return false;
     for(const k of Object.keys(filters)) if($(k).value && x[k]!==$(k).value) return false;
     return !q || matches(searchable(x),keywords);
-  });
+  };
+  const items = all.filter(x=>(!jobs || due(x)===pressed('expired')) && matchesFilters(x));
   visibleUpdates=jobs?items.filter(isNew):[];
   $('markRead').hidden = !pressed('changes') || !visibleUpdates.length;
   const priority = x => x.pool==='remote'||x.cities.includes('杭州') ? 0 : 1;
@@ -401,12 +402,24 @@ function render() {
         button('清除地区筛选',()=>{ $('city').value=''; clearTopic(); render(); $('city').focus(); },'pill'));
       return;
     }
+    if (jobs && !pressed('expired') && !pressed('changes')) {
+      const pending=all.filter(x=>due(x) && matchesFilters(x)).length;
+      if (pending) {
+        list.append(el('p',pending+' 个符合条件的职位待复核，在招状态尚未确认。','notice'),
+          button('保留筛选，查看待复核职位',()=>{
+            $('expired').onclick();
+            $('expired').focus({preventScroll:true});
+          },'pill'));
+        return;
+      }
+    }
     list.append(el('p', jobs && pressed('saved') && !saved.size ? '还没有收藏职位。点击职位旁的 ☆ 即可收藏。' :
       jobs && pressed('saved') && !data.jobs.some(j=>saved.has(j.id)) ? '本期没有可查看的收藏职位。' :
       jobs && pressed('saved') && !data.jobs.some(j=>saved.has(j.id) && due(j)===pressed('expired')) ?
         (pressed('expired')?'没有待复核的收藏职位。':'没有复核期内的收藏职位。') :
-      pressed('following') && !follows.size ? '还没有关注公司。到「找公司」点击 ＋，下次回来就能看更新。' : jobs && !pressed('expired') && data.jobs.every(due) ?
-      '这份快照已到复核期。点击「待复核」查看历史岗位。' : '没有符合条件的记录，请调整筛选。','notice'));
+      pressed('following') && !follows.size ? '还没有关注公司。到「找公司」点击 ＋，下次回来就能看更新。' :
+      jobs && !pressed('expired') && data.jobs.length && data.jobs.every(due) ?
+      '这份快照中的职位均待复核。当前筛选下没有匹配的职位。' : '没有符合条件的记录，请调整筛选。','notice'));
     return;
   }
   if (!items.includes(selected)) selected = mobile.matches ? null : items[0];

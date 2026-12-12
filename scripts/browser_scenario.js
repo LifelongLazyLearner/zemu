@@ -93,6 +93,24 @@
       widthOK();
     }
     click('#reset');
+    stage('pending-matches');
+    city.value='remote';
+    city.dispatchEvent(new Event('input'));
+    const count=document.querySelectorAll('.job-main').length;
+    if (count) {
+      Date.now=()=>Infinity;
+      window.dispatchEvent(new Event('pageshow'));
+      check(!find('.job-main') && find('#list').innerText.includes(count+' 个符合条件的职位待复核'));
+      click('#list .pill');
+      check(city.value==='remote' && document.querySelectorAll('.job-main').length===count);
+      click('.job-main');
+      check(!find('#detail .actions .primary-link'));
+      widthOK();
+      if(view==='phone') click('#detail .close');
+      Date.now=()=>0;
+      window.dispatchEvent(new Event('pageshow'));
+    }
+    click('#reset');
     stage('companies');
     click('[data-page=companies]');
     check(!find('#hiring').hidden);
