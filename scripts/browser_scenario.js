@@ -52,6 +52,15 @@
     click('[data-page=companies]');
     check(!find('#hiring').hidden);
     widthOK();
+    stage('shared-filters');
+    history.replaceState(null,'','#filters:view=jobs&city=remote&family=obsolete');
+    window.dispatchEvent(new Event('hashchange'));
+    check(find('#city').value==='remote' && find('#share').disabled);
+    check(!find('.job-main') && find('#detail').hidden);
+    check(find('#list').innerText.includes('职能') && !find('#list').innerText.includes('obsolete'));
+    widthOK();
+    click('#list .pill');
+    check(!location.hash && find('#city').value==='remote' && !find('#share').disabled);
     stage('passed-'+view);
   }
   stage('load');
