@@ -1019,7 +1019,6 @@
     {
       "id": "bosch-pt-product-purchasing",
       "employerId": "bosch-power-tools",
-      "requisitionId": "744000131551139",
       "title": "产品采购工程师_PT",
       "employmentType": "full_time",
       "family": "供应链采购",
@@ -1047,7 +1046,6 @@
     {
       "id": "bosch-pt-planning-manager",
       "employerId": "bosch-power-tools",
-      "requisitionId": "744000133749443",
       "title": "供应链计划经理（生产/物料计划）/Production and Procurement Manager_PT",
       "employmentType": "full_time",
       "family": "供应链采购",
@@ -1129,7 +1127,6 @@
     {
       "id": "rexel-finance-manager",
       "employerId": "rexel",
-      "requisitionId": "744000152621910",
       "title": "Finance Manager",
       "employmentType": "full_time",
       "family": "财务投资",
