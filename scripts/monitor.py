@@ -303,6 +303,7 @@ def update(previous, rows, now, key, fetch=read, budget=None):
     # The inactive marker is immutable until return. Prune at exactly 180 days.
     old = {k: v for k, v in old.items()
            if now - v.get('closedAt', v.get('inactive', v.get('missing', now))) < RETENTION}
+    due_forms = []
     for uid, relevant, geo, fingerprint in rows:
         token = digest(uid)
         before = old.get(token, {})
@@ -330,22 +331,36 @@ def update(previous, rows, now, key, fetch=read, budget=None):
         if before.get('form'):
             record.update(form=before['form'], checked=before['checked'])
         inspect = kind in ('lever','greenhouse') and (re.search('remote|远程', geo, re.I) or len(rows) <= 30)
-        if inspect and budget and budget[0] and (fingerprint != before.get('fingerprint') or now-record.get('checked',0) >= 604800):
+        changed = fingerprint != before.get('fingerprint')
+        if before.get('form') and (changed or before.get('formPending')):
+            record['formPending'] = True
+        if inspect and budget is not None and (not record.get('form') or record.get('formPending')
+                                               or now-record['checked'] >= 604800):
+            due_forms.append((uid, record))
+        current[token] = record
+
+    # Rotate only due candidates so a permanently unreadable form cannot
+    # monopolize the limited requests. Never advance checked on deferral.
+    if due_forms:
+        offset = now//86400 % len(due_forms)
+        for uid, record in due_forms[offset:] + due_forms[:offset]:
+            if not budget[0]:
+                events['form-deferred'] += 1
+                continue
             budget[0] -= 1
             try:
                 topics = questions(kind, board, uid, fetch)
                 signature = digest(topics)
-                if signature != before.get('form'):
+                if signature != record.get('form'):
                     for topic in topics:
                         events['form-'+topic] += 1
-                    if before.get('form'):
+                    if record.get('form'):
                         events['form-changed'] += 1
                 record.update(form=signature, checked=now)
+                record.pop('formPending', None)
             except Exception:
-                record.pop('checked', None)
-                record.pop('form', None)
+                # Preserve the last good comparison, including removed topics.
                 events['form-unavailable'] += 1
-        current[token] = record
     present = {digest(uid) for uid, *_ in rows}
     for token in old.keys() - present:
         entry = dict(old[token])
@@ -394,11 +409,13 @@ def valid_state(snapshot):
             if not hashed(uid) or not isinstance(role, dict) or not hashed(role.get('fingerprint')):
                 return False
             dates = {'missing', 'inactive', 'checked', 'closedAt'}
-            if set(role) - dates - {'fingerprint', 'form', 'review', 'moved'}:
+            if set(role) - dates - {'fingerprint', 'form', 'review', 'moved', 'formPending'}:
                 return False
             if any(not number(role[k]) for k in dates & role.keys()):
                 return False
             if any(type(role[k]) is not bool for k in ('review', 'moved') if k in role):
+                return False
+            if 'formPending' in role and (role['formPending'] is not True or 'form' not in role):
                 return False
             if ('form' in role) != ('checked' in role) or ('form' in role and not hashed(role['form'])):
                 return False

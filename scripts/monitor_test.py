@@ -196,6 +196,49 @@ class Monitor(unittest.TestCase):
         self.assertEqual(seen, ['https://jobs.lever.co/demo/30/apply'])
         self.assertEqual(events, {'baseline':31, 'form-residency':1})
 
+    def test_changed_posting_survives_exhausted_form_budget(self):
+        def scan(state, day, slots, rev, label):
+            rows = [('12', True, 'China', m.digest(rev))]
+            fetch = lambda _: {'questions':[{'label':label}]}
+            state, flags = m.update(state, rows, NOW+day*86400, GH, fetch, [slots])
+            self.assertTrue(m.valid_state({'greenhouse/sample':state}))
+            return state, flags
+        first, _ = scan({},0,1,'a','Based in Shanghai?')
+        queued, flags = scan(first,1,0,'b','Based in Beijing?')
+        self.assertEqual(flags['changed'],1)
+        self.assertEqual(flags['form-deferred'],1)
+        self.assertNotIn('Beijing',json.dumps(queued))
+        retry, flags = scan(queued,2,1,'b','Based in Beijing?')
+        self.assertEqual(flags['form-changed'],1)
+        self.assertFalse(flags['changed'])
+        self.assertFalse(scan(retry,3,1,'b','Based in Beijing?')[1])
+
+    def test_form_failure_preserves_last_comparison(self):
+        rows = [('12',True,'China',m.digest('a'))]
+        first,_ = m.update({},rows,NOW,GH,lambda _: {'questions':[{'label':'US hours'}]},[1])
+        later = [('12',True,'China',m.digest('b'))]
+        failed,flags = m.update(first,later,NOW+1,GH,lambda _: {},[1])
+        self.assertEqual(flags['form-unavailable'],1)
+        self.assertEqual(failed['roles'][m.digest('12')]['checked'],NOW)
+        recovered,flags = m.update(failed,later,NOW+2,GH,lambda _: {'questions':[{'label':'Other'}]},[1])
+        self.assertEqual(flags['form-changed'],1)
+        self.assertNotIn('formPending',recovered['roles'][m.digest('12')])
+        failed['roles'][m.digest('12')]['formPending']='invalid'
+        self.assertFalse(m.valid_state({'greenhouse/sample':failed}))
+
+    def test_repeated_form_failure_does_not_starve_later_rows(self):
+        rows=[(str(i),True,'China',m.digest(i)) for i in range(3)]
+        attempts=set()
+        def fail(url):
+            attempts.add(url)
+            raise TimeoutError()
+        state={}
+        for day in range(3):
+            state,flags=m.update(state,rows,NOW+day*86400,GH,fail,[1])
+            self.assertEqual(flags['form-unavailable'],1)
+            self.assertEqual(flags['form-deferred'],2)
+        self.assertEqual(len(attempts),3)
+
     def test_lifecycle(self):
         rows=[('a',True,'Shanghai','v1'),('b',False,'SG','v1')]
         init, log=m.update({},rows,NOW,GH)
@@ -310,7 +353,7 @@ class Monitor(unittest.TestCase):
             self.assertEqual(list(topics), ['terms'])
         rows = [('12', True, 'Remote China', 'v1')]
         _, flags = m.update({}, rows, NOW, GH, self.fail, [0])
-        self.assertEqual(flags, {'baseline': 1})
+        self.assertEqual(flags, {'baseline': 1, 'form-deferred': 1})
         snap, flags = m.update({}, rows, NOW, GH, lambda _: {}, [1])
         self.assertEqual(flags['form-unavailable'], 1)
         self.assertEqual(snap['failures'], 0)
