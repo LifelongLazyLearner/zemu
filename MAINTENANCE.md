@@ -58,6 +58,18 @@ When the Employer boards workflow is installed, it checks registered public feed
 
 Run `git fetch origin main` in a full clone, then `python3 -B scripts/pilot.py` for the original cohort and upcoming review load. The report uses origin/main and first-parent merge dates. Keep actual first production sightings and successful board scans separate.
 
+### Weekly listing releases and coverage exceptions
+
+Keep one consolidated routine data PR per Shanghai week. Each day, compare current main with production and check open and recently merged data PRs. Forecast the next seven days with `scripts/pilot.py`. For the near-term risk run
+
+```sh
+python3 -B scripts/freshness.py --dashboard docs/data/dashboard.json --as-of "$(date -u +%FT%TZ)" --json
+```
+
+Use the existing `cliff48` flag for all jobs or any individual market (more than 25% of its active jobs due within 48 hours). Check the flag directly even when the status is `projected-zero`. Prefer bringing the regular batch forward. The listing operator may release a separate exception only when the regular batch cannot land before the affected deadlines and independently verified updates would prevent a visibility gap. If a run was missed, use the last verified forecast or reconstruct the same threshold from the pre-gap snapshot for recovery. A forecast alone cannot justify publishing or extending a review date.
+
+Group ready affected updates in one minimal dashboard-only PR from fresh main. Reuse the operator's existing open exception for the same gap, or use the regular PR if it can ship in time. Exclude unrelated additions. Record the affected market, counts, deadlines and verified impact in the PR. Recheck the forecast and overlap before merging. Apply every normal release gate below. After live verification reconcile any pending weekly PR by stable ID against fresh main, preserve unrelated edits and retest. Never republish the same change. Keep urgent safety and accuracy corrections independent of the threshold.
+
 ## Release and rollback
 
 Follow AGENTS.md. Inspect the raw diff, then review the Dashboard workflow in .github/workflows/check.yml. Use the routine merge procedure in AGENTS.md. Vercel deploys main from the repository root with the Other preset. vercel.json validates the build and publishes only docs/. No application secrets or package installation are required.
