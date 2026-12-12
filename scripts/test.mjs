@@ -79,6 +79,20 @@ try {
     tabs[1].onclick();assert.equal(list.children.length,(d.employers?.length ?? (d.companies.length+d.watchlist.length)) || 1);
     assert.equal(memory.get('zemu.view'),'companies');
     if (d.schemaVersion===2 && d.employers.length && d.jobs.length) {
+      // A company with only pending roles must still lead to the source.
+      const owner=d.jobs[0].employerId;
+      const index=d.employers.findIndex(e=>e.employerId===owner);
+      const companyRow=list.children[index];
+      assert.match(companyRow.children[2].children[0].textContent,/待复核/);
+      companyRow.children[1].onclick();
+      const role=detail.children.find(node=>node.textContent===d.jobs[0].title);
+      role.onclick();
+      assert.equal(expired.getAttribute('aria-pressed'),'true');
+      assert.equal(detail.children[1].textContent,d.jobs[0].title);
+      const actions=detail.children.find(node=>node.className==='actions');
+      assert(!actions.children.some(node=>node.className==='primary-link'));
+      assert(actions.children.some(node=>node.href===d.jobs[0].url));
+      tabs[1].onclick();
       vm.runInContext('Date.now=()=>0; render()',ctx);
       controls.hiring.value='no';controls.hiring.oninput();
       const silent=d.employers.filter(e=>!d.jobs.some(j=>j.employerId===e.employerId));

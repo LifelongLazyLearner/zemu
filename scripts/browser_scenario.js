@@ -106,6 +106,16 @@
       click('.job-main');
       check(!find('#detail .actions .primary-link'));
       widthOK();
+      stage('pending-company');
+      const title=find('#detail h2').textContent;
+      const buttons=()=>[...document.querySelectorAll('#detail button')];
+      buttons().find(b=>b.textContent.endsWith('的档案和职位')).click();
+      check(find('#detail').innerText.includes('待复核'));
+      widthOK();
+      buttons().find(b=>b.textContent===title).click();
+      check(find('#expired').getAttribute('aria-pressed')==='true');
+      check(find('#detail h2').textContent===title && !find('#detail .actions .primary-link'));
+      check(find('#detail .actions a')?.protocol==='https:');
       if(view==='phone') click('#detail .close');
       Date.now=()=>0;
       window.dispatchEvent(new Event('pageshow'));
