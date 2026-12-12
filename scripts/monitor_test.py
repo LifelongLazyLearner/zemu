@@ -371,6 +371,20 @@ class Monitor(unittest.TestCase):
         self.assertEqual(flags['form-unavailable'], 1)
         self.assertEqual(snap['failures'], 0)
 
+    def test_failure_reason_is_bounded_and_redacted(self):
+        data = {'jobs': [dict(employerId='demo', url='https://jobs.lever.co/demo/1')]}
+        for error, code in [(TimeoutError('SENTINEL'), 'timeout'),
+                            (m.BoardError('http-429'), 'http-429'),
+                            (m.BoardError('repeated posting identifier or page'), 'duplicate-page-or-id'),
+                            (m.BoardError('http-429 SENTINEL'), 'invalid-response'),
+                            (RuntimeError('SENTINEL'), 'unknown')]:
+            with self.subTest(code=code), patch.object(m, 'pages', side_effect=error):
+                state, report, count = m.monitor(data, {}, NOW)
+                self.assertEqual(count, 1)
+                self.assertEqual(state, {'lever/demo': {'failures': 1}})
+                self.assertEqual(report[0]['flags'], {'unavailable': 1, 'failure-' + code: 1})
+                self.assertNotIn('SENTINEL', json.dumps(report))
+
     def test_two_boards_same_id_isolation(self):
         data = {'jobs': [dict(employerId='demo', url='https://jobs.smartrecruiters.com/'+x+'/1')
                          for x in ['REXEL1', 'rexel1']]}
