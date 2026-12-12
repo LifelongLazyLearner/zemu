@@ -99,6 +99,19 @@ class Monitor(unittest.TestCase):
              patch.object(m, 'monitor', return_value=result):
             m.main()
 
+    def test_manual_baseline_after_corrupt_history(self):
+        with TemporaryDirectory() as tmp:
+            root = m.Path(tmp)
+            prior = root/'previous.json'
+            prior.write_text('{')
+            with self.assertRaisesRegex(SystemExit, 'Invalid board history'):
+                m.previous_state(prior)
+            state = {'ashby/sample': {'ok': NOW, 'failures': 0, 'roles': {}}}
+            self.run_scan(root, (state, [], 0))
+            self.assertTrue(json.loads((root/'boards/review.json').read_text())['baselineOnly'])
+            self.assertEqual((root/'output').read_text(), 'state_ready=true\n')
+            self.assertEqual(prior.read_text(), '{')
+
     def test_cache_ready_on_healthy_and_unhealthy_snapshots(self):
         with TemporaryDirectory() as tmp:
             root = m.Path(tmp)

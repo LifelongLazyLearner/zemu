@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '8 0 * * *'
   workflow_dispatch:
+    inputs:
+      reset_baseline:
+        description: Start a new baseline only after confirming unusable board history
+        type: boolean
+        default: false
   push:
     branches: ['fix/**']
     paths: ['scripts/monitor.py', 'scripts/board_smoke.py', '.github/workflows/boards.yml']
@@ -39,7 +44,7 @@ jobs:
           unset GH_TOKEN
           python3 -B scripts/board_smoke.py "$input"
       - name: Restore previous main snapshot without repository API access
-        if: github.ref == 'refs/heads/main' && github.event_name != 'push'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.reset_baseline != true))
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/boards/state.json
@@ -84,10 +89,5 @@ jobs:
       - name: Verify deployed files independently of board changes
         run: |
           set -euo pipefail
-          for asset in index.html app.js style.css data/dashboard.json; do
-            url="https://zemu-brown.vercel.app/$asset"
-            if [[ "$asset" == index.html ]]; then url="https://zemu-brown.vercel.app/"; fi
-            curl --fail --silent --show-error --max-time 20 --retry 1 "$url" -o "$RUNNER_TEMP/live"
-            cmp "docs/$asset" "$RUNNER_TEMP/live"
-          done
+          python3 -B scripts/verify_release.py "$GITHUB_SHA"
           node -e "if(Date.now()-Date.parse(require('./docs/data/dashboard.json').checkedAt)>7*86400000)throw Error('Public data review overdue')"
