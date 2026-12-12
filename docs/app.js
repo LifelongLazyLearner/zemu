@@ -11,9 +11,19 @@ try {
   const view = localStorage.getItem(pageKey);
   if (['companies','jobs'].includes(view)) page = view;
 } catch {}
+const temporary = new Set();
+function persisted(k) {
+  temporary.delete(k);
+  $('storage').hidden = !temporary.size;
+}
 function remember(k, value) {
   try { localStorage.setItem(k, value); }
-  catch { $('storage').hidden = false; }
+  catch {
+    temporary.add(k);
+    $('storage').hidden = false;
+    return;
+  }
+  persisted(k);
 }
 const activeFor = id => data.jobs.filter(j=>j.employerId===id && !due(j));
 const currentIds = id => data.jobs.filter(j=>j.employerId===id).map(j=>j.id);
@@ -65,6 +75,7 @@ function section(title, text) {
 function profile(node, c) {
   if (!c) return;
   node.append(followButton(c));
+  if (temporary.has(memoryKey)) node.append(el('p','关注更改仅在本页有效，刷新后会丢失。','notice'));
   if (c.industry) node.append(el('p',[c.industry,c.ownership==='未确认'?'':c.ownership].filter(Boolean).join(' · '),'company-name'));
   if(c.ownershipSource && ![c.source,c.extraSource].includes(c.ownershipSource)) node.append(link('企业背景依据',c.ownershipSource));
   if(c.careers) node.append(link('官方招聘',c.careers,'primary-link'));
@@ -90,7 +101,7 @@ function details(item) {
 
     const jobs = activeFor(item.employerId);
     d.append(section('相关岗位', jobs.length ? '选择职位查看详情' : '暂无已核实职位。关注后再次打开择木，可查看这家公司新收录的职位。'));
-    if (follows.has(item.employerId)) d.append(el('p','关注保存在此浏览器。下次打开「找职位」可查看关注动态。','highlight'));
+    if (follows.has(item.employerId) && !temporary.has(memoryKey)) d.append(el('p','关注保存在此浏览器。下次打开「找职位」可查看关注动态。','highlight'));
     for (const j of jobs) d.append(button((isNew(j)?'新收录 · ':'')+j.title, () => {
       page = 'jobs'; reset(); selected = j; render(); details(j); d.focus();
     }, 'pill'));
@@ -100,6 +111,7 @@ function details(item) {
   d.append(el('h2', j.title), el('p', j.company, 'company-name'),
     el('div', [places(j), j.family,j.employmentType==='full_time'&&!j.mode?.includes('全职')?'全职':null,j.mode==='办公方式未披露'?null:j.mode,j.experience,j.salary].filter(v=>v && v!=='详见官网' && !v.includes('待确认')).join(' · '), 'drawer-meta'));
   d.append(saveButton(j));
+  if (temporary.has(key)) d.append(el('p','收藏更改仅在本页有效，刷新后会丢失。','notice'));
   const links = el('div', '', 'actions');
   if (due(j)) d.append(el('p', '复核期限已过，在招状态待确认。', 'notice'));
   else {
@@ -520,23 +532,31 @@ function refreshExpiry() {
     if ($('detail').hidden) $('detail').replaceChildren();
   }
 }
-function readLists() {
-  try {
-    const ids=JSON.parse(localStorage.getItem(key) || '[]');
-    if (Array.isArray(ids) && ids.every(x=>typeof x==='string')) saved=new Set(ids);
-  } catch { /* Preserve the last readable list. */ }
+function readLists(changed=null) {
+  // An unrelated storage event must not discard page-only changes.
+  if (changed!==memoryKey) {
+    try {
+      const ids=JSON.parse(localStorage.getItem(key) || '[]');
+      if (Array.isArray(ids) && ids.every(x=>typeof x==='string')) {
+        saved=new Set(ids);
+        persisted(key);
+      }
+    } catch { /* Preserve the last readable list. */ }
+  }
+  if (changed===key) return;
   try {
     const entries=JSON.parse(localStorage.getItem(memoryKey) || '[]');
     if (!Array.isArray(entries) || !entries.every(x=>Array.isArray(x) && typeof x[0]==='string' &&
         Array.isArray(x[1]) && x[1].every(id=>typeof id==='string'))) return false;
     follows.clear();
     for(const [id,items] of entries) follows.set(id,items);
+    persisted(memoryKey);
     return true;
   } catch { return false; }
 }
 function syncLists({key:changed}) {
   if (changed!==null && changed!==key && changed!==memoryKey) return;
-  readLists();
+  readLists(changed);
   refreshReading();
 }
 
