@@ -1,0 +1,52 @@
+{
+  "updatedOn": "2026-12-12",
+  "title": "杭州有哪些外企和国际化团队？雇主与官方招聘渠道｜择木 Zemu",
+  "description": "从杭州的技术中心、专业服务机构、独立产品团队和国际学校出发，按业务方向找雇主，分清办公地点、岗位地点与通勤要求。",
+  "h1": "杭州的外企与国际化团队",
+  "intro": "想回杭州继续做熟悉的业务？先从产品、客户和团队职责找方向。这里区分了常设机构、招聘页列出的城市和通勤范围。收录一家机构，不代表它现在有空缺。",
+  "sections": [
+    {
+      "heading": "产品、设计与人工智能",
+      "tip": "先看团队负责哪一段产品，再问杭州成员能决定哪些需求和上线节奏。",
+      "items": [
+        {"observedOn": "2026-12-12", "employerId": "fengkan", "sourceKey": "source", "label": "杭州总部"},
+        {"observedOn": "2026-12-12", "employerId": "kiraify", "jobId": "kiraify-d30518", "label": "杭州设计岗"},
+        {"observedOn": "2026-12-12", "employerId": "zeno", "sourceKey": "careers", "label": "杭州研发岗位"},
+        {"observedOn": "2026-12-12", "employerId": "whatnot", "jobId": "whatnot-android", "label": "通勤范围含杭州", "note": "这份工程岗要求住在北京、上海、深圳或杭州办公点的通勤范围内。若计划住在杭州周边，先确认到岗地点。"}
+      ]
+    },
+    {
+      "heading": "医疗、科研与工业技术",
+      "tip": "技术中心、区域总部和生产基地承担的职责不同。搜具体职能时，分别查实验设计、区域业务和技术服务。",
+      "items": [
+        {"observedOn": "2026-12-12", "employerId": "alamar", "jobId": "alamar-6119337004", "label": "杭州科研岗"},
+        {"observedOn": "2026-12-12", "employerId": "astrazeneca", "sourceKey": "source", "label": "杭州区域总部"},
+        {"observedOn": "2026-12-12", "employerId": "surtec", "sourceKey": "source", "label": "杭州技术中心"},
+        {"observedOn": "2026-12-12", "employerId": "syntegon", "sourceKey": "source", "label": "杭州业务介绍"}
+      ]
+    },
+    {
+      "heading": "金融、专业服务与全球业务",
+      "tip": "工作地点和客户所在地区可能相隔很远。对照职位原文，确认客户范围、出差频率和业绩考核方式。",
+      "items": [
+        {"observedOn": "2026-12-12", "employerId": "standard-chartered", "jobId": "standard-chartered-60045", "label": "杭州客户经理岗"},
+        {"observedOn": "2026-12-12", "employerId": "webbing", "jobId": "webbing-5033114101", "label": "岗位列出杭州及深圳"},
+        {"observedOn": "2026-12-12", "employerId": "kpmg-cn", "sourceKey": "source", "label": "招聘区域含杭州"},
+        {"observedOn": "2026-12-12", "employerId": "amazon", "sourceKey": "careers", "label": "杭州招聘入口"}
+      ]
+    },
+    {
+      "heading": "国际教育与商贸交流",
+      "tip": "从学校的教职员工入口和商会的本地办公室开始，了解不同机构服务的人群。",
+      "items": [
+        {"observedOn": "2026-12-12", "employerId": "his-hangzhou", "sourceKey": "careers", "label": "学校招聘入口"},
+        {"observedOn": "2026-12-12", "employerId": "ahk-china", "sourceKey": "source", "label": "杭州办公室"}
+      ]
+    }
+  ],
+  "checklist": [
+    "最近一个项目中，杭州团队自己做了哪些决定？哪些需要其他办公室批准？",
+    "和海外同事开会时，一周通常有几次在北京时间晚上？",
+    "工作主要在哪个办公点？每周到岗几天，哪些情况需要去客户现场？"
+  ]
+}

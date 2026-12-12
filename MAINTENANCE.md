@@ -53,7 +53,22 @@ When the Employer boards workflow is installed, it checks registered public feed
 
 Follow AGENTS.md. Inspect the raw diff, then review the Dashboard workflow in .github/workflows/check.yml. The owner merges the PR. Vercel deploys main from the repository root with the Other preset. vercel.json validates the build and publishes only docs/. No application secrets or package installation are required.
 
-The production build runs scripts/indexing.mjs after validation. HTML remains excluded from indexing in local builds, previews and v1. Only the validated production v2 landing page opts in. The data endpoint retains the exclusion header. Inspect deployed HTML and response headers before claiming indexing eligibility. Running the build step modifies the build copy only. Use a disposable copy for release simulations.
+The deployed configuration serves docs/ with a global indexing exclusion. Keep that exclusion and the existing live file comparison until the owner approves a separate cutover. Never run the legacy in-place indexing script on the working tree.
+
+### Isolated discovery preview
+
+Use Node.js 22 or later. The generator replaces only the disposable dist/ directory. Run both commands with the same environment. CI also exercises the production variant without deploying it.
+
+```sh
+node scripts/build-seo.mjs
+node scripts/check-dist.mjs
+node scripts/seo.test.mjs
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Review /, /hangzhou/ and /remote-china/ with and without JavaScript. Check both topic links into the dashboard. Only an explicit production build of validated v2 data may opt in. The production origin is fixed. Keep the dashboard resource crawlable and retain its HTTP indexing exclusion at cutover.
+
+Review each content entry against a dated employer source. Reference the registry by employerId and either a sourceKey or jobId. Use observedOn for the actual evidence review and updatedOn for substantive page edits. Never advance either on a rebuild. The generator omits examples for retired job IDs. Review removed examples and changes to referenced URLs, geography or employment terms in the data diff. Recheck the editorial text separately before making new claims. Keep live status and expiry filtering in the dashboard.
 
 Check the Vercel status for the merged SHA and compare https://zemu-brown.vercel.app/ and its assets, including /data/dashboard.json, with that commit. Record deployment and live verification separately. For rollback, open a revert PR and repeat verification after owner merge. If using GitHub Pages, publish main /docs and retest under the project subpath. Recheck security headers on any new host.
 

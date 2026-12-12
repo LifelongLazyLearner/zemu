@@ -17,3 +17,10 @@ jobs:
           node-version: 22
       - run: node --check docs/app.js && node scripts/check.mjs && node scripts/privacy.test.mjs && node scripts/test.mjs
       - run: python3 -B scripts/triage_test.py && python3 -B scripts/monitor_test.py
+      - name: Test the isolated static build and indexing policy
+        env:
+          VERCEL_ENV: production
+        run: |
+          node scripts/build-seo.mjs
+          node scripts/check-dist.mjs
+          node scripts/seo.test.mjs

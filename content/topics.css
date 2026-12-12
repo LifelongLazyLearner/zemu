@@ -1,0 +1,63 @@
+/* Included only in the generated site. Use the dashboard palette and focus rings. */
+#seo-snapshot {
+  display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 22px; margin-top:10px;
+  font-size:14px; line-height:1.65;
+}
+#seo-snapshot p { margin:0; color:var(--muted) }
+#seo-snapshot a,.example a { text-decoration:none; font-weight:600; color:var(--teal) }
+#seo-snapshot a:hover,.guide a:hover { text-decoration:underline }
+.guide .brand,.guide nav a { text-decoration:none }
+.guide nav a {
+  display:flex; align-items:center; color:var(--muted); font-size:15px;
+  padding:10px 2px; border-bottom:3px solid transparent;
+}
+.guide nav [aria-current] { border-color:var(--teal); color:var(--teal); font-weight:700 }
+.guide main { max-width:1180px; padding:0 4vw 48px }
+.guide .lead { display:flex; align-items:center; gap:24px; justify-content:space-between; padding:40px 0 32px }
+.guide h1,.guide h2,.guide h3 { margin:0; text-wrap:pretty; line-height:1.4; letter-spacing:-.02em }
+.guide h1 { font-size:clamp(25px,3vw,36px); text-wrap:balance }
+.guide h2 { font-size:clamp(19px,2vw,23px) }
+.guide h3 { font-size:18px }
+.guide p,.guide li { line-height:1.75; font-size:15px; margin:7px 0 0; color:#314d56 }
+.guide .lead p { max-width:46em; font-size:16px; margin-top:12px }
+.guide .topic-action {
+  background:var(--teal); color:white; display:inline-block; padding:12px 18px;
+  font-size:15px; font-weight:600; text-decoration:none; border-radius:8px; white-space:nowrap;
+}
+.guide .group { padding:26px 0 34px; border-top:1px solid #ccdcda }
+.guide .group > p,.guide .role-title { color:var(--muted) }
+.examples { margin-top:17px; display:grid; gap:14px }
+.hangzhou .examples { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.example {
+  background:white; border:1px solid var(--line); border-radius:12px;
+  padding:20px 24px; display:flex; flex-direction:column; gap:10px;
+}
+.example > div { flex:1; display:flex; flex-direction:column; gap:10px }
+.example > div p { margin:0 }
+.example .scope { display:block; color:var(--teal); font-size:13px; font-weight:600; margin-bottom:5px }
+.example .role-title { line-height:1.5; margin-top:4px; font-size:14px }
+.example footer {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; color:var(--muted);
+  font-size:13px; padding-top:8px; margin-top:auto;
+}
+.example footer span { font-size:12px; margin-left:auto; font-variant-numeric:tabular-nums }
+.remote-china .example { display:grid; grid-template-columns:27% 1fr; gap:32px }
+.example .ask { color:#19594f; padding-left:12px; border-left:3px solid #92cec1 }
+.example .ask strong { margin-right:10px }
+.guide .checklist { border-radius:12px; padding:25px; background:#e1f1eb }
+.guide ol { padding-left:22px }
+.guide li::marker { color:var(--teal); font-weight:700 }
+.guide .checklist p { font-size:13px; color:var(--muted) }
+.guide .checklist a { margin-top:16px }
+@media(max-width:850px) {
+  #seo-snapshot { gap:4px 14px; font-size:13px }
+  .guide .lead { display:block; padding:22px 0 }
+  .guide .lead a { margin-top:16px }
+  .guide .lead p,.guide p,.guide li { font-size:14px }
+  .guide .topbar nav { gap:16px }
+  .guide nav a { font-size:14px }
+  .guide .group { padding:20px 0 26px }
+  .hangzhou .examples,.remote-china .example { grid-template-columns:1fr; gap:12px }
+  .guide .example,.guide .checklist { padding:17px }
+  .example footer { gap:8px 12px }
+}

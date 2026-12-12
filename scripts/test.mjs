@@ -35,9 +35,11 @@ try {
     await get('./style.css');
     const js=await (await get('./app.js')).text();
     const d=await (await get('./data/dashboard.json')).json();
-    const memory=new Map();
+    const memory=new Map(), events={};
     const ctx=vm.createContext({URL,document:{getElementById:k=>controls[k],createElement:()=>new Element(),
-      querySelectorAll:()=>tabs,addEventListener(){}},window:{scrollTo(){}},Option:Element,
+      querySelectorAll:()=>tabs,addEventListener(){}},Option:Element,
+      window:{scrollTo(){},location:{hash:'',pathname:'/',search:''},
+        history:{replaceState(){ctx.window.location.hash='';}},addEventListener(k,f){events[k]=f;}},
       matchMedia:()=>({matches:mobile,addEventListener(){}}),fetch:get,localStorage:{getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)},console});
     vm.runInContext('Date.now=()=>0',ctx);
     await vm.runInContext(js,ctx);
@@ -89,7 +91,18 @@ try {
       controls.markRead.onclick();
       assert(controls.changes.hidden);
       assert(JSON.parse(memory.get('zemu.follows.v1'))[0][1].includes('test-new'));
+      vm.runInContext('data.jobs.pop()',ctx);
     }
+    tabs[1].onclick();
+    for (const [hash, value] of [['#hangzhou','杭州'],['#remote-china','remote']]) {
+      ctx.window.location.hash=hash;
+      events.hashchange();
+      assert.equal(city.value,value);
+      assert.equal(memory.get('zemu.view'),'companies');
+      assert.equal(list.children.length,d.jobs.filter(j=>value==='remote'?j.pool==='remote':j.cities.includes(value)).length || 1);
+    }
+    reset.onclick();
+    assert.equal(ctx.window.location.hash,'');
     tabs[2].onclick();assert.equal(list.children.length,4);
     console.log('OK',mobile?'subpath/mobile':'root/desktop');
   }
