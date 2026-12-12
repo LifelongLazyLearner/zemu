@@ -31,6 +31,12 @@ def instant(value):
     return result
 
 
+# First eligible UTC slots after main merges 30ca7da, b2dc154 and 5ef4076.
+FIRST = {'boards': instant('2026-12-12T00:08:00Z'),
+         'freshness': instant('2026-12-12T13:37:00Z'),
+         'triage': instant('2026-12-15T00:30:00Z')}
+
+
 def forecast(data, now):
     """Match the dashboard before grouping. Never infer an employer closing date."""
     require(now.utcoffset() == timedelta(0) and data['schemaVersion'] == 2)
@@ -57,7 +63,11 @@ def forecast(data, now):
         item = {'active': n, 'overdue': len(records)-n,
                 'nextReviewShanghai': active[0][0].astimezone(SHANGHAI).isoformat() if n else None,
                 'overdueIds': sorted(key for t, key in records if t <= now)}
-        for hours in (48, 72):
+        days = item['dueByDayShanghai'] = {}
+        for t, key in active:
+            if t <= now + timedelta(days=7):
+                days.setdefault(t.astimezone(SHANGHAI).date().isoformat(), []).append(key)
+        for hours in (48, 72, 168):
             due = [key for t, key in active if t <= now + timedelta(hours=hours)]
             item[f'due{hours}'] = len(due)
             item[f'due{hours}Ids'] = due
@@ -71,7 +81,11 @@ def forecast(data, now):
         else:
             item['status'] = 'cliff48' if item['cliff48'] else 'cliff72' if item['cliff72'] else 'ok'
         result[market] = item
-    return {'asOf': now.isoformat(), 'checkedAt': data['checkedAt'],
+    # One entry per opening, even when the same job covers multiple cities.
+    priority = set(result['hangzhou']['due168Ids'] + result['remote']['due168Ids'])
+    urgent = set(result['all']['due48Ids'])
+    queue = sorted(result['all']['due168Ids'], key=lambda k: (k not in urgent, k not in priority))
+    return {'asOf': now.isoformat(), 'checkedAt': data['checkedAt'], 'reviewQueue168': queue,
             'stale': now - checked > timedelta(days=7), 'markets': result}
 
 
@@ -204,7 +218,9 @@ def cache_read(path, ts):
 def observe_job(name, samples, now, metrics, levels, truncated):
     ts = int(now.timestamp())
     state = samples[0][0] if samples else 'no-scheduled-run'
-    since = metrics.setdefault(name+'-since', ts)
+    # Cache loss cannot restart the grace period for a missing first launch.
+    first = FIRST['triage' if name == 'triage' else 'boards']
+    since = metrics[name+'-since'] = min(metrics.get(name+'-since', ts), int(first.timestamp()), ts)
     if samples:
         since = metrics[name+'-since'] = min(since, samples[-1][2])
     # Never count a rerun or a pending/neutral attempt as another failure.
@@ -337,10 +353,10 @@ def scheduled(data, cache, now):
     with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as stream:
         stream.write('### Review deadlines and scheduled checks\n')
         stream.write('Review deadlines do not indicate closure. Artifact metadata cannot verify contents.\n\n')
-        stream.write('| Market | Visible | Overdue | Due 48h | Due 72h | Next review (Shanghai) | Status |\n')
-        stream.write('|---|---:|---:|---:|---:|---|---|\n')
+        stream.write('| Market | Visible | Overdue | Due 48h | Due 72h | Due 7d | Next review (Shanghai) | Status |\n')
+        stream.write('|---|---:|---:|---:|---:|---:|---|---|\n')
         for name, b in report['markets'].items():
-            stream.write(f"| {name} | {b['active']} | {b['overdue']} | {b['due48']} | {b['due72']} "
+            stream.write(f"| {name} | {b['active']} | {b['overdue']} | {b['due48']} | {b['due72']} | {b['due168']} "
                          f"| {b['nextReviewShanghai'] or '-'} | {b['status']} |\n")
         stream.write('\n```json\n' + json.dumps(report, indent=2) + '\n```\n')
     cache.write_text(json.dumps(snapshot), encoding='utf-8')
