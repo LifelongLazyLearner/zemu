@@ -8,11 +8,33 @@ const id = s=>typeof s==='string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
 const filled = s=>typeof s==='string' && !!s.trim() && !/详见官网|官方招聘链接|本次据|本次更正|该职位编号原先/.test(s);
 export function checkModel(d){
   assert(Array.isArray(d.employers) && Array.isArray(d.jobs));
+  const channelIds=new Set(), scopes=new Map();
   const ids=new Set(), names=new Set(), postings=new Set(), requisitions=new Set();
   for(const e of d.employers){
     assert(id(e.employerId) && !ids.has(e.employerId),'Duplicate or invalid employer ID');
     assert(!/^(阿里巴巴|腾讯|字节跳动|美团|拼多多|京东|百度|网易|快手|小红书|蚂蚁集团|Alibaba|Tencent|ByteDance|Meituan|PDD|JD[.]com|Baidu|NetEase|Kuaishou|Xiaohongshu|TikTok|Douyin|Ant International)(?:集团|控股|国际|中国|科技|公司|$|[ (（.-])/i.test(e.name.trim()),'Excluded parent or subsidiary');
     assert(filled(e.name) && !names.has(e.name.trim().toLowerCase()),'Duplicate or invalid employer');
+    if(e.channels!==undefined){
+      assert(Array.isArray(e.channels) && e.channels.length,'Missing board registrations');
+      const seen=new Set();
+      for(const c of e.channels){
+        assert(id(c.channelId) && !channelIds.has(c.channelId),'Duplicate or invalid channel ID');
+        channelIds.add(c.channelId);
+        assert(['greenhouse','lever','ashby','smartrecruiters'].includes(c.provider),'Invalid provider');
+        const token=c.boardToken;
+        assert(typeof token==='string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,89}$/.test(token) &&
+          !token.includes('..') && !/^(jobs|apply)$/i.test(token),'Invalid board token');
+        assert(c.status==='verified' && ['employer','group'].includes(c.scope),'Unverified channel or invalid scope');
+        assert(typeof c.verifiedOn==='string' && /^\d{4}-\d{2}-\d{2}$/.test(c.verifiedOn) &&
+          Number.isFinite(Date.parse(c.verifiedOn)) && new Date(c.verifiedOn).toISOString().startsWith(c.verifiedOn) &&
+          c.verifiedOn<=d.checkedAt.slice(0,10),'Invalid channel date');
+        const key=c.provider+'/'+(c.provider==='smartrecruiters' && /^boschgroup$/i.test(token)?'BoschGroup':token);
+        assert(!seen.has(key) && (!scopes.has(key) || (scopes.get(key)==='group' && c.scope==='group')),
+          'Duplicate board or missing group scope');
+        seen.add(key);
+        scopes.set(key,c.scope);
+      }
+    }
     ids.add(e.employerId);
     names.add(e.name.trim().toLowerCase());
     assert(industries.includes(e.industry) && ownership.includes(e.ownership),'Invalid employer enum');
@@ -32,8 +54,8 @@ export function checkModel(d){
     assert(j.workplaceEvidence && Object.values(j.workplaceEvidence).every(filled),'Invalid workplace facts');
     for(const url of [j.url,j.evidence,j.applyUrl]) assert(!/(?:^|[.-])(?:test|staging)[.]/i.test(new URL(url).hostname),'Non-production URL');
     if(j.pool==='remote') assert(j.workMode==='远程' && j.cities.length===1 && j.cities[0]==='中国' &&
-      filled(j.workplaceEvidence.location) && /中国|大陆/.test(j.workplaceEvidence.location) &&
-      !/不含中国|不支持中国|仅限境外|不含大陆/.test(j.workplaceEvidence.location),'Missing mainland evidence');
+      filled(j.workplaceEvidence.location) && /中国大陆|中国远程|中国列为|常驻中国|大陆远程|在中国工作/.test(j.workplaceEvidence.location) &&
+      !/不含中国|不支持中国|仅限境外|不含大陆|待确认|待核实|未知|不明确|暂不确定|尚未确认|无法确认|不确定|不支持大陆|排除中国|不包括中国|不允许在中国|大中华区|仅限港澳台|中国(?:大陆)?(?:除外|以外|不适用|不可|不支持)|不允许在大陆|仅限中国香港/.test(j.workplaceEvidence.location.replace(/\s/g,'')),'Missing mainland evidence');
     else assert(!j.cities.includes('中国') && j.workMode!=='远程','Invalid local city');
     if(j.employmentType!==undefined) assert(['full_time','regular'].includes(j.employmentType),'Invalid employment type');
     if(j.requisitionId!==undefined){

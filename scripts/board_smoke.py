@@ -13,11 +13,20 @@ if __name__ == '__main__':
         ('ashby','morse-micro'),('smartrecruiters','WildBrain')
     ]
     total, passed, forms = Counter(), Counter(), set()
+    spellings = {}
     for provider, slug in boards[:45]:
         total[provider] += 1
         try:
             rows = pages(provider,slug)
             passed[provider] += 1
+            if provider == 'smartrecruiters':
+                key = slug.casefold()
+                ids = {row[0] for row in rows}
+                if key in spellings:
+                    match = bool(ids) and ids == spellings[key]
+                    print('Case variants:', slug, 'same nonempty posting IDs:', match)
+                else:
+                    spellings[key] = ids
             print(provider, slug, 'board parsed', len(rows), 'records', flush=True)
         except BoardError as exc:
             print(f'::warning::{provider}/{slug} check required ({exc})')

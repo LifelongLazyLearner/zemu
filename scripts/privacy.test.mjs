@@ -71,3 +71,26 @@ assert.throws(()=>validate([],[{...profile,name:'ByteDance'}]));
 assert.throws(()=>validate([{...role,pool:'remote',workMode:'远程',cities:['中国'],workplaceEvidence:{location:'Remote APAC'}}]));
 assert.throws(()=>validate([{...role,workMode:'远程'}]));
 console.log('Verified production-only indexing, scoped query keys and eligibility checks');
+
+const channel={channelId:'sample-gh',provider:'greenhouse',boardToken:'Sample',scope:'employer',
+  status:'verified',verifiedOn:'2026-01-01'};
+function registered(channels, extra=[]){
+  const d={...v2,employers:[{...profile,channels},...extra]};
+  checkPublic(d);
+  checkModel(d);
+}
+registered([channel]);
+for(const bad of [{channelId:'!'},{boardToken:'../other'},{provider:'custom'},{scope:'other'},
+  {verifiedOn:'2026-02-30'},{verifiedOn:'9999-01-01'},{status:'pending'},{boardToken:'name@example.org'},
+  {boardToken:'ghp_abcdefghijklmnopqrstuvwxyz'},{url:'https://example.org'}])
+  assert.throws(()=>registered([{...channel,...bad}]));
+assert.throws(()=>registered([channel,channel]));
+assert.throws(()=>registered([channel,{...channel,channelId:'duplicate'}]));
+const affiliate={...profile,employerId:'second',name:'Second',
+  channels:[{...channel,channelId:'second-gh',scope:'group'}]};
+assert.throws(()=>registered([channel],[affiliate]));
+registered([{...channel,scope:'group'}],[affiliate]);
+for(const phrase of ['待确认','待核实','未知','不明确','暂不确定','尚未确认','尚待 确认'])
+  assert.throws(()=>validate([{...role,pool:'remote',cities:['中国'],workMode:'远程',
+    workplaceEvidence:{location:'中国大陆是否可以常驻'+phrase}}]));
+console.log('Verified durable channels, shared scopes and uncertain mainland location exclusions');
