@@ -1,4 +1,6 @@
 """Deterministic fixtures for public boards. No network or credentials."""
+from contextlib import nullcontext
+from tempfile import TemporaryDirectory
 import json
 import unittest
 from unittest.mock import patch
@@ -10,6 +12,47 @@ NOW = 1900000000
 
 
 class Monitor(unittest.TestCase):
+    def run_scan(self, root, result):
+        output = root/'output'
+        output.write_text('')
+        args = ['monitor.py', '--out', str(root/'boards')]
+        with patch.dict(m.os.environ, {'GITHUB_OUTPUT': str(output),
+                                      'GITHUB_STEP_SUMMARY': str(root/'summary')}), \
+             patch('sys.argv', args), patch('builtins.print'), \
+             patch.object(m, 'monitor', return_value=result):
+            m.main()
+
+    def test_cache_ready_on_healthy_and_unhealthy_snapshots(self):
+        with TemporaryDirectory() as tmp:
+            root = m.Path(tmp)
+            for bad, count in [(0, 0), (2, 1), (1, 3)]:
+                with self.subTest(bad=bad, count=count):
+                    state = {str(i): {'failures': count if i < bad else 0,
+                                      'ok': NOW, 'roles': {}} for i in range(10)}
+                    with self.assertRaisesRegex(SystemExit, 'Review board health') if bad else nullcontext():
+                        self.run_scan(root, (state, [], bad))
+                    self.assertEqual((root/'output').read_text(), 'state_ready=true\n')
+                    self.assertEqual(json.loads((root/'boards/state.json').read_text()), state)
+                    self.assertEqual(json.loads((root/'boards/review.json').read_text())['failed'], bad)
+
+    def test_no_cache_on_interrupted_or_corrupt_write(self):
+        with TemporaryDirectory() as tmp:
+            root = m.Path(tmp)
+            (root/'boards').mkdir()
+            (root/'boards/state.json').write_text('{"old": true}')
+            result = ({'new': {'failures': 0}}, [], 0)
+            write = m.Path.write_text
+            for target in ['state.json', 'review.json']:
+                def faulty(path, value):
+                    if path.name == target:
+                        if target == 'review.json':
+                            raise OSError('Interrupted')
+                        return 0  # A stale but valid JSON file remains.
+                    return write(path, value)
+                with patch.object(m.Path, 'write_text', faulty), self.assertRaises((m.BoardError, OSError)):
+                    self.run_scan(root, result)
+                self.assertEqual((root/'output').read_text(), '')
+
     def test_config(self):
         d = dict(jobs=[dict(employerId='a', url='https://jobs.lever.co/team/a'),
                        dict(employerId='b', applyUrl='https://jobs.lever.co/team/b'),

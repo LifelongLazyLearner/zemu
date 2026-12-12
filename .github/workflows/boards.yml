@@ -43,29 +43,31 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/boards/state.json
-          key: board-state-${{ github.run_id }}
+          key: board-state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             board-state-
       - name: Compare the boards
+        id: compare
         if: github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
           node scripts/check.mjs
           args=()
           if [[ -f "$RUNNER_TEMP/boards/state.json" ]]; then
-            args=(--previous "$RUNNER_TEMP/boards/state.json")
+            mv "$RUNNER_TEMP/boards/state.json" "$RUNNER_TEMP/previous.json"
+            args=(--previous "$RUNNER_TEMP/previous.json")
           else
             echo "::warning::Starting a board baseline without a previous cache"
           fi
           python3 -B scripts/monitor.py --out "$RUNNER_TEMP/boards" "${args[@]}"
       - name: Save main snapshot for the next scheduled run
-        if: success() && github.ref == 'refs/heads/main' && github.event_name != 'push'
+        if: "!cancelled() && steps.compare.outputs.state_ready == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'push'"
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/boards/state.json
-          key: board-state-${{ github.run_id }}
+          key: board-state-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
-        if: always() && github.ref == 'refs/heads/main' && github.event_name != 'push'
+        if: "!cancelled() && steps.compare.outputs.state_ready == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'push'"
         with:
           name: board-state
           path: ${{ runner.temp }}/boards/

@@ -293,6 +293,14 @@ def main():
     if 'GITHUB_STEP_SUMMARY' in os.environ:
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
             f.write('### Public board changes\nReview hints only. Inspect primary sources.\n\n```json\n'+summary+'\n```\n')
+    # A complete scan can still fail the health check. Only mark this run's
+    # outputs reusable after both files and the summary have been written.
+    if 'GITHUB_OUTPUT' in os.environ:
+        if (not snapshot or json.loads((args.out/'state.json').read_text()) != snapshot
+                or json.loads((args.out/'review.json').read_text()) != report):
+            raise BoardError('Incomplete board snapshot')
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+            f.write('state_ready=true\n')
     if bad/len(snapshot) > .15 or any(c['failures'] >= 3 for c in snapshot.values()):
         raise SystemExit('Review board health. Previous good snapshots retained.')
 
