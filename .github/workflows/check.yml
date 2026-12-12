@@ -20,6 +20,8 @@ jobs:
       - run: python3 -B scripts/freshness_test.py
       - run: python3 -B scripts/pilot_test.py
       - run: python3 -B scripts/verify_release_test.py
+      - name: Exercise the dashboard in Chrome at phone and desktop widths
+        run: python3 -B scripts/browser_smoke.py
       - name: Test the isolated static build and indexing policy
         env:
           VERCEL_ENV: production

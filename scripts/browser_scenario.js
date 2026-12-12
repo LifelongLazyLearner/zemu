@@ -1,0 +1,57 @@
+// Loaded by the loopback smoke test only. No external navigation or form input.
+(() => {
+  const root=document.documentElement;
+  const stage=value=>{root.dataset.smoke=value;};
+  const find=selector=>document.querySelector(selector);
+  const check=value=>{if(!value) throw Error('Browser assertion');};
+  const view=matchMedia('(max-width:850px)').matches?'phone':'desktop';
+  const widthOK=()=>check(root.scrollWidth<=root.clientWidth);
+  const click=selector=>{
+    const node=find(selector);
+    check(node?.getClientRects().length && !node.disabled);
+    node.click();
+  };
+  function run(){
+    stage('layout');
+    widthOK();
+    if (find('.job-main')) {
+      stage('details');
+      click('.job-main');
+      check(find('#detail .actions a')?.protocol==='https:');
+      widthOK();
+      stage('save');
+      click('#detail .save-detail');
+      check(find('#detail .save-detail').getAttribute('aria-pressed')==='true');
+      if(view==='phone') click('#detail .close');
+      click('#saved');
+      check(find('#savedInfo').innerText.includes('复核期内 1'));
+      check(document.querySelectorAll('.job-main').length===1);
+      stage('expired');
+      Date.now=()=>Infinity;
+      window.dispatchEvent(new Event('pageshow'));
+      click('#savedInfo button');
+      click('.job-main');
+      check(!find('#detail .actions .primary-link'));
+      widthOK();
+      stage('remove');
+      click('#detail .save-detail');
+      check(find('#detail').hidden && !find('.job-main'));
+      Date.now=()=>0;
+      window.dispatchEvent(new Event('pageshow'));
+    }
+    stage('companies');
+    click('[data-page=companies]');
+    check(!find('#hiring').hidden);
+    widthOK();
+    stage('passed-'+view);
+  }
+  stage('load');
+  const ready=()=>{
+    if (find('#tools').hidden) return;
+    observer.disconnect();
+    run();
+  };
+  const observer=new MutationObserver(ready);
+  observer.observe(find('#tools'),{attributes:true,attributeFilter:['hidden']});
+  ready();
+})();
