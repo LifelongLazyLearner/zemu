@@ -80,3 +80,25 @@ try {
   assert.equal(readFileSync(new URL('../docs/index.html',import.meta.url),'utf8'),template);
   console.log('Verified reproducibility, environment gates, source safety, retirement and output integrity');
 } finally { rmSync(root, {recursive:true,force:true}); }
+
+import {feeds} from './feeds.mjs';
+import {origin} from './build-seo.mjs';
+const role={id:'sample',employerId:'a',title:'R&D <Lead>',url:origin+'/?a=1&b=2',
+  cities:['杭州','上海'],mode:'混合',pool:'local',source:'official',
+  verifiedAt:'2026-12-09',reviewUntil:'2026-12-15T00:00:00Z'};
+const fixture={checkedAt:'2026-12-12T00:00:00Z',employers:[{name:'A&B',employerId:'a'}],
+  jobs:[role,{...role,id:'expired',reviewUntil:'2026-12-12T00:00:00Z'},
+    {...role,id:'remote',cities:['中国'],pool:'remote',mode:'远程'}]};
+const rss=feeds(fixture,origin);
+const ids=text=>[...text.matchAll(/<guid isPermaLink="false">zemu:([^<]+)<\/guid>/g)].map(m=>m[1]);
+assert.deepEqual(ids(rss['feeds/all.xml']),['sample','remote']);
+assert.deepEqual(ids(rss['feeds/hangzhou.xml']),['sample']);
+assert.deepEqual(ids(rss['feeds/remote.xml']),['remote']);
+assert(rss['feeds/all.xml'].includes('A&amp;B · R&amp;D &lt;Lead&gt;'));
+assert(rss['feeds/all.xml'].includes('?a=1&amp;b=2'));
+assert(!rss['feeds/all.xml'].includes('<pubDate>'));
+role.verifiedAt='2026-12-12';
+assert.deepEqual(ids(feeds(fixture,origin)['feeds/hangzhou.xml']),['sample']);
+role.title='bad\u0001';
+assert.throws(()=>feeds(fixture,origin));
+console.log('Verified RSS markets, snapshot cutoff, stable IDs and XML escaping');

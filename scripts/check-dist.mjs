@@ -1,3 +1,4 @@
+import {feedPaths} from './feeds.mjs';
 import assert from 'node:assert/strict';
 import {lstatSync, readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
@@ -7,7 +8,7 @@ import {origin, output, render} from './build-seo.mjs';
 
 const paths = ['/', '/hangzhou/', '/remote-china/'];
 const htmlFiles = paths.map(path => path.slice(1)+'index.html');
-const assets = ['app.js','style.css','data/dashboard.json','robots.txt','sitemap.xml',...htmlFiles];
+const assets = [...feedPaths,'app.js','style.css','data/dashboard.json','robots.txt','sitemap.xml',...htmlFiles];
 const decode = value => value.replaceAll('&quot;', '"').replaceAll('&#39;', "'")
   .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
 
@@ -38,6 +39,10 @@ function checkPage(html, path, links, indexable) {
   for (const text of clean.split(/<[^>]+>/)) checkText(decode(text), 'rendered text');
   const local = new Set([...paths, '/#hangzhou', '/#remote-china', origin+path,
     path==='/' ? './style.css' : '../style.css']);
+  if (path==='/') for (const feed of feedPaths) {
+    local.add('/'+feed);
+    assert(clean.split('href="/'+feed+'"').length===3, 'Missing RSS discovery or subscription link');
+  }
   for (const [,value] of clean.matchAll(/\shref="([^"]+)"/g)) {
     const target = decode(value);
     if (local.has(target)) continue;
@@ -60,7 +65,7 @@ export function checkDist(directory, environment) {
     for (const entry of readdirSync(join(directory,dir), {withFileTypes:true})) {
       const path = dir+entry.name;
       if (entry.isDirectory()) {
-        assert(['data','hangzhou','remote-china'].includes(path), 'Unexpected directory');
+        assert(['data','feeds','hangzhou','remote-china'].includes(path), 'Unexpected directory');
         inspect(path+'/');
       } else {
         assert(entry.isFile(), 'No symlinks or special files');
