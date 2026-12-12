@@ -219,16 +219,17 @@ const synonyms = [
   '名义雇主 eor', '产品经理 pm product-manager', '产品 product', '机器学习 ml', '人工智能 ai'
 ].map(group=>group.split(' '));
 const aliases = new Map(synonyms.flatMap(group=>group.map(term=>[term,group])));
+const unhyphenate = text => text.replace(/[-‐‑]/g,' ');
 function searchIndex(x) {
   const text=normalize([x.company,x.name,x.title,x.family,x.mode,x.roleSummary,x.product,x.audience,
     x.legalName,x.industry,x.seniority,x.ownership,x.workMode,...(x.cities||[]),
     x.pool==='remote'?'远程':'',...Object.values(x.workplaceEvidence||{})].join(' '));
-  return {text, words:new Set(text.match(/[a-z0-9]+/g)||[])};
+  return {text, spaced:unhyphenate(text), words:new Set(text.match(/[a-z0-9]+/g)||[])};
 }
 function matches(index, terms) {
   return terms.every(term=>(aliases.get(term)||[term]).some(word=>{
     if (aliases.has(word) && /^[a-z]+$/.test(word)) return index.words.has(word);
-    return index.text.includes(word.replaceAll('-', ' '));
+    return index.text.includes(word) || (/.[-‐‑]./.test(word) && index.spaced.includes(unhyphenate(word)));
   }));
 }
 const indexes=new WeakMap();

@@ -103,6 +103,17 @@ try {
     }
     reset.onclick();
     assert.equal(ctx.window.location.hash,'');
+    if (d.jobs.length) {
+      // Exercise the input handler, including normalization and splitting.
+      vm.runInContext(`data.jobs.push({...data.jobs[0],id:'fixture',title:'Fixture Back-end Engineer',cities:['杭州']})`,ctx);
+      for (const query of ['fixture  杭州\tengineer','fixture　hangzhou 工程师','fixture back-end','fixture back end','fixture back‑end']) {
+        search.value=query;
+        search.oninput();
+        assert.equal(controls.sub.textContent,'1 个复核期内职位',query);
+      }
+      vm.runInContext('data.jobs.pop()',ctx);
+      reset.onclick();
+    }
     const match=q=>vm.runInContext('matches(searchIndex({name:"Apple",title:"Software Engineer",cities:["杭州"]}),'+JSON.stringify(q)+')',ctx);
     assert(match(['苹果','hangzhou','软件']));
     assert(!match(['苹果','上海']));
