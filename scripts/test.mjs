@@ -41,6 +41,13 @@ try {
       matchMedia:()=>({matches:mobile,addEventListener(){}}),fetch:get,localStorage:{getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)},console});
     vm.runInContext('Date.now=()=>0',ctx);
     await vm.runInContext(js,ctx);
+    if (d.schemaVersion===2 && d.jobs.length) {
+      const owner=d.jobs[0].employerId;
+      vm.runInContext('Date.now=()=>Infinity',ctx);
+      const snapshot=JSON.parse(vm.runInContext(`JSON.stringify(currentIds(${JSON.stringify(owner)}))`,ctx));
+      assert.deepEqual(snapshot,d.jobs.filter(j=>j.employerId===owner).map(j=>j.id));
+      vm.runInContext('Date.now=()=>0',ctx);
+    }
     const {list,search,detail,saved,reset,city,expired}=controls;
     assert.equal(list.children.length,new Set(d.jobs.map(j=>(j.employerId||j.company))).size || 1);
     if (d.jobs.length) {
