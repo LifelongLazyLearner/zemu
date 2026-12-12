@@ -25,11 +25,11 @@ class Monitor(unittest.TestCase):
     def test_cache_ready_on_healthy_and_unhealthy_snapshots(self):
         with TemporaryDirectory() as tmp:
             root = m.Path(tmp)
-            for bad, count in [(0, 0), (2, 1), (1, 3)]:
+            for bad, count in [(0, 0), (3, 1), (4, 1), (1, 2), (1, 3)]:
                 with self.subTest(bad=bad, count=count):
-                    state = {str(i): {'failures': count if i < bad else 0,
-                                      'ok': NOW, 'roles': {}} for i in range(10)}
-                    with self.assertRaisesRegex(SystemExit, 'Review board health') if bad else nullcontext():
+                    state = {"ashby/"+str(i): {'failures': count if i < bad else 0,
+                                      'ok': NOW, 'roles': {}} for i in range(20)}
+                    with self.assertRaisesRegex(SystemExit, 'Review board health') if bad > 3 or count >= 3 else nullcontext():
                         self.run_scan(root, (state, [], bad))
                     self.assertEqual((root/'output').read_text(), 'state_ready=true\n')
                     self.assertEqual(json.loads((root/'boards/state.json').read_text()), state)
@@ -40,7 +40,7 @@ class Monitor(unittest.TestCase):
             root = m.Path(tmp)
             (root/'boards').mkdir()
             (root/'boards/state.json').write_text('{"old": true}')
-            result = ({'new': {'failures': 0}}, [], 0)
+            result = ({'ashby/demo': {'failures': 0, 'ok': NOW, 'roles': {}}}, [], 0)
             write = m.Path.write_text
             for target in ['state.json', 'review.json']:
                 def faulty(path, value):
@@ -95,16 +95,182 @@ class Monitor(unittest.TestCase):
         self.assertEqual(log,{'baseline':1})
         self.assertEqual(m.update(init,rows,NOW+1,GH)[1],{})
         self.assertEqual(m.update(init,[('a',True,'Shanghai','v2'),('b',True,'China','v3')],NOW+1,GH)[1],{'changed':1,'new':1})
-        failed,log=m.update(init,[],NOW+1,GH)
+        failed,log=m.update(init,None,NOW+1,GH)
         self.assertEqual(failed['roles'],init['roles'])
         self.assertEqual(log,{'unavailable':1})
         pending,log=m.update(failed,rows[1:],NOW+2,GH)
-        self.assertEqual(log,{'missing':1})
+        self.assertEqual(log,{'missing':1,'recovered':1})
         self.assertEqual(m.update(pending,None,NOW+200000,GH)[1],{'unavailable':1})
         self.assertEqual(m.update(pending,rows,NOW+3600,GH)[1],{'returned':1})
-        self.assertEqual(m.update(pending,rows[1:],NOW+172801,GH)[1],{'missing':1})
+        self.assertEqual(m.update(pending,rows[1:],NOW+172801,GH)[1],{})
         self.assertEqual(m.update(pending,rows[1:],NOW+172802,GH)[1],{'check-closure':1})
         self.assertEqual(m.update(init,[('a',False,'SG','v1')],NOW+1,GH)[1],{'moved-or-reclassified':1})
+
+    def test_complete_empty_and_incomplete_responses(self):
+        for provider, payload in [('greenhouse', {'jobs': [], 'meta': {'total': 0}}),
+                                  ('ashby', {'jobs': []}), ('lever', []),
+                                  ('smartrecruiters', {'content': [], 'offset': 0, 'totalFound': 0})]:
+            self.assertEqual(m.pages(provider, 'demo', lambda _: payload), [])
+        for payload in [{'jobs': [], 'meta': {'total': 1}}, {'jobs': [ROW, ROW]},
+                        {'jobs': {}, 'meta': {}}, {'jobs': [], 'meta': {'total': False}}]:
+            with self.assertRaises(m.BoardError):
+                m.pages(*GH, lambda _: payload)
+        rows = [('a', True, 'Hangzhou', 'v1')]
+        old, _ = m.update({}, rows, NOW, GH)
+        empty, log = m.update(old, [], NOW+1, GH)
+        self.assertEqual(log, {'empty-board': 1, 'missing': 1})
+        self.assertEqual(empty['failures'], 0)
+        self.assertEqual(m.update(empty, [], NOW+2, GH)[1], {})
+        self.assertEqual(m.update(empty, rows, NOW+3, GH)[1], {'returned': 1, 'nonempty-again': 1})
+        self.assertNotIn('empty-board', m.update({}, [('x', False, 'US', 'v1')], NOW, GH)[1])
+
+    @patch.object(m, 'PAGE', 1)
+    def test_partial_pagination(self):
+        row = dict(id=2, name='Lab', location={'city': '杭州'})
+        for last in [dict(totalFound=3, offset=1, content=[]), dict(totalFound=2, offset=0, content=[]),
+                     dict(totalFound=2, offset=1, content=[]), dict(totalFound=2, offset=1, content=[row])]:
+            pages = iter([dict(totalFound=2, offset=0, content=[row]), last])
+            with self.assertRaises(m.BoardError):
+                m.pages('smartrecruiters', 'test', lambda _: next(pages))
+        with patch.object(m, 'MAX_PAGES', 1), self.assertRaises(m.BoardError):
+            m.pages('smartrecruiters', 'test', lambda _: dict(totalFound=2, offset=0, content=[row]))
+
+    def test_unfiltered_drop_and_recovery(self):
+        rows = [(str(i), True, 'Shanghai', 'same') for i in range(10)]
+        for start, end, warn in [(10, 2, True), (5, 0, True), (10, 5, False), (4, 1, False)]:
+            old, _ = m.update({}, rows[:start], NOW, GH)
+            first, log = m.update(old, rows[:end], NOW+1, GH)
+            self.assertEqual('suspicious-drop' in log, warn)
+            if warn:
+                self.assertNotIn('missing', log)
+                self.assertEqual(first['total'], start)
+                self.assertEqual(m.update(first, rows[:start], NOW+2, GH)[1]['drop-recovered'], 1)
+                recent, hints = m.update(first, rows[:end], NOW+m.ABSENCE, GH)
+                self.assertEqual(hints, {})
+                reduced, log = m.update(recent, rows[:end], NOW+1+m.ABSENCE, GH)
+                self.assertEqual(reduced['total'], end)
+                self.assertEqual(log['check-closure'], start-end)
+                self.assertEqual(m.update(reduced, rows[:end], NOW+2+m.ABSENCE, GH)[1], {})
+        # Different numbers of matches on equally large complete boards.
+        old, _ = m.update({}, rows, NOW, GH)
+        changed = [(uid, False, 'US', sig) for uid, _, _, sig in rows]
+        moved, log = m.update(old, changed, NOW+1, GH)
+        self.assertEqual(log, {'moved-or-reclassified': 10})
+        self.assertEqual(m.update(moved, rows, NOW+2, GH)[1], {'returned': 10})
+        old.pop('total')
+        self.assertNotIn('suspicious-drop', m.update(old, rows[:1], NOW+1, GH)[1])
+
+    def test_history_boundary_and_outage(self):
+        rows = [('a', True, 'China', m.digest('role'))]
+        t = NOW+1
+        old, _ = m.update({}, rows, NOW, GH)
+        absent, _ = m.update(old, [], t, GH)
+        failed, _ = m.update(absent, None, t+1, GH)
+        self.assertEqual(failed['ok'], t)
+        again, flags = m.update(failed, [], t+m.ABSENCE, GH)
+        self.assertEqual(flags, {'recovered': 1, 'missing': 1})
+        reviewed, flags = m.update(again, [], t+2*m.ABSENCE, GH)
+        self.assertEqual(flags, {'check-closure': 1})
+        self.assertEqual(m.update(reviewed, rows, t+5*86400, GH)[1]['returned'], 1)
+        closed = reviewed['roles'][m.digest('a')]
+        self.assertNotIn('closedAt', closed)
+        closed['closedAt'] = t+2*m.ABSENCE
+        reopened, flags = m.update(reviewed, rows, t+5*86400, GH)
+        self.assertEqual(flags, {'reopened': 1, 'nonempty-again': 1})
+        self.assertEqual(m.update(reopened, rows, t+6*86400, GH)[1], {})
+        for offset, expected in [(-1, 'reopened'), (0, 'new')]:
+            then = closed['closedAt']+m.RETENTION+offset
+            self.assertEqual(m.update(reviewed, rows, then, GH)[1][expected], 1)
+        self.assertEqual(m.update(absent, [], t+m.RETENTION, GH)[0]['roles'], {})
+
+    def test_commitments_and_topics(self):
+        for title in ['Contract Manager', 'Internal Auditor', 'Internals Developer']:
+            self.assertTrue(m.candidate(title, 'Permanent'))
+        for value in ['Contractor', 'Salaried Independent Contractor', 'Intern', 'Internship',
+                      'Co-op', 'Student Only', 'Freelance', 'Gig']:
+            self.assertFalse(m.candidate('Analyst', value))
+        for value in ['PartTime', 'part-time', 'PART_TIME', 'Temporary', 'Contract', 'Fixed term']:
+            self.assertIsNone(m.candidate('Analyst', value))
+        for kind, payload in [
+            ('ashby', {'jobs': [dict(ROW, employmentType='PartTime')]}),
+            ('greenhouse', {'jobs': [dict(ROW, employmentType='CONTRACT')]}),
+            ('lever', [dict(id='a', text='Lab', categories={'location': '杭州', 'commitment': 'Temporary'})]),
+            ('smartrecruiters', dict(totalFound=1, offset=0, content=[dict(
+                id='a', name='Lab', typeOfEmployment={'id': 'contract', 'label': 'Contract'}, location='上海')]))]:
+            self.assertIsNone(m.pages(kind, 'demo', lambda _: payload)[0][1])
+        for variant in ['employer of record', 'employer-of-record']:
+            topics = m.questions(*GH, '12', lambda _: {'questions': [{'label': variant}]})
+            self.assertEqual(list(topics), ['terms'])
+        rows = [('12', True, 'Remote China', 'v1')]
+        _, flags = m.update({}, rows, NOW, GH, self.fail, [0])
+        self.assertEqual(flags, {'baseline': 1})
+        snap, flags = m.update({}, rows, NOW, GH, lambda _: {}, [1])
+        self.assertEqual(flags['form-unavailable'], 1)
+        self.assertEqual(snap['failures'], 0)
+
+    def test_two_boards_same_id_isolation(self):
+        data = {'jobs': [dict(employerId='demo', url='https://jobs.smartrecruiters.com/'+x+'/1')
+                         for x in ['REXEL1', 'rexel1']]}
+        def fetch(url):
+            if '/REXEL1/' in url:
+                raise TimeoutError('SENTINEL')
+            return dict(totalFound=1, offset=0, content=[dict(id='1', name='Lab', location='上海')])
+        state, report, count = m.monitor(data, {}, NOW, fetch)
+        self.assertEqual((len(state), count), (2, 1))
+        self.assertNotIn('SENTINEL', json.dumps([state, report]))
+        self.assertEqual(state['smartrecruiters/REXEL1']['failures'], 1)
+        self.assertEqual(len(state['smartrecruiters/rexel1']['roles']), 1)
+        healthy = lambda _: fetch('/rexel1/')
+        both, events, bad = m.monitor(data, state, NOW+1, healthy)
+        self.assertEqual((len(both), bad), (2, 0))
+        self.assertEqual(events[0]['flags'], {'baseline': 1, 'recovered': 1})
+        self.assertEqual(m.monitor(data, both, NOW+2, healthy)[1], [])
+
+    def test_redacted_files_and_recovery_gate(self):
+        import io
+        with TemporaryDirectory() as tmp:
+            root = m.Path(tmp)
+            data = {'jobs': [dict(employerId='demo', url='https://job-boards.greenhouse.io/demo/jobs/12')]}
+            def fetch(url):
+                if 'questions=true' in url:
+                    return {'questions': [{'label': 'SENTINEL based in China?'}]}
+                return {'jobs': [dict(ROW, title='SENTINEL')]}
+            scan = m.monitor(data, {}, NOW, fetch)
+            out = io.StringIO()
+            with patch('sys.stdout', out), patch('sys.stderr', out):
+                self.run_scan(root, scan)
+                source = root/'previous'
+                source.write_bytes(b'{SENTINEL')
+                args = ['monitor.py', '--out', str(root/'other'), '--previous', str(source)]
+                with patch('sys.argv', args), patch.object(m, 'monitor') as run, self.assertRaises(SystemExit):
+                    m.main()
+                run.assert_not_called()
+                self.assertFalse((root/'other').exists())
+            logs = out.getvalue() + ''.join(p.read_text() for p in root.rglob('*')
+                                            if p.is_file() and p != source)
+            self.assertNotIn('SENTINEL', logs)
+
+    def test_history_validation_and_summary_failure(self):
+        record = {'fingerprint': m.digest('title'), 'missing': NOW}
+        valid = {'greenhouse/demo': {'ok': NOW, 'failures': 0, 'roles': {m.digest('1'): record}}}
+        with TemporaryDirectory() as tmp:
+            root = m.Path(tmp)
+            source = root/'previous.json'
+            source.write_text(json.dumps(valid))
+            self.assertEqual(m.previous_state(source), valid)
+            with patch('builtins.print') as warn:
+                self.assertEqual(m.previous_state(None), {})
+                warn.assert_called_once()
+            for payload in [b'\xff', b'{SENTINEL', b'{}', b'{"version":3}', b'[]',
+                            b'{"ashby/demo":{"ok":2,"failures":0,"roles":{"key":"SENTINEL"}}}']:
+                source.write_bytes(payload)
+                with self.assertRaisesRegex(SystemExit, 'Recovery required') as err:
+                    m.previous_state(source)
+                self.assertNotIn('SENTINEL', str(err.exception))
+            (root/'summary').mkdir()
+            with self.assertRaises(OSError):
+                self.run_scan(root, (valid, [], 0))
+            self.assertEqual((root/'output').read_text(), '')
 
     def test_no_raw_outputs(self):
         d={'jobs':[dict(employerId='demo',url='https://job-boards.greenhouse.io/sample/jobs/12')]}

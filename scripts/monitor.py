@@ -6,7 +6,6 @@ import os
 import re
 import time
 from collections import Counter
-from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -33,11 +32,16 @@ API = {
 HOSTS = {urlsplit(u).hostname for u in API.values()} | {'jobs.lever.co'}
 SLUG = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,89}')
 REGION = re.compile(r'杭州|上海|中国|Hang[ -]?zhou|Shang[ -]?hai|Mainland China|\b(?:CN|CHN|China|PRC)\b', re.I)
-EXCLUDED = re.compile(r'实习|劳务派遣|独立承包|兼职|\b(intern(ship)?s?|co-op|freelanc(er|e)|contractor|part[ -]time|temporary)\b', re.I)
+EXCLUDED = re.compile(
+    r'实习|劳务派遣|独立承包|自由职业|仅限在校生|零工|'
+    r'\b(intern(ship)?s?|co[ -]?op|freelanc(er|e)|contractors?|gig work|student[ -]only)\b', re.I)
+UNCERTAIN = re.compile(r'兼职|临时工|\b(part[ -]?time|temporary|fixed[ -]term)\b', re.I)
+ABSENCE = 48 * 3600
+RETENTION = 180 * 86400
 TOPICS = {
     'residency': r'based in|reside|residing|relocat|commut|常驻|搬迁',
     'hours': r'time[ -]?zone|overlap|EST hours|US hours|intensity|weekend|时区|周末',
-    'terms': r'contractor|employer of record|employment type|eor\b|劳动合同',
+    'terms': r'contractor|employer[ -]of[ -]record|employment type|eor\b|劳动合同',
     'travel': r'travel|出差',
     'language': r'fluency|fluent|Mandarin|working English|工作语言',
     'pay-unit': r'\b(?:USD|RMB|CNY)\b',
@@ -85,6 +89,36 @@ def read(url, html=False):
     return body if html else json.loads(body)
 
 
+def candidate(title, term):
+    """Only a discovery hint. Missing hours or type never establish regular employment."""
+    if EXCLUDED.search(title):
+        return False
+    values = [term.get(k) for k in ('id', 'label', 'name')] if isinstance(term, dict) else [term]
+    terms = {re.sub(r'[\s_-]+', '', str(x)).lower() for x in values if x}
+    if terms & {'intern', 'internship', 'student', 'studentonly', 'workingstudent',
+                'apprenticeship', 'contractor', 'independentcontractor', 'salariedcontractor', 'salariedindependentcontractor',
+                'freelance', 'freelancer', 'gig', 'coop', 'laborcontractor', 'dispatch'}:
+        return False
+    if any(EXCLUDED.search(str(x)) for x in values if x):
+        return False
+    # Keep ambiguous commitments out of automatic matching. A contract manager
+    # can be a permanent employee, so never reject the word "contract" globally.
+    if UNCERTAIN.search(title) or re.search(r'\bcontract\s*$|\(contract\)', title, re.I):
+        return None
+    if terms and (terms & {'contract', 'parttime', 'temporary', 'temp', 'fixedterm'}
+                  or not terms & {'permanent', 'regular', 'fulltime', 'employee', '全职'}):
+        return None
+    return True
+
+
+def count(value):
+    if type(value) is int and value >= 0:
+        return value
+    if isinstance(value, str) and re.fullmatch('[0-9]+', value):
+        return int(value)
+    raise BoardError('invalid count')
+
+
 def pages(kind, board, fetch=read):
     if kind not in API or not SLUG.fullmatch(board) or '..' in board:
         raise BoardError('bad board')
@@ -97,19 +131,25 @@ def pages(kind, board, fetch=read):
         if kind == 'smartrecruiters':
             url += f'?offset={len(rows)}&limit={PAGE}'
         doc = fetch(url)
+        if kind != 'lever' and not isinstance(doc, dict):
+            raise BoardError('invalid response')
         if kind == 'smartrecruiters':
             if total is None:
-                total = int(doc['totalFound'])
-            if total != int(doc['totalFound']) or int(doc.get('offset', len(rows))) != len(rows):
+                total = count(doc['totalFound'])
+            if total != count(doc['totalFound']) or count(doc['offset']) != len(rows):
                 raise BoardError('changing board')
             block = doc['content']
         elif kind == 'lever':
             block = doc
         else:
-            block = doc['jobs']
+            block = doc.get('jobs')
             if kind == 'greenhouse':
-                total = doc.get('meta', {}).get('total')
-        if not isinstance(block, list):
+                meta = doc.get('meta', {})
+                if not isinstance(meta, dict):
+                    raise BoardError('invalid metadata')
+                if 'total' in meta:
+                    total = count(meta['total'])
+        if not isinstance(block, list) or (kind in ('lever', 'smartrecruiters') and len(block) > PAGE):
             raise BoardError('incomplete response')
         for job in block:
             uid = str(job.get('id') or job.get('uuid') or '')
@@ -134,15 +174,17 @@ def pages(kind, board, fetch=read):
                 term = job.get('employmentType') or job.get('typeOfEmployment')
             # Match only location metadata, never a passing mention in description text.
             geo = json.dumps(place, ensure_ascii=False)
-            eligible = bool(REGION.search(geo)) and not EXCLUDED.search(title + ' ' + str(term))
-            rows.append((uid, eligible and job.get('isListed', True), geo, digest([
+            if type(job.get('isListed', True)) is not bool:
+                raise BoardError('invalid posting metadata')
+            relevant = job.get('isListed', True) and bool(REGION.search(geo))
+            rows.append((uid, relevant and candidate(title, term), geo, digest([
                 title, place, term, job.get('workplaceType'), job.get('isRemote'),
                 job.get('descriptionPlain'), job.get('updated_at'), job.get('releasedDate')
             ])))
         if total is not None:
-            if len(rows) == int(total):
+            if len(rows) == total:
                 return rows
-            if not block or kind != 'smartrecruiters' or len(rows) > int(total):
+            if not block or kind != 'smartrecruiters' or len(rows) > total:
                 raise BoardError('missing page')
         elif kind != 'lever' or len(block) < PAGE:
             return rows
@@ -190,26 +232,71 @@ def questions(kind, board, uid, fetch=read):
 
 
 def update(previous, rows, now, key, fetch=read, budget=None):
+    """Track identities within one provider and exact board token."""
     kind, board = key
-    old = previous.get('roles', {})
     events = Counter()
+    old = previous.get('roles', {})
     if rows is None:
         events['unavailable'] += 1
-        return {**previous, 'failures': previous.get('failures', 0)+1}, events
+        # Preserve evidence and identity but interrupt any absence streak.
+        failed = {**previous, 'failures': previous.get('failures', 0) + 1}
+        failed.pop('dropSince', None)
+        if old:
+            failed['roles'] = {}
+            for token, entry in old.items():
+                record = dict(entry)
+                if 'missing' in record:
+                    record.setdefault('inactive', record.pop('missing'))
+                failed['roles'][token] = record
+        return failed, events
+
+    if previous.get('failures'):
+        events['recovered'] += 1
     current = {}
-    if not rows and old:
-        # Bulk disappearances are outages until checked, even when the response was HTTP 200.
-        return update(previous, None, now, key)
+    total = len(rows)
+    trusted = previous.get('total')
+    empty = total == 0
+    if empty != previous.get('empty', False):
+        events['empty-board' if empty else 'nonempty-again'] += 1
+    state = {'ok': now, 'failures': 0, 'roles': current, 'total': total, 'empty': empty}
+    # Count the entire provider inventory, never the filtered China subset.
+    drop = trusted is not None and trusted >= 5 and 2 * total < trusted
+    pending = False
+    if drop:
+        since = previous.get('dropSince', now)
+        if 'dropSince' not in previous:
+            events['suspicious-drop'] += 1
+        if now - since < ABSENCE:
+            state.update(total=trusted, dropSince=since)
+            pending = True
+        else:
+            events['drop-confirmed'] += 1
+    elif 'dropSince' in previous:
+        events['drop-recovered'] += 1
+
+    # The inactive marker is immutable until return. Prune at exactly 180 days.
+    old = {k: v for k, v in old.items()
+           if now - v.get('closedAt', v.get('inactive', v.get('missing', now))) < RETENTION}
     for uid, relevant, geo, fingerprint in rows:
         token = digest(uid)
         before = old.get(token, {})
         if not relevant:
+            if relevant is None:
+                events['check-terms'] += 1
             if before:
-                events['moved-or-reclassified'] += 1
+                if not before.get('moved') and 'closedAt' not in before:
+                    events['moved-or-reclassified'] += 1
+                record = {**before, 'moved': True}
+                record.setdefault('inactive', before.get('missing', now))
+                record.pop('missing', None)
+                current[token] = record
             continue
         if not before:
             events['new' if 'ok' in previous else 'baseline'] += 1
-        elif before.get('missing') is not None:
+        elif 'closedAt' in before:
+            # Reserved for explicitly confirmed historical closures only.
+            events['reopened'] += 1
+        elif 'missing' in before or 'inactive' in before:
             events['returned'] += 1
         elif before['fingerprint'] != fingerprint:
             events['changed'] += 1
@@ -234,15 +321,75 @@ def update(previous, rows, now, key, fetch=read, budget=None):
                 events['form-unavailable'] += 1
         current[token] = record
     present = {digest(uid) for uid, *_ in rows}
-    for token in old.keys()-present:
-        entry = old[token]
-        since = entry.get('missing', now)
-        if now-since >= 48*3600:
+    for token in old.keys() - present:
+        entry = dict(old[token])
+        current[token] = entry
+        if 'closedAt' in entry or entry.get('moved') or entry.get('review'):
+            continue
+        # An anomalous first sample starts a provisional clock only. A second
+        # trustworthy absence is required and can only request human review.
+        since = entry.setdefault('missing', now)
+        entry.setdefault('inactive', since)
+        if not pending and now - since >= ABSENCE:
             events['check-closure'] += 1
-        else:
-            current[token] = {**entry, 'missing':since}
+            entry['review'] = True
+        elif not pending and 'missing' not in old[token]:
             events['missing'] += 1
-    return {'ok':now,'failures':0,'roles':current}, events
+    return state, events
+
+
+def valid_state(snapshot):
+    """Accept the existing unversioned cache and the extended per-board record."""
+    def number(x):
+        return type(x) is int and x >= 0
+
+    def hashed(x):
+        return isinstance(x, str) and re.fullmatch('[0-9a-f]{24}', x)
+
+    if not isinstance(snapshot, dict) or not snapshot:
+        return False
+    for name, board in snapshot.items():
+        kind, _, token = name.partition('/')
+        if kind not in API or not SLUG.fullmatch(token) or '..' in token:
+            return False
+        if not isinstance(board, dict) or not number(board.get('failures')):
+            return False
+        if set(board) - {'roles', 'ok', 'failures', 'total', 'empty', 'dropSince'}:
+            return False
+        if any(not number(board[k]) for k in ('ok', 'total', 'dropSince') if k in board):
+            return False
+        if 'ok' not in board:
+            if not board['failures'] or set(board) != {'failures'}:
+                return False
+            continue
+        if not isinstance(board.get('roles'), dict) or type(board.get('empty', False)) is not bool:
+            return False
+        for uid, role in board['roles'].items():
+            if not hashed(uid) or not isinstance(role, dict) or not hashed(role.get('fingerprint')):
+                return False
+            dates = {'missing', 'inactive', 'checked', 'closedAt'}
+            if set(role) - dates - {'fingerprint', 'form', 'review', 'moved'}:
+                return False
+            if any(not number(role[k]) for k in dates & role.keys()):
+                return False
+            if any(type(role[k]) is not bool for k in ('review', 'moved') if k in role):
+                return False
+            if ('form' in role) != ('checked' in role) or ('form' in role and not hashed(role['form'])):
+                return False
+    return True
+
+
+def previous_state(path):
+    if path is None:
+        print('::warning::Board history unavailable. Baseline only. Check continuity.')
+        return {}
+    try:
+        state = json.loads(path.read_text(encoding='utf-8'))
+        if valid_state(state):
+            return state
+    except (OSError, ValueError, RecursionError):
+        pass
+    raise SystemExit('Invalid board history. Recovery required from a trusted main snapshot.')
 
 
 def monitor(data, prior, now, fetch=read):
@@ -263,7 +410,7 @@ def monitor(data, prior, now, fetch=read):
             rows = None
         state[name], events = update(previous, rows, now, key, fetch, budget)
         fails = state[name]['failures']
-        if fails >= 3:
+        if fails == 3:
             events['repeated-failure'] += 1
         if fails:
             bad += 1
@@ -278,7 +425,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     data = json.loads((ROOT/'docs/data/dashboard.json').read_text())
-    previous = json.loads(args.previous.read_text()) if args.previous else {}
+    previous = previous_state(args.previous)
     if data['schemaVersion'] != 2:
         print('Registry pending. Continue standard posting triage.')
         return

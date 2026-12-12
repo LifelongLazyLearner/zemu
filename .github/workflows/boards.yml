@@ -71,7 +71,7 @@ jobs:
         with:
           name: board-state
           path: ${{ runner.temp }}/boards/
-          retention-days: 14
+          retention-days: 90
           if-no-files-found: warn
   live:
     if: github.ref == 'refs/heads/main'
