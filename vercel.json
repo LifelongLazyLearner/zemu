@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "node --check docs/app.js && node scripts/check.mjs && node scripts/privacy.test.mjs && node scripts/indexing.mjs",
+  "buildCommand": "node --check docs/app.js && node scripts/check.mjs && node scripts/privacy.test.mjs",
   "outputDirectory": "docs",
   "headers": [
     {
@@ -9,10 +9,6 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
         }
       ]
     },
@@ -22,6 +18,10 @@
         {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         },
         {
           "key": "Content-Security-Policy",
