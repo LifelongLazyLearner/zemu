@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "checkedAt": "2026-12-12T02:32:50Z",
+  "checkedAt": "2026-12-12T03:53:19Z",
   "employers": [
     {
       "employerId": "pettichat",
@@ -1518,8 +1518,8 @@
         "schedule": "每周计划工时 40 小时。",
         "location": "杭州，包含外勤销售，不支持远程。"
       },
-      "verifiedAt": "2026-12-11",
-      "reviewUntil": "2026-12-15T01:00:00Z"
+      "verifiedAt": "2026-12-12",
+      "reviewUntil": "2026-12-19T01:00:00Z"
     },
     {
       "id": "standard-chartered-60045",
@@ -1545,8 +1545,8 @@
         "location": "杭州，雇主注明办公室工作。",
         "collaboration": "使用首席投资办公室提供的市场更新和投资观点服务客户。"
       },
-      "verifiedAt": "2026-12-11",
-      "reviewUntil": "2026-12-15T01:00:00Z"
+      "verifiedAt": "2026-12-12",
+      "reviewUntil": "2026-12-19T01:00:00Z"
     },
     {
       "id": "amat-r2631528",
@@ -2081,29 +2081,6 @@
       }
     },
     {
-      "id": "zeno-product-manager-robotics",
-      "title": "Product Manager, Robotics",
-      "family": "产品",
-      "cities": [
-        "杭州"
-      ],
-      "pool": "local",
-      "mode": "办公方式未披露",
-      "url": "https://www.zenobot.ai/careers#product-program-service-deployment:~:text=Product%20Manager%2C%20Robotics",
-      "reviewUntil": "2026-12-15T01:00:00Z",
-      "applyUrl": "https://www.zenobot.ai/careers",
-      "evidence": "https://www.zenobot.ai/careers",
-      "roleSummary": "研究用户工作流和任务需求，定义机器人功能、优先级与验收标准；与工程团队推进原型和试点，并依据用户反馈与任务数据迭代路线图。属于机器人产品、项目、服务与部署团队。",
-      "source": "official",
-      "verifiedAt": "2026-12-08",
-      "employerId": "zeno",
-      "workMode": "未披露",
-      "seniority": "未披露",
-      "workplaceEvidence": {
-        "autonomy": "确定机器人功能的优先级与验收标准。"
-      }
-    },
-    {
       "id": "turing-market-ai-fullstack",
       "title": "AI 全栈开发工程师",
       "family": "工程",
@@ -2113,20 +2090,22 @@
       "pool": "local",
       "mode": "办公方式未披露",
       "url": "https://www.turingmarket.ai/careers.html#open-roles",
-      "reviewUntil": "2026-12-15T01:00:00Z",
+      "reviewUntil": "2026-12-17T01:00:00Z",
       "applyUrl": "https://www.turingmarket.ai/careers.html#open-roles",
       "evidence": "https://www.turingmarket.ai/careers.html",
       "roleSummary": "端到端负责 Agent 产品核心模块，从方案设计、全栈开发到上线迭代；建设内容生成、分镜拆解和素材匹配能力，搭建评测集、指标和自动化评测管线，并对长任务的性能、可靠性与成本负责。",
       "source": "official",
-      "verifiedAt": "2026-12-08",
+      "verifiedAt": "2026-12-12",
       "employerId": "turing-market",
       "workMode": "未披露",
       "seniority": "未披露",
       "workplaceEvidence": {
-        "autonomy": "从设计到上线负责核心模块。"
+        "autonomy": "从设计到上线负责核心模块。",
+        "application": "官网要求随简历附上代表作品、项目或代码仓库链接。"
       },
       "employmentType": "full_time",
-      "salary": "20–40K（官网未标周期）"
+      "salary": "20–40K（官网未标周期）",
+      "experience": "需主导过从零到一的完整产品，应届生需有半年以上相关项目或实习经历。"
     },
     {
       "id": "efflora-data-research",
@@ -2138,17 +2117,19 @@
       "pool": "local",
       "mode": "办公室",
       "url": "https://efflora.ai/zh/careers/data-researcher",
-      "reviewUntil": "2026-12-15T01:00:00Z",
+      "reviewUntil": "2026-12-17T01:00:00Z",
       "applyUrl": "https://efflora.ai/zh/careers/data-researcher",
       "evidence": "https://efflora.ai/zh/careers/data-researcher",
       "roleSummary": "正式岗位负责把 Coding、Terminal、GUI 和多模态真实场景转化为可运行、可复现、可自动评测的 Agent 任务，设计 Verifier 与评分规则，维护多模型评测流程，分析失败原因并交付数据质量与能力边界报告。",
       "source": "official",
-      "verifiedAt": "2026-12-08",
+      "verifiedAt": "2026-12-12",
       "employerId": "efflora",
       "workMode": "现场",
       "seniority": "未披露",
       "workplaceEvidence": {
-        "location": "杭州西溪八方城，线下办公。"
+        "location": "杭州西溪八方城，线下办公。",
+        "schedule": "招聘页写明 10:30 上班、下班时间灵活，无大小周。",
+        "application": "社招可直接投递。邮件标题需注明社招，并附简历和项目或作品链接。"
       },
       "experience": "社招要求至少 3 年数据或评测等相关经验，独立负责过评测或数据产线",
       "employmentType": "regular"
@@ -2163,19 +2144,21 @@
       "pool": "local",
       "mode": "办公方式未披露",
       "url": "https://kiraify.cn/jobs/visual-designer",
-      "reviewUntil": "2026-12-15T01:00:00Z",
+      "reviewUntil": "2026-12-17T01:00:00Z",
       "applyUrl": "https://kiraify.cn/jobs/visual-designer",
       "evidence": "https://kiraify.cn/jobs/visual-designer",
       "roleSummary": "负责二次元数字名片业务的整体视觉与设计规范，端到端完成 App 界面设计和设计走查，产出卡面、主题身份及品牌营销资产，并与产品、研发和内容团队协作推进上线；同时沉淀 AI 辅助设计方法和团队规范。",
       "source": "official",
-      "verifiedAt": "2026-12-08",
+      "verifiedAt": "2026-12-12",
       "employerId": "kiraify",
       "workMode": "未披露",
       "seniority": "未披露",
       "workplaceEvidence": {
         "autonomy": "负责数字名片的视觉规范与界面设计。"
       },
-      "employmentType": "full_time"
+      "employmentType": "full_time",
+      "requisitionId": "D30518",
+      "experience": "要求有完整的 App 界面设计经验，作品集需呈现设计思路和最终效果。"
     },
     {
       "id": "coupang-8179229",
