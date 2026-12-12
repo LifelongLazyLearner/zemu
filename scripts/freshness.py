@@ -371,7 +371,7 @@ def main():
     args = parser.parse_args()
     if args.scheduled_cache:
         require(not args.as_of and not args.dashboard and not args.json)
-        require(os.environ.get('GITHUB_EVENT_NAME') == 'schedule'
+        require(os.environ.get('GITHUB_EVENT_NAME') in ('schedule', 'workflow_dispatch')
                 and os.environ.get('GITHUB_REF') == 'refs/heads/main'
                 and os.environ.get('GITHUB_REPOSITORY') == REPO)
         scheduled(json.loads(DASHBOARD.read_text(encoding='utf-8')), args.scheduled_cache, datetime.now(UTC))

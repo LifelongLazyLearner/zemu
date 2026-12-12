@@ -105,6 +105,8 @@ The initial 2026-12-11 import used the public job snapshot and company directory
 
 ### Board history recovery
 
+Leave reset_baseline off for normal dispatches. Only after confirming corrupt history, preserve the last usable artifact and run Employer boards on main with reset_baseline enabled once. This skips restore for that manual run only. Check baselineOnly, individual failures, state upload and cache save before relying on the next comparison. A manual Market freshness run reads history without saving to the scheduled cache. Manual runs can restore operational coverage but never establish that cron fired.
+
 Check review.json for baselineOnly and priorSuccessOver36h. These describe observation gaps, not closures. When continuity is uncertain, use the most recent complete main Employer boards run before the gap. A health failure can still have a valid snapshot. Exclude branch probes. Download the original board-state ZIP from that run without repacking it. In a temporary directory outside the repository, set RUN_ID to the run number from the Actions URL (the numeric run ID) and WORK to the absolute temporary directory path. From the repository root run
 
 ```sh

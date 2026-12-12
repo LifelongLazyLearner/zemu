@@ -304,6 +304,18 @@ class Schedules(unittest.TestCase):
             self.assertEqual(f.cache_read(cache, int(NOW.timestamp()))[2], 'restored')
             self.assertIn('hangzhou-supply', logs)
 
+    def test_manual_observation_only_on_main(self):
+        env = dict(GITHUB_REF='refs/heads/main', GITHUB_REPOSITORY=f.REPO,
+                   GITHUB_EVENT_NAME='workflow_dispatch')
+        with patch.dict(f.os.environ, env), patch('sys.argv', ['freshness.py','--scheduled-cache','sample']), patch.object(f, 'scheduled') as observe:
+            f.main()
+            observe.assert_called_once()
+            for key, value in [('GITHUB_REF','refs/heads/fix/sample'), ('GITHUB_REPOSITORY','other'),
+                               ('GITHUB_EVENT_NAME','pull_request')]:
+                with patch.dict(f.os.environ, {key:value}), self.assertRaises(ValueError):
+                    f.main()
+            observe.assert_called_once()
+
     def test_cli_offline_and_production_clock(self):
         with TemporaryDirectory() as tmp:
             path = Path(tmp)/'fixture.json'
