@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import freshness as f
+import schedule_status as status
 
 NOW = f.instant('2026-12-12T03:19:00Z')  # Saturday
 DAY = 24 * 3600
@@ -63,6 +64,46 @@ def check(d, now=NOW, pages=None, previous=None):
     stub = history() if pages is None else pages
     snapshot = f.assess(report, now, previous['metrics'], previous['levels'], stub.__getitem__)
     return report, snapshot
+
+
+class ScheduleStatus(unittest.TestCase):
+    def test_rollout_and_outage(self):
+        empty = lambda path: {'workflow_runs': [], 'total_count': 0}
+        first = status.FIRST['freshness']
+        before = status.observe(first-timedelta(seconds=1), empty)
+        self.assertEqual(before['boards']['state'], 'no-scheduled-history')
+        self.assertEqual(before['freshness']['state'], 'not-due')
+        self.assertEqual(status.observe(first, empty)['freshness']['state'], 'no-scheduled-history')
+        self.assertEqual(status.observe(first, {}.__getitem__)['boards']['state'], 'unknown')
+        self.assertEqual(status.observe(first, empty)['triage']['state'], 'not-due')
+        friday = f.instant('2026-12-18T00:30:00Z')
+        self.assertEqual(status.observe(friday, empty)['triage']['sinceUTC'], friday.isoformat())
+        self.assertEqual(status.observe(friday-timedelta(seconds=1), empty)['triage']['sinceUTC'],
+                         status.FIRST['triage'].isoformat())
+        for name, cron in [('boards','8 0 * * *'), ('triage','30 0 * * 2,5'), ('freshness','37 1,13 * * *')]:
+            workflow = Path(__file__).resolve().parents[1]/'.github/workflows'/f'{name}.yml'
+            self.assertIn(f"cron: '{cron}'", workflow.read_text())
+
+    def test_old_rerun_and_wrong_scope(self):
+        pages = history()
+        row = next(iter(v for k,v in pages.items() if k.startswith('/workflows/boards')))['workflow_runs'][0]
+        row.update(conclusion='success', run_attempt=2)
+        def board(now):
+            return status.observe(now, pages.__getitem__)['boards']
+        self.assertEqual(board(NOW)['state'], 'observed-since-slot')
+        self.assertEqual(board(NOW+timedelta(days=1))['state'], 'none-since-slot')
+        row.update(status='in_progress', conclusion=None)
+        self.assertEqual(board(NOW)['status'], 'in_progress')
+        row.update(event='push')
+        self.assertEqual(board(NOW)['state'], 'unknown')
+
+    def test_transport(self):
+        with patch.object(status.subprocess, 'check_output') as call:
+            for response in (b'{}\n302', b'not-json\n200', b'{}\n403'):
+                call.return_value = response
+                self.assertEqual(status.observe(NOW)['boards']['state'], 'unknown')
+            call.return_value = b'{"workflow_runs":[],"total_count":0}\n200'
+            self.assertEqual(status.observe(NOW)['boards']['state'], 'no-scheduled-history')
 
 
 class Forecast(unittest.TestCase):
