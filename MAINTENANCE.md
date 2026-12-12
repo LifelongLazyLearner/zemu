@@ -18,6 +18,9 @@ node scripts/check.mjs
 node scripts/privacy.test.mjs
 node scripts/test.mjs
 python3 -B scripts/triage_test.py
+python3 -B scripts/monitor_test.py
+python3 -B scripts/freshness_test.py
+python3 -B scripts/pilot_test.py
 ```
 
 The checks cover the output file list, data shape, privacy regression cases, local HTTP paths and simulated DOM interactions. Verify mobile and desktop layouts, filters, saved jobs, external links and console errors in a browser. Check hiring status directly with employers' public sources.
@@ -47,11 +50,13 @@ The Posting triage workflow runs on main on Tuesdays and Fridays at 00:30 UTC. R
 
 For the first 30 days, compare weekly counts of unique new employers, new roles at known employers, active functions, engineering plus product share, employer concentration, one and two distinct workplace facts, missing profiles, link failures and review effort. Count new employers by identity across all historical tables. Measure the full dataset separately from the current feed. The check script reports snapshot metrics. Treat targets as diagnostics and never as admission rules. At day 90, revisit the first cohort without openings. Test mainland availability from real local networks before making availability claims. Evaluate a weekly digest before adding a subscription service. No tracking is required.
 
-When the Employer boards workflow is installed, it checks registered public feeds daily at 00:08 UTC. Review the summary and the review.json file in board-state. Never promote automated findings directly. A board needs a successful fetch before you report it as monitored. Missing, partial or repeated pages and 48-hour absence hints require inspection. Website-only employers remain in manual rotation. Test the monitoring scripts with python3 -B scripts/monitor_test.py when available. Track owner review time against a two-hour weekly pilot budget. The founder reviews each weekly data PR and all eligibility changes. No auto-merge.
+When the Employer boards workflow is installed, it checks registered public feeds daily at 00:08 UTC. Review the summary and the review.json file in board-state. Never promote automated findings directly. A board needs a successful fetch before you report it as monitored. Missing, partial or repeated pages and 48-hour absence hints require inspection. Website-only employers remain in manual rotation. Test the monitoring scripts with python3 -B scripts/monitor_test.py when available. Track owner review time against a two-hour weekly pilot budget. The operator may merge verified weekly data under the current rules. Refer eligibility rule changes to the owner.
+
+Run `git fetch origin main` in a full clone, then `python3 -B scripts/pilot.py` for the original cohort and upcoming review load. The report uses origin/main and first-parent merge dates. Keep actual first production sightings and successful board scans separate.
 
 ## Release and rollback
 
-Follow AGENTS.md. Inspect the raw diff, then review the Dashboard workflow in .github/workflows/check.yml. The owner merges the PR. Vercel deploys main from the repository root with the Other preset. vercel.json validates the build and publishes only docs/. No application secrets or package installation are required.
+Follow AGENTS.md. Inspect the raw diff, then review the Dashboard workflow in .github/workflows/check.yml. Use the routine merge procedure in AGENTS.md. Vercel deploys main from the repository root with the Other preset. vercel.json validates the build and publishes only docs/. No application secrets or package installation are required.
 
 The deployed configuration serves docs/ with a global indexing exclusion. Keep that exclusion and the existing live file comparison until the owner approves a separate cutover. Never run the legacy in-place indexing script on the working tree.
 
@@ -70,7 +75,7 @@ Review /, /hangzhou/ and /remote-china/ with and without JavaScript. Check both 
 
 Review each content entry against a dated employer source. Reference the registry by employerId and either a sourceKey or jobId. Use observedOn for the actual evidence review and updatedOn for substantive page edits. Never advance either on a rebuild. The generator omits examples for retired job IDs. Review removed examples and changes to referenced URLs, geography or employment terms in the data diff. Recheck the editorial text separately before making new claims. Keep live status and expiry filtering in the dashboard.
 
-Check the Vercel status for the merged SHA and compare https://zemu-brown.vercel.app/ and its assets, including /data/dashboard.json, with that commit. Record deployment and live verification separately. For rollback, open a revert PR and repeat verification after owner merge. If using GitHub Pages, publish main /docs and retest under the project subpath. Recheck security headers on any new host.
+Check the Vercel status for the merged SHA and compare https://zemu-brown.vercel.app/ and its assets, including /data/dashboard.json, with that commit. Record deployment and live verification separately. For rollback, open a revert PR and repeat verification after merge. If using GitHub Pages, publish main /docs and retest under the project subpath. Recheck security headers on any new host.
 
 ## Privacy and history
 
