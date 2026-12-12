@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "checkedAt": "2026-12-12T01:08:32Z",
+  "checkedAt": "2026-12-12T01:20:00Z",
   "employers": [
     {
       "employerId": "pettichat",
@@ -1714,11 +1714,11 @@
       "employmentType": "regular",
       "family": "销售合作",
       "cities": [
-        "上海"
+        "中国"
       ],
-      "pool": "local",
-      "mode": "办公方式未披露",
-      "workMode": "未披露",
+      "pool": "remote",
+      "mode": "中国远程",
+      "workMode": "远程",
       "seniority": "有经验",
       "experience": "要求有量化交易和市场微观结构经验",
       "url": "https://job-boards.greenhouse.io/databento/jobs/7507651-11",
@@ -1727,11 +1727,12 @@
       "applyUrl": "https://job-boards.greenhouse.io/databento/jobs/7507651-11",
       "evidence": "https://job-boards.greenhouse.io/databento/jobs/7507651-11",
       "workplaceEvidence": {
-        "location": "上海是原文列出的可选工作地之一。",
-        "autonomy": "负责技术销售全流程和客户使用案例。"
+        "location": "招聘页明确列出 Remote、上海和北京，并说明支持 100% 远程工作；申请表要求说明是否需要签证支持。",
+        "autonomy": "负责技术销售全流程和客户使用案例。",
+        "collaboration": "负责亚太区销售，与产品及客户团队协作服务开发者和量化客户。"
       },
-      "verifiedAt": "2026-12-11",
-      "reviewUntil": "2026-12-18T01:00:00Z"
+      "verifiedAt": "2026-12-12",
+      "reviewUntil": "2026-12-19T01:00:00Z"
     },
     {
       "id": "tal-think-8041186003",
