@@ -22,6 +22,15 @@
       stage('save');
       click('#detail .save-detail');
       check(find('#detail .save-detail').getAttribute('aria-pressed')==='true');
+      stage('cross-tab');
+      const drawer=find('#detail');
+      drawer.scrollTop=90;
+      const top=drawer.scrollTop;
+      window.dispatchEvent(new StorageEvent('storage',{key:'zemu.saved.v1'}));
+      check(!drawer.hidden && drawer.scrollTop===top);
+      click('#detail .follow');
+      check(!drawer.hidden && drawer.scrollTop===top);
+      check(find('#detail .follow').getAttribute('aria-pressed')==='true');
       if(view==='phone') click('#detail .close');
       click('#saved');
       check(find('#savedInfo').innerText.includes('复核期内 1'));
