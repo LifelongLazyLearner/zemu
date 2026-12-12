@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "checkedAt": "2026-12-12T03:53:19Z",
+  "checkedAt": "2026-12-12T06:47:13Z",
   "employers": [
     {
       "employerId": "pettichat",
@@ -184,7 +184,17 @@
       "checkedOn": "2026-12-12",
       "industry": "工业制造",
       "ownership": "跨国集团",
-      "ownershipSource": "https://assets.bosch.com/media/global/bosch_group/our_figures/pdf/bosch-annual-report-2025.pdf"
+      "ownershipSource": "https://assets.bosch.com/media/global/bosch_group/our_figures/pdf/bosch-annual-report-2025.pdf",
+      "channels": [
+        {
+          "channelId": "bosch-power-tools-smartrecruiters",
+          "provider": "smartrecruiters",
+          "boardToken": "BoschGroup",
+          "scope": "group",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "state-street",
@@ -231,7 +241,17 @@
       "product": "开发和运营移动游戏，上海团队参与实时多人游戏的客户端开发。",
       "audience": "游戏玩家及游戏开发团队。",
       "checkedOn": "2026-12-11",
-      "source": "https://job-boards.greenhouse.io/scopely/jobs/5196206008"
+      "source": "https://job-boards.greenhouse.io/scopely/jobs/5196206008",
+      "channels": [
+        {
+          "channelId": "scopely-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "scopely",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "agoda",
@@ -242,7 +262,17 @@
       "product": "在线旅行平台，上海的合作团队对接分销渠道，拓展住宿与旅行产品的合作。",
       "audience": "旅行者、住宿供应商及分销合作伙伴。",
       "checkedOn": "2026-12-11",
-      "source": "https://job-boards.greenhouse.io/agoda/jobs/8404854"
+      "source": "https://job-boards.greenhouse.io/agoda/jobs/8404854",
+      "channels": [
+        {
+          "channelId": "agoda-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "agoda",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "whatnot",
@@ -277,7 +307,17 @@
       "audience": "制药、生物技术及其他生命科学企业的业务与技术团队。",
       "source": "https://www.veeva.com/cn/",
       "extraSource": "https://careers.veeva.com/job/de53e456-9ab0-4aff-af62-78eea23877da/product-manager-shanghai-china/",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "veeva-lever",
+          "provider": "lever",
+          "boardToken": "veeva",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "coupang",
@@ -473,7 +513,17 @@
       "audience": "需要管理、追踪和结算合作营销项目的品牌和合作伙伴。",
       "source": "https://impact.com/careers/shanghai-jobs/",
       "extraSource": "https://job-boards.greenhouse.io/impact/jobs/8970833002",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "impact-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "impact",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "omp",
@@ -485,7 +535,17 @@
       "audience": "需要协调需求、产能和库存的企业计划团队。",
       "source": "https://careers.omp.com/jobs/china-shanghai/supply-chain-implementation-consultant-4669760101",
       "checkedOn": "2026-12-11",
-      "extraSource": "https://www.omp.com/"
+      "extraSource": "https://www.omp.com/",
+      "channels": [
+        {
+          "channelId": "omp-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "ompexternaljobboards",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "overview",
@@ -508,7 +568,25 @@
       "audience": "工业设备制造商、系统集成商和经销商。",
       "source": "https://www.rexel.com.cn/contact-us/",
       "extraSource": "https://jobs.smartrecruiters.com/rexel1/744000152621910",
-      "checkedOn": "2026-12-12"
+      "checkedOn": "2026-12-12",
+      "channels": [
+        {
+          "channelId": "rexel-smartrecruiters",
+          "provider": "smartrecruiters",
+          "boardToken": "rexel1",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        },
+        {
+          "channelId": "rexel-smartrecruiters-upper",
+          "provider": "smartrecruiters",
+          "boardToken": "REXEL1",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "sika",
@@ -520,7 +598,17 @@
       "audience": "工程承包商、建筑施工团队及工业制造商。",
       "source": "https://www.sika.cn/",
       "extraSource": "https://jobs.smartrecruiters.com/SikaAG/744000150001769-regional-supply-chain-manager-customer-service",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "sika-smartrecruiters",
+          "provider": "smartrecruiters",
+          "boardToken": "SikaAG",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "dsv",
@@ -544,7 +632,17 @@
       "audience": "寻求内容发行、品牌授权或联名商品合作的企业。",
       "source": "https://www.wildbrain.com/contact-us",
       "extraSource": "https://jobs.smartrecruiters.com/WildBrain/3743990016837201-partnerships-manager-",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "wildbrain-smartrecruiters",
+          "provider": "smartrecruiters",
+          "boardToken": "WildBrain",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "coface",
@@ -556,7 +654,17 @@
       "audience": "开展赊销、出口贸易或需要评估合作伙伴风险的企业。",
       "source": "https://www.coface.com.cn/",
       "extraSource": "https://jobs.smartrecruiters.com/Coface/744000162215659-partnership-manager-business-information",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "coface-smartrecruiters",
+          "provider": "smartrecruiters",
+          "boardToken": "Coface",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "guidepoint",
@@ -568,7 +676,17 @@
       "audience": "需要一手行业信息的投资、咨询和企业研究团队。",
       "source": "https://www.guidepoint.com/",
       "extraSource": "https://www.guidepoint.com/pressreleases/guidepoint-relocates-shanghai-office-to-strengthen-regional-presence/",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "guidepoint-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "guidepoint",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "abbvie",
@@ -616,7 +734,17 @@
       "audience": "在多个司法辖区组建和管理团队的企业。",
       "source": "https://www.g-p.com/",
       "extraSource": "https://job-boards.greenhouse.io/globalizationpartners/jobs/8208333003",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "gp-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "globalizationpartners",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "databricks",
@@ -641,7 +769,17 @@
       "audience": "车辆维修服务商和零配件渠道。",
       "source": "https://www.bosch.com.cn/our-company/bosch-in-china/",
       "extraSource": "https://jobs.smartrecruiters.com/boschgroup/744000151001070",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "bosch-aftermarket-smartrecruiters",
+          "provider": "smartrecruiters",
+          "boardToken": "BoschGroup",
+          "scope": "group",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "roland-berger",
@@ -653,7 +791,17 @@
       "audience": "需要制定战略、调整组织和落地转型计划的管理团队。",
       "source": "https://www.rolandberger.com/en/join/all-jobs/consultant-shanghai-beijing-ref4375e",
       "extraSource": "https://jobs.smartrecruiters.com/RolandBerger/744000157424654",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "roland-berger-smartrecruiters",
+          "provider": "smartrecruiters",
+          "boardToken": "RolandBerger",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "ge-vernova",
@@ -677,7 +825,17 @@
       "audience": "徒步、露营及户外旅行者。",
       "source": "https://seatosummit.com/pages/key-announcement",
       "extraSource": "https://jobs.smartrecruiters.com/seatosummitptyltd/744000161988939",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "sea-to-summit-smartrecruiters",
+          "provider": "smartrecruiters",
+          "boardToken": "seatosummitptyltd",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "sia",
@@ -688,7 +846,17 @@
       "product": "提供管理咨询及数据分析服务，在上海开展客户项目，涵盖实验设计、建模和分析应用交付。",
       "audience": "需要用数据支持经营决策和组织转型的企业团队。",
       "source": "https://jobs.smartrecruiters.com/Sia/744000129946589-senior-consultant-data-science-analytics",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "sia-smartrecruiters",
+          "provider": "smartrecruiters",
+          "boardToken": "Sia",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "lesaffre",
@@ -700,7 +868,17 @@
       "audience": "使用发酵原料开发食品及营养产品的制造商。",
       "source": "https://jobs.smartrecruiters.com/lesaffre/744000156744877",
       "checkedOn": "2026-12-11",
-      "extraSource": "https://www.lesaffre.com/wp-content/uploads/2025/08/CORPORATE-BROCHURE-2025_EN_web.pdf"
+      "extraSource": "https://www.lesaffre.com/wp-content/uploads/2025/08/CORPORATE-BROCHURE-2025_EN_web.pdf",
+      "channels": [
+        {
+          "channelId": "lesaffre-smartrecruiters",
+          "provider": "smartrecruiters",
+          "boardToken": "lesaffre",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "etas-shanghai",
@@ -713,7 +891,17 @@
       "audience": "需要汽车软件及工程项目交付的企业客户。",
       "source": "https://www.etas.com/en/contact/etas-in-china/",
       "extraSource": "https://jobs.smartrecruiters.com/BoschGroup/744000132551235-customer-project-manager-etas",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "etas-shanghai-smartrecruiters",
+          "provider": "smartrecruiters",
+          "boardToken": "BoschGroup",
+          "scope": "group",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "bosch-investment",
@@ -726,7 +914,17 @@
       "audience": "集团工业和消费品业务团队及其企业客户。",
       "source": "https://www.bosch.com.cn/our-company/bosch-in-china/",
       "extraSource": "https://jobs.smartrecruiters.com/boschgroup/744000106647455",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "bosch-investment-smartrecruiters",
+          "provider": "smartrecruiters",
+          "boardToken": "BoschGroup",
+          "scope": "group",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "adyen",
@@ -738,7 +936,17 @@
       "audience": "需要管理线上、线下及跨境收款的企业商户。",
       "source": "https://www.adyen.com/",
       "checkedOn": "2026-12-11",
-      "careers": "https://careers.adyen.com/locations/shanghai"
+      "careers": "https://careers.adyen.com/locations/shanghai",
+      "channels": [
+        {
+          "channelId": "adyen-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "adyen",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "monster",
@@ -750,7 +958,17 @@
       "audience": "面向饮料消费者，并通过销售渠道供货。",
       "source": "https://www.monsterenergy.com/en-us/",
       "extraSource": "https://job-boards.greenhouse.io/monsterenergyapac/jobs/4485674009",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "monster-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "monsterenergyapac",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "casetify",
@@ -762,7 +980,17 @@
       "audience": "希望保护和个性化电子设备的消费者。",
       "source": "https://www.casetify.com/",
       "extraSource": "https://job-boards.greenhouse.io/casetify/jobs/6233110004",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "casetify-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "casetify",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "fgs",
@@ -774,7 +1002,17 @@
       "audience": "需要处理企业声誉、资本市场沟通或重大业务变化的组织。",
       "source": "https://fgsglobal.com/",
       "extraSource": "https://job-boards.greenhouse.io/fgsglobal/jobs/5294142007",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "fgs-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "fgsglobal",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "databento",
@@ -785,7 +1023,17 @@
       "audience": "需要行情数据的量化交易团队、机构研究人员和开发者。",
       "source": "https://databento.com/",
       "extraSource": "https://job-boards.greenhouse.io/databento/jobs/7507651-11",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "databento-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "databento",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "tal-think",
@@ -796,7 +1044,17 @@
       "audience": "有数学学习或英语阅读需求的儿童及其家庭。",
       "source": "https://www.thethinkacademy.com/",
       "extraSource": "https://job-boards.greenhouse.io/thinkacademyus/jobs/8041186003",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "tal-think-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "thinkacademyus",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "fedex",
@@ -829,7 +1087,17 @@
       "audience": "汽车制造商、车联网和物联网服务团队。",
       "source": "https://job-boards.eu.greenhouse.io/webbing/jobs/5033114101",
       "checkedOn": "2026-12-11",
-      "careers": "https://job-boards.greenhouse.io/webbing"
+      "careers": "https://job-boards.greenhouse.io/webbing",
+      "channels": [
+        {
+          "channelId": "webbing-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "webbing",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "alamar",
@@ -840,7 +1108,17 @@
       "audience": "从事临床转化和疾病早期检测研究的科研人员。",
       "source": "https://job-boards.greenhouse.io/alamarbiosciences/jobs/6119337004",
       "checkedOn": "2026-12-11",
-      "careers": "https://job-boards.greenhouse.io/alamarbiosciences"
+      "careers": "https://job-boards.greenhouse.io/alamarbiosciences",
+      "channels": [
+        {
+          "channelId": "alamar-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "alamarbiosciences",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "telnyx",
@@ -851,7 +1129,17 @@
       "audience": "部署模型推理服务的开发者和企业。",
       "source": "https://job-boards.greenhouse.io/telnyx54/jobs/8221874003",
       "checkedOn": "2026-12-11",
-      "careers": "https://job-boards.greenhouse.io/telnyx54"
+      "careers": "https://job-boards.greenhouse.io/telnyx54",
+      "channels": [
+        {
+          "channelId": "telnyx-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "telnyx54",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "pfm",
@@ -862,7 +1150,17 @@
       "audience": "开展药物研发与临床试验的生物科技和制药企业。",
       "source": "https://job-boards.greenhouse.io/pfm/jobs/6142702004",
       "checkedOn": "2026-12-11",
-      "careers": "https://job-boards.greenhouse.io/pfm"
+      "careers": "https://job-boards.greenhouse.io/pfm",
+      "channels": [
+        {
+          "channelId": "pfm-greenhouse",
+          "provider": "greenhouse",
+          "boardToken": "pfm",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "deloitte-cn",
@@ -915,7 +1213,17 @@
       "audience": "开展跨境交易和全球业务的企业。",
       "source": "https://jobs.ashbyhq.com/airwallex/9a87615c-17d7-4b94-b2ad-fb1e72c74e74",
       "checkedOn": "2026-12-11",
-      "careers": "https://jobs.ashbyhq.com/airwallex"
+      "careers": "https://jobs.ashbyhq.com/airwallex",
+      "channels": [
+        {
+          "channelId": "airwallex-ashby",
+          "provider": "ashby",
+          "boardToken": "airwallex",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "morse-micro",
@@ -926,7 +1234,17 @@
       "audience": "开发无线物联网设备的硬件和系统团队。",
       "source": "https://jobs.ashbyhq.com/morse-micro/6c32f8ec-e4ec-42e7-9f61-b838edeccc08",
       "checkedOn": "2026-12-11",
-      "careers": "https://jobs.ashbyhq.com/morse-micro"
+      "careers": "https://jobs.ashbyhq.com/morse-micro",
+      "channels": [
+        {
+          "channelId": "morse-micro-ashby",
+          "provider": "ashby",
+          "boardToken": "morse-micro",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "cambly",
@@ -937,7 +1255,17 @@
       "audience": "英语学习者和语言教师。",
       "source": "https://jobs.ashbyhq.com/Cambly/6b92091a-dde0-423d-b2ac-22f31b8f776f",
       "checkedOn": "2026-12-11",
-      "careers": "https://jobs.ashbyhq.com/Cambly"
+      "careers": "https://jobs.ashbyhq.com/Cambly",
+      "channels": [
+        {
+          "channelId": "cambly-ashby",
+          "provider": "ashby",
+          "boardToken": "Cambly",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "thatgamecompany",
@@ -948,7 +1276,17 @@
       "audience": "游戏玩家及内容合作伙伴。",
       "source": "https://jobs.ashbyhq.com/thatgamecompany/8059993e-f02e-48d7-a28a-24d6bf6e5d18",
       "checkedOn": "2026-12-11",
-      "careers": "https://jobs.ashbyhq.com/thatgamecompany"
+      "careers": "https://jobs.ashbyhq.com/thatgamecompany",
+      "channels": [
+        {
+          "channelId": "thatgamecompany-ashby",
+          "provider": "ashby",
+          "boardToken": "thatgamecompany",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "checkout",
@@ -959,7 +1297,17 @@
       "audience": "跨国商户与数字平台。",
       "source": "https://jobs.ashbyhq.com/checkout.com/f5a9d0d2-9414-42aa-9d1a-5e6af807a976",
       "checkedOn": "2026-12-11",
-      "careers": "https://jobs.ashbyhq.com/checkout.com"
+      "careers": "https://jobs.ashbyhq.com/checkout.com",
+      "channels": [
+        {
+          "channelId": "checkout-ashby",
+          "provider": "ashby",
+          "boardToken": "checkout.com",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "scientech",
@@ -970,7 +1318,17 @@
       "audience": "使用行情、基本面及另类数据的量化研究团队。",
       "source": "https://jobs.ashbyhq.com/scientech-research/811b73b2-e044-4a53-ad3a-da265ee162ea",
       "checkedOn": "2026-12-11",
-      "careers": "https://jobs.ashbyhq.com/scientech-research"
+      "careers": "https://jobs.ashbyhq.com/scientech-research",
+      "channels": [
+        {
+          "channelId": "scientech-ashby",
+          "provider": "ashby",
+          "boardToken": "scientech-research",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "ubisoft-shanghai",
@@ -980,7 +1338,17 @@
       "product": "从事游戏开发和运营，官方招聘目录列有上海工作地点。",
       "audience": "游戏玩家与游戏开发团队。",
       "source": "https://careers.smartrecruiters.com/ubisoft2",
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-11",
+      "channels": [
+        {
+          "channelId": "ubisoft-shanghai-smartrecruiters",
+          "provider": "smartrecruiters",
+          "boardToken": "ubisoft2",
+          "scope": "group",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "applus-idiada",
@@ -991,7 +1359,17 @@
       "audience": "汽车制造商及其研发团队。",
       "source": "https://careers.smartrecruiters.com/ApplusIDIADA1/china",
       "checkedOn": "2026-12-11",
-      "careers": "https://careers.smartrecruiters.com/ApplusIDIADA1/china"
+      "careers": "https://careers.smartrecruiters.com/ApplusIDIADA1/china",
+      "channels": [
+        {
+          "channelId": "applus-idiada-smartrecruiters",
+          "provider": "smartrecruiters",
+          "boardToken": "ApplusIDIADA1",
+          "scope": "employer",
+          "status": "verified",
+          "verifiedOn": "2026-12-12"
+        }
+      ]
     },
     {
       "employerId": "gowu",
@@ -1377,12 +1755,13 @@
       "applyUrl": "https://job-boards.greenhouse.io/telnyx54/jobs/8221874003",
       "evidence": "https://job-boards.greenhouse.io/telnyx54/jobs/8221874003",
       "workplaceEvidence": {
-        "location": "可在中国大陆远程，无需搬迁。公司称通过 EOR 伙伴雇佣大陆员工。申请表询问目前是否在中国大陆。",
+        "location": "可在中国大陆远程，无需搬迁。公司称通过 EOR 伙伴雇佣大陆员工。",
         "language": "普通话需达到母语水平，每天用英语书面沟通并参加电话会议。",
         "autonomy": "可选择招聘渠道与合作伙伴，直接与工程负责人协作。",
-        "collaboration": "协调中国团队、全球工程团队与人力和财务部门。"
+        "collaboration": "协调中国团队、全球工程团队与人力和财务部门。",
+        "application": "申请表询问目前是否常驻中国大陆、工作许可和签证担保需求，要求用美元填写期望薪资。"
       },
-      "verifiedAt": "2026-12-11",
+      "verifiedAt": "2026-12-12",
       "reviewUntil": "2026-12-18T01:00:00Z"
     },
     {
@@ -1408,9 +1787,10 @@
       "workplaceEvidence": {
         "location": "明确可在中国大陆远程工作，无需搬迁。",
         "language": "使用中英文参与技术社区交流，编写运维手册和设计文档。",
-        "autonomy": "制定新平台的技术方案，参与中国团队早期建设。"
+        "autonomy": "制定新平台的技术方案，参与中国团队早期建设。",
+        "application": "申请表询问是否常驻中国大陆、工作英语水平及美元期望薪资，还需简述一次推理系统优化及量化结果。"
       },
-      "verifiedAt": "2026-12-11",
+      "verifiedAt": "2026-12-12",
       "reviewUntil": "2026-12-18T01:00:00Z"
     },
     {
@@ -1435,9 +1815,10 @@
       "evidence": "https://job-boards.greenhouse.io/pfm/jobs/6142702004",
       "workplaceEvidence": {
         "location": "中国列为独立远程地点，正文将中国列为可常驻国家之一。",
-        "collaboration": "对接各国研究中心启动专员、职能负责人和客户。"
+        "collaboration": "对接各国研究中心启动专员、职能负责人和客户。",
+        "application": "申请表询问当地工作资格、签证担保及竞业或禁止招揽限制。招聘正文要求无需雇主担保即可工作。"
       },
-      "verifiedAt": "2026-12-11",
+      "verifiedAt": "2026-12-12",
       "reviewUntil": "2026-12-18T01:00:00Z"
     },
     {
@@ -1709,9 +2090,10 @@
         "location": "雇主标明中国远程优先，要求常驻中国。",
         "language": "要求普通话和英语流利。",
         "schedule": "需覆盖亚太客户所在时区。",
-        "collaboration": "协调各地运营、人力和薪资团队。"
+        "collaboration": "协调各地运营、人力和薪资团队。",
+        "application": "申请表分别询问目前能否在当地无签证担保工作，以及现在或将来是否需要担保。"
       },
-      "verifiedAt": "2026-12-11",
+      "verifiedAt": "2026-12-12",
       "reviewUntil": "2026-12-18T01:00:00Z"
     },
     {
@@ -1793,9 +2175,10 @@
       "workplaceEvidence": {
         "location": "雇主将职位地点明确列为中国远程，岗位涉及外勤销售。",
         "language": "要求用普通话与客户开展业务和技术沟通。",
-        "reporting": "向企业销售总监汇报。"
+        "reporting": "向企业销售总监汇报。",
+        "application": "申请表询问现在或将来是否需要雇主提供工作签证担保。"
       },
-      "verifiedAt": "2026-12-11",
+      "verifiedAt": "2026-12-12",
       "reviewUntil": "2026-12-18T01:00:00Z"
     },
     {
@@ -1873,9 +2256,10 @@
       "applyUrl": "https://job-boards.greenhouse.io/databento/jobs/7507651-11",
       "evidence": "https://job-boards.greenhouse.io/databento/jobs/7507651-11",
       "workplaceEvidence": {
-        "location": "招聘页明确列出 Remote 及中国大陆的上海和北京，并说明支持 100% 远程工作；申请表要求说明是否需要签证支持。",
+        "location": "招聘页明确列出 Remote 及中国大陆的上海和北京，并说明支持 100% 远程工作。",
         "autonomy": "负责技术销售全流程和客户使用案例。",
-        "collaboration": "负责亚太区销售，与产品及客户团队协作服务开发者和量化客户。"
+        "collaboration": "负责亚太区销售，与产品及客户团队协作服务开发者和量化客户。",
+        "application": "申请表询问普通话流利程度、最早到岗时间及近期是否需要签证担保。"
       },
       "verifiedAt": "2026-12-12",
       "reviewUntil": "2026-12-19T01:00:00Z"
@@ -2021,12 +2405,12 @@
       "pool": "local",
       "mode": "办公方式未披露",
       "url": "https://www.copulalab.com/careers/ai-platform-pm",
-      "reviewUntil": "2026-12-16T01:00:00Z",
+      "reviewUntil": "2026-12-17T05:00:00Z",
       "applyUrl": "https://www.copulalab.com/careers/ai-platform-pm",
       "evidence": "https://www.copulalab.com/careers/ai-platform-pm",
       "roleSummary": "从 0→1 负责后训练数据平台的产品规划与迭代，覆盖任务定义、数据生产、质检验收和交付全流程；把专家协作与质量要求抽象成可复用平台能力，并与算法、工程和交付团队共同对实际效果及业务结果负责。",
       "source": "official",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-12",
       "employerId": "copula-lab",
       "workMode": "未披露",
       "seniority": "未披露",
@@ -2044,12 +2428,12 @@
       "pool": "local",
       "mode": "办公方式未披露",
       "url": "https://www.copulalab.com/careers/game-pm",
-      "reviewUntil": "2026-12-16T01:00:00Z",
+      "reviewUntil": "2026-12-17T05:00:00Z",
       "applyUrl": "https://www.copulalab.com/careers/game-pm",
       "evidence": "https://www.copulalab.com/careers/game-pm",
       "roleSummary": "把游戏设计和美术生产中的真实需求转化为模型训练任务、数据方案与评测标准，定义输入、约束、交付和质量要求，并依据模型表现与专家反馈持续迭代；与算法、工程和交付团队把方案落成可执行的数据产品。",
       "source": "official",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-12",
       "employerId": "copula-lab",
       "workMode": "未披露",
       "seniority": "未披露",
@@ -2067,12 +2451,12 @@
       "pool": "local",
       "mode": "办公方式未披露",
       "url": "https://www.copulalab.com/careers/agent-data-product",
-      "reviewUntil": "2026-12-16T01:00:00Z",
+      "reviewUntil": "2026-12-17T05:00:00Z",
       "applyUrl": "https://www.copulalab.com/careers/agent-data-product",
       "evidence": "https://www.copulalab.com/careers/agent-data-product",
       "roleSummary": "负责把法律、金融、咨询、医药、专利、合规等真实业务任务拆成 Agent 可执行的任务环境和数据产品，设计评测指标、rubric、成功标准及验收流程，并协同专家、算法、工程和交付团队形成可运行环境与客户交付物。",
       "source": "official",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-12",
       "employerId": "copula-lab",
       "workMode": "未披露",
       "seniority": "未披露",
@@ -2170,12 +2554,12 @@
       "pool": "local",
       "mode": "办公方式未披露",
       "url": "https://www.coupang.jobs/en/jobs/8179229/senior-director-machine-learning-engineering-eats/",
-      "reviewUntil": "2026-12-16T01:00:00Z",
+      "reviewUntil": "2026-12-18T06:00:00Z",
       "applyUrl": "https://www.coupang.jobs/en/jobs/8179229/senior-director-machine-learning-engineering-eats/",
       "evidence": "https://www.coupang.jobs/en/jobs/8179229/senior-director-machine-learning-engineering-eats/",
       "roleSummary": "作为 Coupang Eats 的 AI 与算法负责人，统筹搜索、推荐、广告、增长和商品理解的多年路线图，建设并领导机器学习组织，并对韩国及日本市场的业务指标和算法效果负责。",
       "source": "official",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-12",
       "employerId": "coupang",
       "workMode": "未披露",
       "seniority": "高管",
@@ -2194,12 +2578,12 @@
       "pool": "local",
       "mode": "办公方式未披露",
       "url": "https://www.coupang.jobs/en/jobs/8221841/growth-marketing-sr-staff-back-end-engineer/",
-      "reviewUntil": "2026-12-16T01:00:00Z",
+      "reviewUntil": "2026-12-18T06:00:00Z",
       "applyUrl": "https://www.coupang.jobs/en/jobs/8221841/growth-marketing-sr-staff-back-end-engineer/",
       "evidence": "https://www.coupang.jobs/en/jobs/8221841/growth-marketing-sr-staff-back-end-engineer/",
       "roleSummary": "负责下一代站外营销平台的架构、开发和运营，制定短期与长期技术路线，带领工程团队，并与产品、业务、数据科学及机器学习团队协作，保障平台的可用性、可靠性和低延迟。",
       "source": "official",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-12",
       "employerId": "coupang",
       "workMode": "未披露",
       "seniority": "资深",
@@ -2219,12 +2603,12 @@
       "pool": "local",
       "mode": "办公方式未披露",
       "url": "https://www.coupang.jobs/en/jobs/8154969/pricingretail-staff-data-analyst/",
-      "reviewUntil": "2026-12-16T01:00:00Z",
+      "reviewUntil": "2026-12-18T06:00:00Z",
       "applyUrl": "https://www.coupang.jobs/en/jobs/8154969/pricingretail-staff-data-analyst/",
       "evidence": "https://www.coupang.jobs/en/jobs/8154969/pricingretail-staff-data-analyst/",
       "roleSummary": "负责零售与定价相关的决策系统、指标和分析项目，建设并维护数据报告与流程，向技术及业务利益相关者解释结果，协调需求和交付，并指导初级分析师。",
       "source": "official",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-12",
       "employerId": "coupang",
       "workMode": "未披露",
       "seniority": "资深",
@@ -2243,12 +2627,12 @@
       "pool": "local",
       "mode": "办公方式未披露",
       "url": "https://www.coupang.jobs/en/jobs/8370373/staff-front-end-engineer-l6-1-instant-commerce-web-engineering/",
-      "reviewUntil": "2026-12-16T01:00:00Z",
+      "reviewUntil": "2026-12-19T05:00:00Z",
       "applyUrl": "https://www.coupang.jobs/en/jobs/8370373/staff-front-end-engineer-l6-1-instant-commerce-web-engineering/",
       "evidence": "https://www.coupang.jobs/en/jobs/8370373/staff-front-end-engineer-l6-1-instant-commerce-web-engineering/",
       "roleSummary": "作为 Eats Web 工程团队的前端技术负责人，制定 PC 与移动 Web 平台架构和技术方向，主持重大设计及架构评审，推动跨业务域复杂项目落地，并提升工程质量、效率及团队能力。",
       "source": "official",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-12",
       "employerId": "coupang",
       "workMode": "未披露",
       "seniority": "资深",
@@ -2270,9 +2654,9 @@
       "applyUrl": "https://www.coupang.jobs/cn/jobs/8438926/ads-quality-senior-staff-machine-learning-engineer-i/?gh_jid=8438926",
       "evidence": "https://www.coupang.jobs/cn/jobs/8438926/ads-quality-senior-staff-machine-learning-engineer-i/?gh_jid=8438926",
       "roleSummary": "作为广告质量方向的高级技术负责人，设计和扩展广告全局排序、个性化推荐及广告负载优化模型，建设低延迟大规模推理系统，并与产品、数据科学和基础设施团队共同对用户参与、收入、GMV 与广告主 ROI 负责。",
-      "reviewUntil": "2026-12-16T01:00:00Z",
+      "reviewUntil": "2026-12-19T05:00:00Z",
       "source": "official",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-12",
       "employerId": "coupang",
       "workMode": "未披露",
       "seniority": "资深",
@@ -2294,9 +2678,9 @@
       "applyUrl": "https://www.coupang.jobs/en/jobs/8242187/staff-back-end-engineer-genai-creative/",
       "evidence": "https://www.coupang.jobs/en/jobs/8242187/staff-back-end-engineer-genai-creative/",
       "roleSummary": "加入 NCA 与台湾广告团队，主导 GenAI 视频创意、AI 智能故障诊断、自动化排序算法改进和 AI-native 研发流程等系统；负责 LLM/多模态 Multi-Agent 架构及核心后端工程，从方案设计到高并发高可用上线交付。",
-      "reviewUntil": "2026-12-16T01:00:00Z",
+      "reviewUntil": "2026-12-19T05:00:00Z",
       "source": "official",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-12",
       "employerId": "coupang",
       "workMode": "未披露",
       "seniority": "资深",
@@ -2317,9 +2701,9 @@
       "applyUrl": "https://www.coupang.jobs/en/jobs/8225027/ads-quality-global-ranking-senior-staff-machine-learning-engineer-i/?gh_jid=8225027",
       "evidence": "https://www.coupang.jobs/en/jobs/8225027/ads-quality-global-ranking-senior-staff-machine-learning-engineer-i/?gh_jid=8225027",
       "roleSummary": "作为广告平台的高级机器学习技术负责人，主导大规模广告全局排序、个性化推荐、广告负载优化和多阶段排序架构，建设支撑每日数十亿曝光的毫秒级实时评分系统；与产品、数据科学及基础设施团队共同对参与度、收入、GMV 和广告主 ROI 负责，并制定 MLOps 标准、指导高级工程人才。",
-      "reviewUntil": "2026-12-16T01:00:00Z",
+      "reviewUntil": "2026-12-19T05:00:00Z",
       "source": "official",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-12",
       "employerId": "coupang",
       "workMode": "未披露",
       "seniority": "资深",
